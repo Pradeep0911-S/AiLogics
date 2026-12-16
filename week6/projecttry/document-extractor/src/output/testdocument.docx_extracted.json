@@ -1,0 +1,1962 @@
+{
+  "fileName": "testdocument.docx",
+  "fileType": "docx",
+  "extractedAt": "2026-11-19T05:17:53.253Z",
+  "metadata": {
+    "nativeProperties": {
+      "Template": "Normal.dotm",
+      "TotalTime": 0,
+      "Pages": 1,
+      "Words": 146,
+      "Characters": 834,
+      "Application": "Microsoft Office Word",
+      "DocSecurity": 0,
+      "Lines": 6,
+      "Paragraphs": 1,
+      "ScaleCrop": false,
+      "Company": "",
+      "LinksUpToDate": false,
+      "CharactersWithSpaces": 979,
+      "SharedDoc": false,
+      "HyperlinksChanged": false,
+      "AppVersion": 16
+    },
+    "author": "Pradeep  Saranga - Nodejs Intern",
+    "created": "2026-11-18T06:48:40.577Z",
+    "modified": "2026-10-29T22:35:00.000Z",
+    "customProperties": {
+      "MediaServiceImageTags": "\n    "
+    },
+    "pages": 1,
+    "pageSetup": {
+      "pageNumberFormat": "decimal",
+      "width": 612,
+      "height": 792,
+      "margin": {
+        "top": 54,
+        "right": 36.7,
+        "bottom": 14.4,
+        "left": 169.9
+      },
+      "headerDistance": 36,
+      "footerDistance": 36
+    },
+    "formatting": {
+      "size": "11pt"
+    },
+    "styleMap": {
+      "Normal": {
+        "formatting": {
+          "size": "9pt",
+          "color": "#231F20"
+        },
+        "spacing": {
+          "after": 10,
+          "lineMultiple": 1.3
+        }
+      },
+      "Heading1": {
+        "formatting": {
+          "bold": true,
+          "size": "11pt"
+        },
+        "spacing": {
+          "before": 1.35,
+          "after": 6
+        }
+      },
+      "Heading2": {
+        "formatting": {
+          "size": "21.5pt"
+        },
+        "paragraphIndentation": {
+          "left": 80
+        },
+        "spacing": {
+          "before": 6.7
+        }
+      },
+      "Heading3": {
+        "formatting": {
+          "bold": true,
+          "size": "20pt"
+        },
+        "spacing": {
+          "before": 1
+        }
+      },
+      "Heading4": {
+        "formatting": {
+          "bold": true,
+          "size": "11.5pt"
+        },
+        "spacing": {
+          "before": 4.95
+        }
+      },
+      "DefaultParagraphFont": {
+        "formatting": {}
+      },
+      "TableNormal": {
+        "formatting": {}
+      },
+      "NoList": {
+        "formatting": {}
+      },
+      "BodyText": {
+        "formatting": {}
+      },
+      "ListParagraph": {
+        "formatting": {}
+      },
+      "TableParagraph": {
+        "formatting": {}
+      },
+      "Heading1Char": {
+        "formatting": {
+          "bold": true,
+          "color": "#231F20"
+        }
+      },
+      "Heading2Char": {
+        "formatting": {
+          "size": "21.5pt",
+          "color": "#231F20",
+          "font": "Arial Nova"
+        }
+      },
+      "Heading3Char": {
+        "formatting": {
+          "bold": true,
+          "size": "20pt",
+          "color": "#231F20",
+          "font": "Arial Nova"
+        }
+      },
+      "Heading4Char": {
+        "formatting": {
+          "bold": true,
+          "size": "11.5pt",
+          "color": "#231F20",
+          "font": "Arial Nova"
+        }
+      },
+      "Address": {
+        "formatting": {},
+        "spacing": {
+          "after": 0
+        }
+      },
+      "SkillsBullets": {
+        "formatting": {
+          "size": "12pt"
+        },
+        "spacing": {
+          "after": 15
+        }
+      },
+      "BulletsSkills": {
+        "formatting": {}
+      },
+      "Title": {
+        "formatting": {
+          "bold": true,
+          "size": "48pt"
+        },
+        "spacing": {
+          "after": 0,
+          "lineMultiple": 0.9
+        }
+      },
+      "TitleChar": {
+        "formatting": {
+          "bold": true,
+          "size": "48pt",
+          "color": "#231F20"
+        }
+      },
+      "ItalicJobLocation": {
+        "formatting": {
+          "italic": true
+        }
+      },
+      "ItalicJob": {
+        "formatting": {
+          "italic": true
+        }
+      },
+      "Body": {
+        "formatting": {
+          "color": "#000000"
+        },
+        "spacing": {
+          "before": 2.15,
+          "lineHeight": 10,
+          "lineAtLeast": true
+        }
+      },
+      "BodyBullets": {
+        "formatting": {},
+        "paragraphIndentation": {
+          "left": 180,
+          "hanging": 180
+        }
+      },
+      "Subtitle": {
+        "formatting": {}
+      },
+      "SubtitleChar": {
+        "formatting": {
+          "size": "21.5pt",
+          "color": "#231F20"
+        }
+      },
+      "PlaceholderText": {
+        "formatting": {
+          "color": "#808080"
+        }
+      },
+      "TableGrid": {
+        "formatting": {}
+      },
+      "Hyperlink": {
+        "formatting": {
+          "underline": true,
+          "color": "#4495A2"
+        }
+      },
+      "UnresolvedMention1": {
+        "formatting": {
+          "color": "#605E5C",
+          "backgroundColor": "#E1DFDD"
+        }
+      },
+      "Header": {
+        "formatting": {},
+        "spacing": {
+          "after": 0
+        }
+      },
+      "HeaderChar": {
+        "formatting": {
+          "size": "9pt",
+          "color": "#231F20"
+        }
+      },
+      "Footer": {
+        "formatting": {},
+        "spacing": {
+          "after": 0
+        }
+      },
+      "FooterChar": {
+        "formatting": {
+          "size": "9pt",
+          "color": "#231F20"
+        }
+      },
+      "Objective": {
+        "formatting": {
+          "size": "11pt"
+        }
+      },
+      "Company": {
+        "formatting": {},
+        "spacing": {
+          "before": 6,
+          "after": 0
+        }
+      },
+      "DateRange": {
+        "formatting": {},
+        "spacing": {
+          "after": 6
+        }
+      },
+      "SkillName": {
+        "formatting": {},
+        "spacing": {
+          "after": 0
+        }
+      },
+      "SkillRating": {
+        "formatting": {},
+        "alignment": "right",
+        "spacing": {
+          "after": 0
+        }
+      },
+      "BalloonText": {
+        "formatting": {
+          "font": "Segoe UI"
+        },
+        "spacing": {
+          "after": 0
+        }
+      },
+      "BalloonTextChar": {
+        "formatting": {
+          "size": "9pt",
+          "color": "#231F20",
+          "font": "Segoe UI"
+        }
+      }
+    }
+  },
+  "text": "| 1234 Street Name City, State 00000  (123) 456–7890 yourname@example.com                                                                                                               | \n| Your Name                                                                                                                                                                             | \n| State your career goals and show how they align with the job description you’re targeting. Be brief and keep it from sounding generic. Be yourself.                                   | \n| Job Title                                                                                                                                                                             | Job Title                                                                                                                                         | Job Title                                                                                                                                                                    | \n| Company Name  Year - Year                                                                                                                                                             |                                                                                                                                                   | Company Name  Year – Year                                                                                                                                                    |      | Company Name  Year – Year |  | \n| Summarize your key responsibilities and accomplishments. Where appropriate, use the language and words you find in the specific job description. Be concise, targeting 3-5 key areas. | Summarize your key responsibilities and accomplishments. Here again, take any opportunity to use words you find in the job description. Be brief. | Summarize your key responsibilities and accomplishments. Where appropriate, use the language and words you find in the job description. Be concise, targeting 3-5 key areas. | \n| Degree Title                                                                                                                                                                          |                                                                                                                                                   | Skill Type                                                                                                                                                                   | 9/10 | \n| |  |  |                                                                                                                                                                               | \n| School Name  Year – Year                                                                                                                                                              | Skill Type                                                                                                                                        | 7/10                                                                                                                                                                         | \n| |  |  |                                                                                                                                                                               | \n|                                                                                                                                                                                       | Skill Type                                                                                                                                        | 10/10                                                                                                                                                                        | \n| |  |  |                                                                                                                                                                               | ",
+  "flowingText": "1234 Street Name\nCity, State 00000 \n(123) 456–7890\nyourname@example.com \nYour\nName \nState your career goals and show how they align with the job description you’re targeting. Be brief and keep it from sounding generic. Be yourself. \nJob Title \nJob Title \nJob Title \nCompany Name \nYear - Year\nCompany Name \nYear – Year\nCompany Name \nYear – Year\nSummarize your key responsibilities and accomplishments. Where appropriate, use the language and words you find in the specific job description. Be concise, targeting 3-5 key areas.\nSummarize your key responsibilities and accomplishments. Here again, take any opportunity to use words you find in the job description. Be brief. \nSummarize your key responsibilities and accomplishments. Where appropriate, use the language and words you find in the job description. Be concise, targeting 3-5 key areas. \nDegree Title  \nSkill Type \n9/10 \nSchool Name \nYear – Year \nSkill Type \n7/10 \n \nSkill Type \n10/10 ",
+  "markdown": "---\nauthor: \"Pradeep  Saranga - Nodejs Intern\"\ncreated: 2026-11-18T06:48:40.577Z\nmodified: 2026-10-29T22:35:00.000Z\nMediaServiceImageTags: \"\\n    \"\n---\n\n<table>\n  <tr>\n    <td colspan=\"6\"><p>1234 Street Name</p><p>City, State 00000 </p><p>(123) 456–7890</p><p>yourname@example.com </p></td>\n  </tr>\n  <tr>\n    <td colspan=\"6\"><h1>Your<br>Name </h1></td>\n  </tr>\n  <tr>\n    <td colspan=\"6\"><p>State your career goals and show how they align with the job description you’re targeting. Be brief and keep it from sounding generic. Be yourself. </p></td>\n  </tr>\n  <tr>\n    <td colspan=\"2\"><h1>Job Title </h1></td>\n    <td colspan=\"2\"><h1>Job Title </h1></td>\n    <td colspan=\"2\"><h1>Job Title </h1></td>\n  </tr>\n  <tr>\n    <td><p>Company Name </p><p>Year - Year</p></td>\n    <td><p></p></td>\n    <td><p>Company Name </p><p>Year – Year</p></td>\n    <td><p></p></td>\n    <td><p>Company Name </p><p>Year – Year</p></td>\n    <td><p></p></td>\n  </tr>\n  <tr>\n    <td colspan=\"2\"><p>Summarize your key responsibilities and accomplishments. Where appropriate, use the language and words you find in the specific job description. Be concise, targeting 3-5 key areas.</p></td>\n    <td colspan=\"2\"><p>Summarize your key responsibilities and accomplishments. Here again, take any opportunity to use words you find in the job description. Be brief. </p></td>\n    <td colspan=\"2\"><p>Summarize your key responsibilities and accomplishments. Where appropriate, use the language and words you find in the job description. Be concise, targeting 3-5 key areas. </p></td>\n  </tr>\n  <tr>\n    <td rowspan=\"2\"><h1>Degree Title  </h1><h1></h1></td>\n    <td rowspan=\"2\"><h1></h1><h1></h1></td>\n    <td colspan=\"2\"><p>Skill Type </p></td>\n    <td colspan=\"2\"><p>9/10 </p></td>\n  </tr>\n  <tr>\n    <td colspan=\"4\"><table>\n  <tr>\n    <td><p></p></td>\n    <td><p></p></td>\n  </tr>\n</table>\n<p></p></td>\n  </tr>\n  <tr>\n    <td rowspan=\"2\" colspan=\"2\"><p>School Name </p><p>Year – Year </p></td>\n    <td colspan=\"2\"><p>Skill Type </p></td>\n    <td colspan=\"2\"><p>7/10 </p></td>\n  </tr>\n  <tr>\n    <td colspan=\"4\"><table>\n  <tr>\n    <td><p></p></td>\n    <td><p></p></td>\n  </tr>\n</table>\n<p></p></td>\n  </tr>\n  <tr>\n    <td rowspan=\"2\" colspan=\"2\"><p></p><h1></h1></td>\n    <td colspan=\"2\"><p>Skill Type </p></td>\n    <td colspan=\"2\"><p>10/10 </p></td>\n  </tr>\n  <tr>\n    <td colspan=\"4\"><table>\n  <tr>\n    <td><p></p></td>\n    <td><p></p></td>\n  </tr>\n</table>\n<p></p></td>\n  </tr>\n</table>",
+  "structuredContent": [
+    {
+      "type": "paragraph",
+      "text": "",
+      "metadata": {
+        "spacing": {
+          "after": 0
+        }
+      },
+      "children": []
+    },
+    {
+      "type": "table",
+      "text": "",
+      "children": [
+        {
+          "type": "row",
+          "text": "",
+          "children": [
+            {
+              "type": "cell",
+              "text": "1234 Street NameCity, State 00000 (123) 456–7890yourname@example.com ",
+              "metadata": {
+                "row": 0,
+                "col": 0,
+                "colSpan": 6
+              },
+              "children": [
+                {
+                  "type": "paragraph",
+                  "text": "1234 Street Name",
+                  "metadata": {
+                    "spacing": {
+                      "after": 0
+                    },
+                    "style": "Address"
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "1234 ",
+                      "metadata": {
+                        "style": "Address"
+                      },
+                      "formatting": {},
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": "Street",
+                      "metadata": {
+                        "style": "Address"
+                      },
+                      "formatting": {},
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": " Name",
+                      "metadata": {
+                        "style": "Address"
+                      },
+                      "formatting": {},
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "City, State 00000 ",
+                  "metadata": {
+                    "spacing": {
+                      "after": 0
+                    },
+                    "style": "Address"
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "City, State ",
+                      "metadata": {
+                        "style": "Address"
+                      },
+                      "formatting": {},
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": "00000",
+                      "metadata": {
+                        "style": "Address"
+                      },
+                      "formatting": {},
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": " ",
+                      "metadata": {
+                        "style": "Address"
+                      },
+                      "formatting": {},
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "(123) 456–7890",
+                  "metadata": {
+                    "spacing": {
+                      "after": 0
+                    },
+                    "style": "Address"
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "(",
+                      "metadata": {
+                        "style": "Address"
+                      },
+                      "formatting": {},
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": "123",
+                      "metadata": {
+                        "style": "Address"
+                      },
+                      "formatting": {},
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": ") ",
+                      "metadata": {
+                        "style": "Address"
+                      },
+                      "formatting": {},
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": "456",
+                      "metadata": {
+                        "style": "Address"
+                      },
+                      "formatting": {},
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": "–",
+                      "metadata": {
+                        "style": "Address"
+                      },
+                      "formatting": {},
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": "7890",
+                      "metadata": {
+                        "style": "Address"
+                      },
+                      "formatting": {},
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "yourname@example.com ",
+                  "metadata": {
+                    "spacing": {
+                      "after": 0
+                    },
+                    "style": "Address"
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "yourname",
+                      "metadata": {
+                        "style": "Address"
+                      },
+                      "formatting": {},
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": "@example.com",
+                      "metadata": {
+                        "style": "Address"
+                      },
+                      "formatting": {},
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": " ",
+                      "metadata": {
+                        "style": "Address"
+                      },
+                      "formatting": {},
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "text": "",
+          "children": [
+            {
+              "type": "cell",
+              "text": "Your\nName ",
+              "metadata": {
+                "row": 1,
+                "col": 0,
+                "colSpan": 6
+              },
+              "children": [
+                {
+                  "type": "heading",
+                  "text": "Your\nName ",
+                  "metadata": {
+                    "level": 1,
+                    "spacing": {
+                      "after": 0,
+                      "lineMultiple": 0.9
+                    },
+                    "style": "Title"
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Your",
+                      "metadata": {
+                        "style": "Title"
+                      },
+                      "formatting": {
+                        "bold": true,
+                        "size": "48pt"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "break",
+                      "text": "",
+                      "metadata": {
+                        "breakType": "textWrapping"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": "Name",
+                      "metadata": {
+                        "style": "Title"
+                      },
+                      "formatting": {
+                        "bold": true,
+                        "size": "48pt"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": " ",
+                      "metadata": {
+                        "style": "Title"
+                      },
+                      "formatting": {
+                        "bold": true,
+                        "size": "48pt"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "text": "",
+          "children": [
+            {
+              "type": "cell",
+              "text": "State your career goals and show how they align with the job description you’re targeting. Be brief and keep it from sounding generic. Be yourself. ",
+              "metadata": {
+                "row": 2,
+                "col": 0,
+                "colSpan": 6
+              },
+              "children": [
+                {
+                  "type": "paragraph",
+                  "text": "State your career goals and show how they align with the job description you’re targeting. Be brief and keep it from sounding generic. Be yourself. ",
+                  "metadata": {
+                    "style": "Objective"
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "State your career goals and show how they align with the job description you’re targeting. Be brief and keep it from sounding generic. Be yourself.",
+                      "metadata": {
+                        "style": "Objective"
+                      },
+                      "formatting": {
+                        "size": "11pt"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": " ",
+                      "metadata": {
+                        "style": "Objective"
+                      },
+                      "formatting": {
+                        "size": "11pt"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "text": "",
+          "children": [
+            {
+              "type": "cell",
+              "text": "Job Title ",
+              "metadata": {
+                "row": 3,
+                "col": 0,
+                "colSpan": 2
+              },
+              "children": [
+                {
+                  "type": "heading",
+                  "text": "Job Title ",
+                  "metadata": {
+                    "level": 1,
+                    "spacing": {
+                      "before": 1.35,
+                      "after": 6
+                    },
+                    "style": "Heading1"
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Job Title",
+                      "metadata": {
+                        "style": "Heading1"
+                      },
+                      "formatting": {
+                        "bold": true,
+                        "size": "11pt"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": " ",
+                      "metadata": {
+                        "style": "Heading1"
+                      },
+                      "formatting": {
+                        "bold": true,
+                        "size": "11pt"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "cell",
+              "text": "Job Title ",
+              "metadata": {
+                "row": 3,
+                "col": 2,
+                "colSpan": 2
+              },
+              "children": [
+                {
+                  "type": "heading",
+                  "text": "Job Title ",
+                  "metadata": {
+                    "level": 1,
+                    "spacing": {
+                      "before": 1.35,
+                      "after": 6
+                    },
+                    "style": "Heading1"
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Job Title",
+                      "metadata": {
+                        "style": "Heading1"
+                      },
+                      "formatting": {
+                        "bold": true,
+                        "size": "11pt"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": " ",
+                      "metadata": {
+                        "style": "Heading1"
+                      },
+                      "formatting": {
+                        "bold": true,
+                        "size": "11pt"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "cell",
+              "text": "Job Title ",
+              "metadata": {
+                "row": 3,
+                "col": 4,
+                "colSpan": 2
+              },
+              "children": [
+                {
+                  "type": "heading",
+                  "text": "Job Title ",
+                  "metadata": {
+                    "level": 1,
+                    "spacing": {
+                      "before": 1.35,
+                      "after": 6
+                    },
+                    "style": "Heading1"
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Job Title",
+                      "metadata": {
+                        "style": "Heading1"
+                      },
+                      "formatting": {
+                        "bold": true,
+                        "size": "11pt"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": " ",
+                      "metadata": {
+                        "style": "Heading1"
+                      },
+                      "formatting": {
+                        "bold": true,
+                        "size": "11pt"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "text": "",
+          "children": [
+            {
+              "type": "cell",
+              "text": "Company Name Year - Year",
+              "metadata": {
+                "row": 4,
+                "col": 0
+              },
+              "children": [
+                {
+                  "type": "paragraph",
+                  "text": "Company Name ",
+                  "metadata": {
+                    "spacing": {
+                      "before": 6,
+                      "after": 0
+                    },
+                    "style": "Company"
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Company Name",
+                      "metadata": {
+                        "style": "Company"
+                      },
+                      "formatting": {},
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": " ",
+                      "metadata": {
+                        "style": "Company"
+                      },
+                      "formatting": {},
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Year - Year",
+                  "metadata": {
+                    "spacing": {
+                      "after": 6
+                    },
+                    "style": "DateRange"
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Year ",
+                      "metadata": {
+                        "style": "DateRange"
+                      },
+                      "formatting": {},
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": "- ",
+                      "metadata": {
+                        "style": "DateRange"
+                      },
+                      "formatting": {},
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": "Year",
+                      "metadata": {
+                        "style": "DateRange"
+                      },
+                      "formatting": {},
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "cell",
+              "text": "",
+              "metadata": {
+                "row": 4,
+                "col": 1
+              },
+              "children": [
+                {
+                  "type": "paragraph",
+                  "text": "",
+                  "metadata": {
+                    "spacing": {
+                      "after": 6
+                    },
+                    "style": "DateRange"
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "type": "cell",
+              "text": "Company Name Year – Year",
+              "metadata": {
+                "row": 4,
+                "col": 2
+              },
+              "children": [
+                {
+                  "type": "paragraph",
+                  "text": "Company Name ",
+                  "metadata": {
+                    "spacing": {
+                      "before": 6,
+                      "after": 0
+                    },
+                    "style": "Company"
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Company Name",
+                      "metadata": {
+                        "style": "Company"
+                      },
+                      "formatting": {},
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": " ",
+                      "metadata": {
+                        "style": "Company"
+                      },
+                      "formatting": {},
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Year – Year",
+                  "metadata": {
+                    "spacing": {
+                      "after": 6
+                    },
+                    "style": "DateRange"
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Year ",
+                      "metadata": {
+                        "style": "DateRange"
+                      },
+                      "formatting": {},
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": "– ",
+                      "metadata": {
+                        "style": "DateRange"
+                      },
+                      "formatting": {},
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": "Year",
+                      "metadata": {
+                        "style": "DateRange"
+                      },
+                      "formatting": {},
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "cell",
+              "text": "",
+              "metadata": {
+                "row": 4,
+                "col": 3
+              },
+              "children": [
+                {
+                  "type": "paragraph",
+                  "text": "",
+                  "metadata": {
+                    "spacing": {
+                      "after": 6
+                    },
+                    "style": "DateRange"
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "type": "cell",
+              "text": "Company Name Year – Year",
+              "metadata": {
+                "row": 4,
+                "col": 4
+              },
+              "children": [
+                {
+                  "type": "paragraph",
+                  "text": "Company Name ",
+                  "metadata": {
+                    "spacing": {
+                      "before": 6,
+                      "after": 0
+                    },
+                    "style": "Company"
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Company Name",
+                      "metadata": {
+                        "style": "Company"
+                      },
+                      "formatting": {},
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": " ",
+                      "metadata": {
+                        "style": "Company"
+                      },
+                      "formatting": {},
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Year – Year",
+                  "metadata": {
+                    "spacing": {
+                      "after": 6
+                    },
+                    "style": "DateRange"
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Year – Year",
+                      "metadata": {
+                        "style": "DateRange"
+                      },
+                      "formatting": {},
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "cell",
+              "text": "",
+              "metadata": {
+                "row": 4,
+                "col": 5
+              },
+              "children": [
+                {
+                  "type": "paragraph",
+                  "text": "",
+                  "metadata": {
+                    "spacing": {
+                      "after": 6
+                    },
+                    "style": "DateRange"
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "text": "",
+          "children": [
+            {
+              "type": "cell",
+              "text": "Summarize your key responsibilities and accomplishments. Where appropriate, use the language and words you find in the specific job description. Be concise, targeting 3-5 key areas.",
+              "metadata": {
+                "row": 5,
+                "col": 0,
+                "colSpan": 2
+              },
+              "children": [
+                {
+                  "type": "paragraph",
+                  "text": "Summarize your key responsibilities and accomplishments. Where appropriate, use the language and words you find in the specific job description. Be concise, targeting 3-5 key areas.",
+                  "metadata": {},
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Summarize your key responsibilities and accomplishments. Where appropriate, use the language and words you find in the specific job description. Be concise, targeting 3-5 key areas.",
+                      "metadata": {
+                        "style": "Normal"
+                      },
+                      "formatting": {},
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "cell",
+              "text": "Summarize your key responsibilities and accomplishments. Here again, take any opportunity to use words you find in the job description. Be brief. ",
+              "metadata": {
+                "row": 5,
+                "col": 2,
+                "colSpan": 2
+              },
+              "children": [
+                {
+                  "type": "paragraph",
+                  "text": "Summarize your key responsibilities and accomplishments. Here again, take any opportunity to use words you find in the job description. Be brief. ",
+                  "metadata": {},
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Summarize your key responsibilities and accomplishments. Here again, take any opportunity to use words you find in the job description. Be brief. ",
+                      "metadata": {
+                        "style": "Normal"
+                      },
+                      "formatting": {},
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "cell",
+              "text": "Summarize your key responsibilities and accomplishments. Where appropriate, use the language and words you find in the job description. Be concise, targeting 3-5 key areas. ",
+              "metadata": {
+                "row": 5,
+                "col": 4,
+                "colSpan": 2
+              },
+              "children": [
+                {
+                  "type": "paragraph",
+                  "text": "Summarize your key responsibilities and accomplishments. Where appropriate, use the language and words you find in the job description. Be concise, targeting 3-5 key areas. ",
+                  "metadata": {},
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Summarize your key responsibilities and accomplishments. Where appropriate, use the language and words you find in the job description. Be concise, targeting 3-5 key areas. ",
+                      "metadata": {
+                        "style": "Normal"
+                      },
+                      "formatting": {},
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "text": "",
+          "children": [
+            {
+              "type": "cell",
+              "text": "Degree Title  ",
+              "metadata": {
+                "row": 6,
+                "col": 0,
+                "rowSpan": 2
+              },
+              "children": [
+                {
+                  "type": "heading",
+                  "text": "Degree Title  ",
+                  "metadata": {
+                    "level": 1,
+                    "spacing": {
+                      "before": 1.35,
+                      "after": 6
+                    },
+                    "style": "Heading1"
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Degree Title",
+                      "metadata": {
+                        "style": "PlaceholderText"
+                      },
+                      "formatting": {
+                        "bold": true,
+                        "size": "11pt",
+                        "color": "#231F20"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": " ",
+                      "metadata": {
+                        "style": "PlaceholderText"
+                      },
+                      "formatting": {
+                        "bold": true,
+                        "size": "11pt",
+                        "color": "#231F20"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": " ",
+                      "metadata": {
+                        "style": "Heading1"
+                      },
+                      "formatting": {
+                        "bold": true,
+                        "size": "11pt"
+                      },
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "text": "",
+                  "metadata": {
+                    "level": 1,
+                    "spacing": {
+                      "before": 1.35,
+                      "after": 6
+                    },
+                    "style": "Heading1"
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "type": "cell",
+              "text": "",
+              "metadata": {
+                "row": 6,
+                "col": 1,
+                "rowSpan": 2
+              },
+              "children": [
+                {
+                  "type": "heading",
+                  "text": "",
+                  "metadata": {
+                    "level": 1,
+                    "spacing": {
+                      "before": 1.35,
+                      "after": 6
+                    },
+                    "style": "Heading1"
+                  },
+                  "children": []
+                },
+                {
+                  "type": "heading",
+                  "text": "",
+                  "metadata": {
+                    "level": 1,
+                    "spacing": {
+                      "before": 1.35,
+                      "after": 6
+                    },
+                    "style": "Heading1"
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "type": "cell",
+              "text": "Skill Type ",
+              "metadata": {
+                "row": 6,
+                "col": 2,
+                "colSpan": 2
+              },
+              "children": [
+                {
+                  "type": "paragraph",
+                  "text": "Skill Type ",
+                  "metadata": {
+                    "spacing": {
+                      "after": 0
+                    },
+                    "style": "SkillName"
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Skill Type",
+                      "metadata": {
+                        "style": "SkillName"
+                      },
+                      "formatting": {},
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": " ",
+                      "metadata": {
+                        "style": "SkillName"
+                      },
+                      "formatting": {},
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "cell",
+              "text": "9/10 ",
+              "metadata": {
+                "row": 6,
+                "col": 4,
+                "colSpan": 2
+              },
+              "children": [
+                {
+                  "type": "paragraph",
+                  "text": "9/10 ",
+                  "metadata": {
+                    "alignment": "right",
+                    "spacing": {
+                      "after": 0
+                    },
+                    "style": "SkillRating"
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "9/10",
+                      "metadata": {
+                        "style": "PlaceholderText"
+                      },
+                      "formatting": {
+                        "color": "#808080"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": " ",
+                      "metadata": {
+                        "style": "SkillRating"
+                      },
+                      "formatting": {},
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "text": "",
+          "children": [
+            {
+              "type": "cell",
+              "text": "",
+              "metadata": {
+                "row": 7,
+                "col": 2,
+                "colSpan": 4
+              },
+              "children": [
+                {
+                  "type": "table",
+                  "text": "",
+                  "children": [
+                    {
+                      "type": "row",
+                      "text": "",
+                      "children": [
+                        {
+                          "type": "cell",
+                          "text": "",
+                          "metadata": {
+                            "row": 0,
+                            "col": 0,
+                            "backgroundColor": "#000000"
+                          },
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "text": "",
+                              "metadata": {
+                                "spacing": {
+                                  "after": 0
+                                }
+                              },
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "type": "cell",
+                          "text": "",
+                          "metadata": {
+                            "row": 0,
+                            "col": 1,
+                            "backgroundColor": "#FFFFFF"
+                          },
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "text": "",
+                              "metadata": {
+                                "spacing": {
+                                  "after": 0
+                                }
+                              },
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "",
+                  "metadata": {},
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "text": "",
+          "children": [
+            {
+              "type": "cell",
+              "text": "School Name Year – Year ",
+              "metadata": {
+                "row": 8,
+                "col": 0,
+                "colSpan": 2,
+                "rowSpan": 2
+              },
+              "children": [
+                {
+                  "type": "paragraph",
+                  "text": "School Name ",
+                  "metadata": {
+                    "spacing": {
+                      "before": 6,
+                      "after": 0
+                    },
+                    "style": "Company"
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "School Name",
+                      "metadata": {
+                        "style": "Company"
+                      },
+                      "formatting": {},
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": " ",
+                      "metadata": {
+                        "style": "Company"
+                      },
+                      "formatting": {},
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "Year – Year ",
+                  "metadata": {
+                    "spacing": {
+                      "after": 6
+                    },
+                    "style": "DateRange"
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Year ",
+                      "metadata": {
+                        "style": "DateRange"
+                      },
+                      "formatting": {},
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": "– ",
+                      "metadata": {
+                        "style": "DateRange"
+                      },
+                      "formatting": {},
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": "Year",
+                      "metadata": {
+                        "style": "DateRange"
+                      },
+                      "formatting": {},
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": " ",
+                      "metadata": {
+                        "style": "DateRange"
+                      },
+                      "formatting": {},
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "cell",
+              "text": "Skill Type ",
+              "metadata": {
+                "row": 8,
+                "col": 2,
+                "colSpan": 2
+              },
+              "children": [
+                {
+                  "type": "paragraph",
+                  "text": "Skill Type ",
+                  "metadata": {
+                    "spacing": {
+                      "after": 0
+                    },
+                    "style": "SkillName"
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Skill Type",
+                      "metadata": {
+                        "style": "SkillName"
+                      },
+                      "formatting": {},
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": " ",
+                      "metadata": {
+                        "style": "SkillName"
+                      },
+                      "formatting": {},
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "cell",
+              "text": "7/10 ",
+              "metadata": {
+                "row": 8,
+                "col": 4,
+                "colSpan": 2
+              },
+              "children": [
+                {
+                  "type": "paragraph",
+                  "text": "7/10 ",
+                  "metadata": {
+                    "alignment": "right",
+                    "spacing": {
+                      "after": 0
+                    },
+                    "style": "SkillRating"
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "7",
+                      "metadata": {
+                        "style": "PlaceholderText"
+                      },
+                      "formatting": {
+                        "color": "#808080"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": "/10",
+                      "metadata": {
+                        "style": "PlaceholderText"
+                      },
+                      "formatting": {
+                        "color": "#808080"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": " ",
+                      "metadata": {
+                        "style": "SkillRating"
+                      },
+                      "formatting": {},
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "text": "",
+          "children": [
+            {
+              "type": "cell",
+              "text": "",
+              "metadata": {
+                "row": 9,
+                "col": 2,
+                "colSpan": 4
+              },
+              "children": [
+                {
+                  "type": "table",
+                  "text": "",
+                  "children": [
+                    {
+                      "type": "row",
+                      "text": "",
+                      "children": [
+                        {
+                          "type": "cell",
+                          "text": "",
+                          "metadata": {
+                            "row": 0,
+                            "col": 0,
+                            "backgroundColor": "#000000"
+                          },
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "text": "",
+                              "metadata": {
+                                "spacing": {
+                                  "after": 0
+                                }
+                              },
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "type": "cell",
+                          "text": "",
+                          "metadata": {
+                            "row": 0,
+                            "col": 1,
+                            "backgroundColor": "#FFFFFF"
+                          },
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "text": "",
+                              "metadata": {
+                                "spacing": {
+                                  "after": 0
+                                }
+                              },
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "",
+                  "metadata": {},
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "text": "",
+          "children": [
+            {
+              "type": "cell",
+              "text": " ",
+              "metadata": {
+                "row": 10,
+                "col": 0,
+                "colSpan": 2,
+                "rowSpan": 2
+              },
+              "children": [
+                {
+                  "type": "paragraph",
+                  "text": " ",
+                  "metadata": {},
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": " ",
+                      "metadata": {
+                        "style": "Normal"
+                      },
+                      "formatting": {},
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "type": "heading",
+                  "text": "",
+                  "metadata": {
+                    "level": 1,
+                    "spacing": {
+                      "before": 1.35,
+                      "after": 6
+                    },
+                    "style": "Heading1"
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "type": "cell",
+              "text": "Skill Type ",
+              "metadata": {
+                "row": 10,
+                "col": 2,
+                "colSpan": 2
+              },
+              "children": [
+                {
+                  "type": "paragraph",
+                  "text": "Skill Type ",
+                  "metadata": {
+                    "spacing": {
+                      "after": 0
+                    },
+                    "style": "SkillName"
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Skill Type",
+                      "metadata": {
+                        "style": "SkillName"
+                      },
+                      "formatting": {},
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": " ",
+                      "metadata": {
+                        "style": "SkillName"
+                      },
+                      "formatting": {},
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "cell",
+              "text": "10/10 ",
+              "metadata": {
+                "row": 10,
+                "col": 4,
+                "colSpan": 2
+              },
+              "children": [
+                {
+                  "type": "paragraph",
+                  "text": "10/10 ",
+                  "metadata": {
+                    "alignment": "right",
+                    "spacing": {
+                      "after": 0
+                    },
+                    "style": "SkillRating"
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "10",
+                      "metadata": {
+                        "style": "SkillRating"
+                      },
+                      "formatting": {},
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": "/10",
+                      "metadata": {
+                        "style": "PlaceholderText"
+                      },
+                      "formatting": {
+                        "color": "#808080"
+                      },
+                      "children": []
+                    },
+                    {
+                      "type": "text",
+                      "text": " ",
+                      "metadata": {
+                        "style": "SkillRating"
+                      },
+                      "formatting": {},
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "text": "",
+          "children": [
+            {
+              "type": "cell",
+              "text": "",
+              "metadata": {
+                "row": 11,
+                "col": 2,
+                "colSpan": 4
+              },
+              "children": [
+                {
+                  "type": "table",
+                  "text": "",
+                  "children": [
+                    {
+                      "type": "row",
+                      "text": "",
+                      "children": [
+                        {
+                          "type": "cell",
+                          "text": "",
+                          "metadata": {
+                            "row": 0,
+                            "col": 0,
+                            "backgroundColor": "#000000"
+                          },
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "text": "",
+                              "metadata": {
+                                "spacing": {
+                                  "after": 0
+                                }
+                              },
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "type": "cell",
+                          "text": "",
+                          "metadata": {
+                            "row": 0,
+                            "col": 1,
+                            "backgroundColor": "#000000"
+                          },
+                          "children": [
+                            {
+                              "type": "paragraph",
+                              "text": "",
+                              "metadata": {
+                                "spacing": {
+                                  "after": 0
+                                }
+                              },
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "text": "",
+                  "metadata": {
+                    "spacing": {
+                      "after": 0
+                    }
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "",
+      "metadata": {},
+      "children": []
+    }
+  ],
+  "attachments": [],
+  "warnings": []
+}

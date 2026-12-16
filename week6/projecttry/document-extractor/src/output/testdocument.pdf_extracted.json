@@ -1,0 +1,1788 @@
+{
+  "fileName": "testdocument.pdf",
+  "fileType": "pdf",
+  "extractedAt": "2026-11-19T04:59:21.977Z",
+  "metadata": {
+    "pages": 1,
+    "created": "2026-11-18T07:12:15.000Z",
+    "modified": "2026-11-18T07:12:15.000Z",
+    "language": "en-US",
+    "nativeProperties": {
+      "PDFFormatVersion": "1.5",
+      "Language": "en-US",
+      "EncryptFilterName": null,
+      "IsLinearized": false,
+      "IsAcroFormPresent": false,
+      "IsXFAPresent": false,
+      "IsCollectionPresent": false,
+      "IsSignaturesPresent": false,
+      "Producer": "Microsoft® Word 2013",
+      "Creator": "Microsoft® Word 2013",
+      "CreationDate": "D:20261118124215+05'30'",
+      "ModDate": "D:20261118124215+05'30'",
+      "tagged": true,
+      "markInfo": {
+        "Marked": true,
+        "UserProperties": false,
+        "Suspects": false
+      },
+      "permissions": "all"
+    },
+    "pageSetup": {
+      "width": 612,
+      "height": 792
+    }
+  },
+  "text": "1234 Street Name\nCity, State 00000\n(123) 456–7890\nyourname@example.com\n\nYour\n\nName\n\nState your career goals and show how they align with the job description you’re\ntargeting. Be brief and keep it from sounding generic. Be yourself.\n\nJob Title                      Job Title                      Job Title\n\nCompany Name                   Company Name                   Company Name\nYear - Year                    Year – Year                    Year – Year\n\nSummarize your key             Summarize your key             Summarize your key\nresponsibilities and           responsibilities and           responsibilities and\naccomplishments. Where         accomplishments. Here again,   accomplishments. Where\nappropriate, use the language  take any opportunity to use    appropriate, use the language\nand words you find in the      words you find in the job      and words you find in the job\nspecific job description. Be   description. Be brief.         description. Be concise,\nconcise, targeting 3-5 key                                    targeting 3-5 key areas.\nareas.\n\nDegree Title                   Skill Type                                              9/10\n\nSchool Name                    Skill Type                                              7/10\nYear – Year\n                               Skill Type                                             10/10",
+  "markdown": "---\ncreated: 2026-11-18T07:12:15.000Z\nmodified: 2026-11-18T07:12:15.000Z\n---\n\n---\n\n<table>\n  <tr>\n    <td><p>1234 Street Name</p><p>City, State 00000</p><p>(123) 456–7890</p><p>yourname@example.com</p></td>\n  </tr>\n  <tr>\n    <td><p><b>Your Name</b></p></td>\n  </tr>\n  <tr>\n    <td><p>State your career goals and show how they align with the job description you’re targeting. Be brief and keep it from sounding generic. Be yourself.</p></td>\n  </tr>\n  <tr>\n    <td><p><b>Job Title</b></p></td>\n    <td><p><b>Job Title</b></p></td>\n    <td><p><b>Job Title</b></p></td>\n  </tr>\n  <tr>\n    <td><p>Company Name</p><p>Year - Year</p></td>\n    <td></td>\n    <td><p>Company Name</p><p>Year – Year</p></td>\n    <td></td>\n    <td><p>Company Name</p><p>Year – Year</p></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td><p>Summarize your key responsibilities and accomplishments. Where appropriate, use the language and words you find in the specific job description. Be concise, targeting 3-5 key areas.</p></td>\n    <td><p>Summarize your key responsibilities and accomplishments. Here again, take any opportunity to use words you find in the job description. Be brief.</p></td>\n    <td><p>Summarize your key responsibilities and accomplishments. Where appropriate, use the language and words you find in the job description. Be concise, targeting 3-5 key areas.</p></td>\n  </tr>\n  <tr>\n    <td><p><b>Degree Title</b></p></td>\n    <td></td>\n    <td><p>Skill Type</p></td>\n    <td><p>9/10</p></td>\n  </tr>\n  <tr>\n    <td></td>\n    <td></td>\n    <td><table>\n  <tr>\n    <td></td>\n    <td></td>\n  </tr>\n</table>\n</td>\n  </tr>\n  <tr>\n    <td><p>School Name</p><p>Year – Year</p></td>\n    <td><p>Skill Type</p></td>\n    <td><p>7/10</p></td>\n  </tr>\n  <tr>\n    <td></td>\n    <td><table>\n  <tr>\n    <td></td>\n    <td></td>\n  </tr>\n</table>\n</td>\n  </tr>\n  <tr>\n    <td></td>\n    <td><p>Skill Type</p></td>\n    <td><p>10/10</p></td>\n  </tr>\n  <tr>\n    <td></td>\n    <td><table>\n  <tr>\n    <td></td>\n    <td></td>\n  </tr>\n</table>\n</td>\n  </tr>\n</table>",
+  "content": [
+    {
+      "type": "page",
+      "children": [
+        {
+          "type": "table",
+          "children": [
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "cell",
+                  "text": "1234 Street Name City, State 00000 (123) 456–7890 yourname@example.com",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "text": "1234 Street Name",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "1234 Street Name",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 175.34,
+                            "y": 63.25,
+                            "width": 73.19,
+                            "height": 10.04,
+                            "baseline": 71.4
+                          }
+                        }
+                      ],
+                      "bounds": {
+                        "x": 175.34,
+                        "y": 63.25,
+                        "width": 73.19,
+                        "height": 10.04
+                      }
+                    },
+                    {
+                      "type": "paragraph",
+                      "text": "City, State 00000",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "City, State 00000",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 175.34,
+                            "y": 76.72,
+                            "width": 69.1,
+                            "height": 10.04,
+                            "baseline": 84.86
+                          }
+                        }
+                      ],
+                      "bounds": {
+                        "x": 175.34,
+                        "y": 76.72,
+                        "width": 69.1,
+                        "height": 10.04
+                      }
+                    },
+                    {
+                      "type": "paragraph",
+                      "text": "(123) 456–7890",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "(123) 456–7890",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 175.34,
+                            "y": 90.15,
+                            "width": 63.7,
+                            "height": 10.04,
+                            "baseline": 98.3
+                          }
+                        }
+                      ],
+                      "bounds": {
+                        "x": 175.34,
+                        "y": 90.15,
+                        "width": 63.7,
+                        "height": 10.04
+                      }
+                    },
+                    {
+                      "type": "paragraph",
+                      "text": "yourname@example.com",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "yourname@example.com",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 175.34,
+                            "y": 103.6,
+                            "width": 102.74,
+                            "height": 10.04,
+                            "baseline": 111.74
+                          }
+                        }
+                      ],
+                      "bounds": {
+                        "x": 175.34,
+                        "y": 103.6,
+                        "width": 102.74,
+                        "height": 10.04
+                      }
+                    }
+                  ],
+                  "metadata": {
+                    "row": 0,
+                    "col": 0
+                  },
+                  "bounds": {
+                    "x": 175.34,
+                    "y": 63.25,
+                    "width": 102.73999999999998,
+                    "height": 50.389999999999986
+                  }
+                }
+              ],
+              "text": "1234 Street Name City, State 00000 (123) 456–7890 yourname@example.com",
+              "bounds": {
+                "x": 175.34,
+                "y": 63.25,
+                "width": 102.73999999999998,
+                "height": 50.389999999999986
+              }
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "cell",
+                  "text": "Your Name",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "text": "Your Name",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Your ",
+                          "formatting": {
+                            "font": "Arial-BoldMT",
+                            "bold": true,
+                            "size": "48pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 175.34,
+                            "y": 153.5,
+                            "width": 109.34,
+                            "height": 53.52,
+                            "baseline": 196.94
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": "Name",
+                          "formatting": {
+                            "font": "Arial-BoldMT",
+                            "bold": true,
+                            "size": "48pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 175.34,
+                            "y": 203.18,
+                            "width": 130.7,
+                            "height": 53.52,
+                            "baseline": 246.62
+                          }
+                        }
+                      ],
+                      "bounds": {
+                        "x": 175.34,
+                        "y": 153.5,
+                        "width": 130.7,
+                        "height": 103.2
+                      }
+                    }
+                  ],
+                  "metadata": {
+                    "row": 1,
+                    "col": 0
+                  },
+                  "bounds": {
+                    "x": 175.34,
+                    "y": 153.5,
+                    "width": 130.7,
+                    "height": 103.2
+                  }
+                }
+              ],
+              "text": "Your Name",
+              "bounds": {
+                "x": 175.34,
+                "y": 153.5,
+                "width": 130.7,
+                "height": 103.2
+              }
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "cell",
+                  "text": "State your career goals and show how they align with the job description you’re targeting. Be brief and keep it from sounding generic. Be yourself.",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "text": "State your career goals and show how they align with the job description you’re targeting. Be brief and keep it from sounding generic. Be yourself.",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "State your career goals and show how they align with the job description you’re ",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "11pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 175.34,
+                            "y": 279.26,
+                            "width": 384.96,
+                            "height": 12.33,
+                            "baseline": 289.25
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": "targeting. Be brief and keep it from sounding generic. Be yourself.",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "11pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 175.34,
+                            "y": 295.7,
+                            "width": 319.72,
+                            "height": 12.31,
+                            "baseline": 305.69
+                          }
+                        }
+                      ],
+                      "bounds": {
+                        "x": 175.34,
+                        "y": 279.26,
+                        "width": 384.96,
+                        "height": 28.75
+                      }
+                    }
+                  ],
+                  "metadata": {
+                    "row": 2,
+                    "col": 0
+                  },
+                  "bounds": {
+                    "x": 175.34,
+                    "y": 279.26,
+                    "width": 384.96,
+                    "height": 28.75
+                  }
+                }
+              ],
+              "text": "State your career goals and show how they align with the job description you’re targeting. Be brief and keep it from sounding generic. Be yourself.",
+              "bounds": {
+                "x": 175.34,
+                "y": 279.26,
+                "width": 384.96,
+                "height": 28.75
+              }
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "cell",
+                  "text": "Job Title",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "text": "Job Title",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Job Title",
+                          "formatting": {
+                            "font": "Arial-BoldMT",
+                            "bold": true,
+                            "size": "11pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 175.34,
+                            "y": 338.06,
+                            "width": 45.35,
+                            "height": 12.31,
+                            "baseline": 348.05
+                          }
+                        }
+                      ],
+                      "bounds": {
+                        "x": 175.34,
+                        "y": 338.06,
+                        "width": 45.35,
+                        "height": 12.31
+                      }
+                    }
+                  ],
+                  "metadata": {
+                    "row": 3,
+                    "col": 0
+                  },
+                  "bounds": {
+                    "x": 175.34,
+                    "y": 338.06,
+                    "width": 45.35,
+                    "height": 12.31
+                  }
+                },
+                {
+                  "type": "cell",
+                  "text": "Job Title",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "text": "Job Title",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Job Title",
+                          "formatting": {
+                            "font": "Arial-BoldMT",
+                            "bold": true,
+                            "size": "11pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 308.69,
+                            "y": 338.06,
+                            "width": 45.38,
+                            "height": 12.31,
+                            "baseline": 348.05
+                          }
+                        }
+                      ],
+                      "bounds": {
+                        "x": 308.69,
+                        "y": 338.06,
+                        "width": 45.38,
+                        "height": 12.31
+                      }
+                    }
+                  ],
+                  "metadata": {
+                    "row": 3,
+                    "col": 1
+                  },
+                  "bounds": {
+                    "x": 308.69,
+                    "y": 338.06,
+                    "width": 45.38,
+                    "height": 12.31
+                  }
+                },
+                {
+                  "type": "cell",
+                  "text": "Job Title",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "text": "Job Title",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Job Title",
+                          "formatting": {
+                            "font": "Arial-BoldMT",
+                            "bold": true,
+                            "size": "11pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 444.79,
+                            "y": 338.06,
+                            "width": 45.35,
+                            "height": 12.31,
+                            "baseline": 348.05
+                          }
+                        }
+                      ],
+                      "bounds": {
+                        "x": 444.79,
+                        "y": 338.06,
+                        "width": 45.35,
+                        "height": 12.31
+                      }
+                    }
+                  ],
+                  "metadata": {
+                    "row": 3,
+                    "col": 2
+                  },
+                  "bounds": {
+                    "x": 444.79,
+                    "y": 338.06,
+                    "width": 45.35,
+                    "height": 12.31
+                  }
+                }
+              ],
+              "text": "Job Title Job Title Job Title",
+              "bounds": {
+                "x": 175.34,
+                "y": 338.06,
+                "width": 314.80000000000007,
+                "height": 12.310000000000002
+              }
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "cell",
+                  "text": "Company Name Year - Year",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "text": "Company Name",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Company Name",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 175.34,
+                            "y": 372.91,
+                            "width": 65.08,
+                            "height": 10.04,
+                            "baseline": 381.05
+                          }
+                        }
+                      ],
+                      "bounds": {
+                        "x": 175.34,
+                        "y": 372.91,
+                        "width": 65.08,
+                        "height": 10.04
+                      }
+                    },
+                    {
+                      "type": "paragraph",
+                      "text": "Year - Year",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Year - Year",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 175.34,
+                            "y": 386.35,
+                            "width": 45.97,
+                            "height": 10.04,
+                            "baseline": 394.49
+                          }
+                        }
+                      ],
+                      "bounds": {
+                        "x": 175.34,
+                        "y": 386.35,
+                        "width": 45.97,
+                        "height": 10.04
+                      }
+                    }
+                  ],
+                  "metadata": {
+                    "row": 4,
+                    "col": 0
+                  },
+                  "bounds": {
+                    "x": 175.34,
+                    "y": 372.91,
+                    "width": 65.08000000000001,
+                    "height": 23.480000000000018
+                  }
+                },
+                {
+                  "type": "cell",
+                  "text": "",
+                  "children": [],
+                  "metadata": {
+                    "row": 4,
+                    "col": 1
+                  }
+                },
+                {
+                  "type": "cell",
+                  "text": "Company Name Year – Year",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "text": "Company Name",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Company Name",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 308.69,
+                            "y": 372.91,
+                            "width": 65.08,
+                            "height": 10.04,
+                            "baseline": 381.05
+                          }
+                        }
+                      ],
+                      "bounds": {
+                        "x": 308.69,
+                        "y": 372.91,
+                        "width": 65.08,
+                        "height": 10.04
+                      }
+                    },
+                    {
+                      "type": "paragraph",
+                      "text": "Year – Year",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Year – Year",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 308.69,
+                            "y": 386.35,
+                            "width": 48,
+                            "height": 10.04,
+                            "baseline": 394.49
+                          }
+                        }
+                      ],
+                      "bounds": {
+                        "x": 308.69,
+                        "y": 386.35,
+                        "width": 48,
+                        "height": 10.04
+                      }
+                    }
+                  ],
+                  "metadata": {
+                    "row": 4,
+                    "col": 2
+                  },
+                  "bounds": {
+                    "x": 308.69,
+                    "y": 372.91,
+                    "width": 65.07999999999998,
+                    "height": 23.480000000000018
+                  }
+                },
+                {
+                  "type": "cell",
+                  "text": "",
+                  "children": [],
+                  "metadata": {
+                    "row": 4,
+                    "col": 3
+                  }
+                },
+                {
+                  "type": "cell",
+                  "text": "Company Name Year – Year",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "text": "Company Name",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Company Name",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 444.79,
+                            "y": 372.91,
+                            "width": 65.08,
+                            "height": 10.04,
+                            "baseline": 381.05
+                          }
+                        }
+                      ],
+                      "bounds": {
+                        "x": 444.79,
+                        "y": 372.91,
+                        "width": 65.08,
+                        "height": 10.04
+                      }
+                    },
+                    {
+                      "type": "paragraph",
+                      "text": "Year – Year",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Year – Year",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 444.79,
+                            "y": 386.35,
+                            "width": 48.01,
+                            "height": 10.04,
+                            "baseline": 394.49
+                          }
+                        }
+                      ],
+                      "bounds": {
+                        "x": 444.79,
+                        "y": 386.35,
+                        "width": 48.01,
+                        "height": 10.04
+                      }
+                    }
+                  ],
+                  "metadata": {
+                    "row": 4,
+                    "col": 4
+                  },
+                  "bounds": {
+                    "x": 444.79,
+                    "y": 372.91,
+                    "width": 65.07999999999998,
+                    "height": 23.480000000000018
+                  }
+                },
+                {
+                  "type": "cell",
+                  "text": "",
+                  "children": [],
+                  "metadata": {
+                    "row": 4,
+                    "col": 5
+                  }
+                }
+              ],
+              "text": "Company Name Year - Year  Company Name Year – Year  Company Name Year – Year",
+              "bounds": {
+                "x": 175.34,
+                "y": 372.91,
+                "width": 334.53,
+                "height": 23.480000000000018
+              }
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "cell",
+                  "text": "Summarize your key responsibilities and accomplishments. Where appropriate, use the language and words you find in the specific job description. Be concise, targeting 3-5 key areas.",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "text": "Summarize your key responsibilities and accomplishments. Where appropriate, use the language and words you find in the specific job description. Be concise, targeting 3-5 key areas.",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Summarize your key ",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 175.7,
+                            "y": 429.57,
+                            "width": 82.06,
+                            "height": 10.04,
+                            "baseline": 437.71
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": "responsibilities and ",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 175.7,
+                            "y": 443.01,
+                            "width": 76.54,
+                            "height": 10.04,
+                            "baseline": 451.15
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": "accomplishments. Where ",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 175.7,
+                            "y": 456.45,
+                            "width": 101.04,
+                            "height": 10.04,
+                            "baseline": 464.59
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": "appropriate, use the language ",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 175.7,
+                            "y": 470.01,
+                            "width": 119.57,
+                            "height": 10.04,
+                            "baseline": 478.15
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": "and words you find in the ",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 175.7,
+                            "y": 483.45,
+                            "width": 100.06,
+                            "height": 10.04,
+                            "baseline": 491.59
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": "specific job description. Be ",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 175.7,
+                            "y": 496.89,
+                            "width": 106.54,
+                            "height": 10.04,
+                            "baseline": 505.03
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": "concise, targeting 3-5 key ",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 175.7,
+                            "y": 510.33,
+                            "width": 102.67,
+                            "height": 10.04,
+                            "baseline": 518.47
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": "areas.",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 175.7,
+                            "y": 523.77,
+                            "width": 25.03,
+                            "height": 10.04,
+                            "baseline": 531.91
+                          }
+                        }
+                      ],
+                      "bounds": {
+                        "x": 175.7,
+                        "y": 429.57,
+                        "width": 119.57,
+                        "height": 104.24
+                      }
+                    }
+                  ],
+                  "metadata": {
+                    "row": 5,
+                    "col": 0
+                  },
+                  "bounds": {
+                    "x": 175.7,
+                    "y": 429.57,
+                    "width": 119.57,
+                    "height": 104.24
+                  }
+                },
+                {
+                  "type": "cell",
+                  "text": "Summarize your key responsibilities and accomplishments. Here again, take any opportunity to use words you find in the job description. Be brief.",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "text": "Summarize your key responsibilities and accomplishments. Here again, take any opportunity to use words you find in the job description. Be brief.",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Summarize your key ",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 309.05,
+                            "y": 429.57,
+                            "width": 82.06,
+                            "height": 10.04,
+                            "baseline": 437.71
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": "responsibilities and ",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 309.05,
+                            "y": 443.01,
+                            "width": 76.54,
+                            "height": 10.04,
+                            "baseline": 451.15
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": "accomplishments. Here again, ",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 309.05,
+                            "y": 456.45,
+                            "width": 121.06,
+                            "height": 10.04,
+                            "baseline": 464.59
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": "take any opportunity to use ",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 309.05,
+                            "y": 470.01,
+                            "width": 108.09,
+                            "height": 10.04,
+                            "baseline": 478.15
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": "words you find in the job ",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 309.05,
+                            "y": 483.45,
+                            "width": 97.06,
+                            "height": 10.04,
+                            "baseline": 491.59
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": "description. Be brief.",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 309.05,
+                            "y": 496.89,
+                            "width": 82.07,
+                            "height": 10.04,
+                            "baseline": 505.03
+                          }
+                        }
+                      ],
+                      "bounds": {
+                        "x": 309.05,
+                        "y": 429.57,
+                        "width": 121.06,
+                        "height": 77.36
+                      }
+                    }
+                  ],
+                  "metadata": {
+                    "row": 5,
+                    "col": 1
+                  },
+                  "bounds": {
+                    "x": 309.05,
+                    "y": 429.57,
+                    "width": 121.06,
+                    "height": 77.36
+                  }
+                },
+                {
+                  "type": "cell",
+                  "text": "Summarize your key responsibilities and accomplishments. Where appropriate, use the language and words you find in the job description. Be concise, targeting 3-5 key areas.",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "text": "Summarize your key responsibilities and accomplishments. Where appropriate, use the language and words you find in the job description. Be concise, targeting 3-5 key areas.",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Summarize your key ",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 445.15,
+                            "y": 429.57,
+                            "width": 82.06,
+                            "height": 10.04,
+                            "baseline": 437.71
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": "responsibilities and ",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 445.15,
+                            "y": 443.01,
+                            "width": 76.54,
+                            "height": 10.04,
+                            "baseline": 451.15
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": "accomplishments. Where ",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 445.15,
+                            "y": 456.45,
+                            "width": 101.04,
+                            "height": 10.04,
+                            "baseline": 464.59
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": "appropriate, use the language ",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 445.15,
+                            "y": 470.01,
+                            "width": 119.68,
+                            "height": 10.04,
+                            "baseline": 478.15
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": "and words you find in the job ",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 445.15,
+                            "y": 483.45,
+                            "width": 114.56,
+                            "height": 10.04,
+                            "baseline": 491.59
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": "description. Be concise, ",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 445.15,
+                            "y": 496.89,
+                            "width": 95.04,
+                            "height": 10.04,
+                            "baseline": 505.03
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "text": "targeting 3-5 key areas.",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 445.15,
+                            "y": 510.33,
+                            "width": 94.64,
+                            "height": 10.04,
+                            "baseline": 518.47
+                          }
+                        }
+                      ],
+                      "bounds": {
+                        "x": 445.15,
+                        "y": 429.57,
+                        "width": 119.68,
+                        "height": 90.8
+                      }
+                    }
+                  ],
+                  "metadata": {
+                    "row": 5,
+                    "col": 2
+                  },
+                  "bounds": {
+                    "x": 445.15,
+                    "y": 429.57,
+                    "width": 119.68,
+                    "height": 90.8
+                  }
+                }
+              ],
+              "text": "Summarize your key responsibilities and accomplishments. Where appropriate, use the language and words you find in the specific job description. Be concise, targeting 3-5 key areas. Summarize your key responsibilities and accomplishments. Here again, take any opportunity to use words you find in the job description. Be brief. Summarize your key responsibilities and accomplishments. Where appropriate, use the language and words you find in the job description. Be concise, targeting 3-5 key areas.",
+              "bounds": {
+                "x": 175.7,
+                "y": 429.57,
+                "width": 389.12999999999994,
+                "height": 104.23999999999995
+              }
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "cell",
+                  "text": "Degree Title",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "text": "Degree Title",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Degree Title",
+                          "formatting": {
+                            "font": "Arial-BoldMT",
+                            "bold": true,
+                            "size": "11pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 175.34,
+                            "y": 589.12,
+                            "width": 63.1,
+                            "height": 12.31,
+                            "baseline": 599.11
+                          }
+                        }
+                      ],
+                      "bounds": {
+                        "x": 175.34,
+                        "y": 589.12,
+                        "width": 63.1,
+                        "height": 12.31
+                      }
+                    }
+                  ],
+                  "metadata": {
+                    "row": 6,
+                    "col": 0
+                  },
+                  "bounds": {
+                    "x": 175.34,
+                    "y": 589.12,
+                    "width": 63.1,
+                    "height": 12.31
+                  }
+                },
+                {
+                  "type": "cell",
+                  "text": "",
+                  "children": [],
+                  "metadata": {
+                    "row": 6,
+                    "col": 1
+                  }
+                },
+                {
+                  "type": "cell",
+                  "text": "Skill Type",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "text": "Skill Type",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Skill Type",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt"
+                          },
+                          "bounds": {
+                            "x": 308.69,
+                            "y": 593.52,
+                            "width": 38.92,
+                            "height": 10.04,
+                            "baseline": 601.66
+                          }
+                        }
+                      ],
+                      "bounds": {
+                        "x": 308.69,
+                        "y": 593.52,
+                        "width": 38.92,
+                        "height": 10.04
+                      }
+                    }
+                  ],
+                  "metadata": {
+                    "row": 6,
+                    "col": 2
+                  },
+                  "bounds": {
+                    "x": 308.69,
+                    "y": 593.52,
+                    "width": 38.92,
+                    "height": 10.04
+                  }
+                },
+                {
+                  "type": "cell",
+                  "text": "9/10",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "text": "9/10",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "9/10",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt"
+                          },
+                          "bounds": {
+                            "x": 552.34,
+                            "y": 593.52,
+                            "width": 17.59,
+                            "height": 10.04,
+                            "baseline": 601.66
+                          }
+                        }
+                      ],
+                      "bounds": {
+                        "x": 552.34,
+                        "y": 593.52,
+                        "width": 17.59,
+                        "height": 10.04
+                      }
+                    }
+                  ],
+                  "metadata": {
+                    "row": 6,
+                    "col": 3
+                  },
+                  "bounds": {
+                    "x": 552.34,
+                    "y": 593.52,
+                    "width": 17.59,
+                    "height": 10.04
+                  }
+                }
+              ],
+              "text": "Degree Title  Skill Type 9/10",
+              "bounds": {
+                "x": 175.34,
+                "y": 589.12,
+                "width": 394.59000000000003,
+                "height": 14.43999999999994
+              }
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "cell",
+                  "text": "",
+                  "children": [],
+                  "metadata": {
+                    "row": 7,
+                    "col": 0
+                  }
+                },
+                {
+                  "type": "cell",
+                  "text": "",
+                  "children": [],
+                  "metadata": {
+                    "row": 7,
+                    "col": 1
+                  }
+                },
+                {
+                  "type": "cell",
+                  "text": "",
+                  "children": [
+                    {
+                      "type": "table",
+                      "children": [
+                        {
+                          "type": "row",
+                          "children": [
+                            {
+                              "type": "cell",
+                              "text": "",
+                              "children": [],
+                              "metadata": {
+                                "row": 0,
+                                "col": 0
+                              }
+                            },
+                            {
+                              "type": "cell",
+                              "text": "",
+                              "children": [],
+                              "metadata": {
+                                "row": 0,
+                                "col": 1
+                              }
+                            }
+                          ],
+                          "text": ""
+                        }
+                      ],
+                      "text": ""
+                    }
+                  ],
+                  "metadata": {
+                    "row": 7,
+                    "col": 2
+                  }
+                }
+              ],
+              "text": ""
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "cell",
+                  "text": "School Name Year – Year",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "text": "School Name",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "School Name",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 175.34,
+                            "y": 632.04,
+                            "width": 54.04,
+                            "height": 10.04,
+                            "baseline": 640.18
+                          }
+                        }
+                      ],
+                      "bounds": {
+                        "x": 175.34,
+                        "y": 632.04,
+                        "width": 54.04,
+                        "height": 10.04
+                      }
+                    },
+                    {
+                      "type": "paragraph",
+                      "text": "Year – Year",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Year – Year",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt",
+                            "color": "#231f20"
+                          },
+                          "bounds": {
+                            "x": 175.34,
+                            "y": 645.48,
+                            "width": 48.01,
+                            "height": 10.04,
+                            "baseline": 653.62
+                          }
+                        }
+                      ],
+                      "bounds": {
+                        "x": 175.34,
+                        "y": 645.48,
+                        "width": 48.01,
+                        "height": 10.04
+                      }
+                    }
+                  ],
+                  "metadata": {
+                    "row": 8,
+                    "col": 0
+                  },
+                  "bounds": {
+                    "x": 175.34,
+                    "y": 632.04,
+                    "width": 54.03999999999999,
+                    "height": 23.480000000000018
+                  }
+                },
+                {
+                  "type": "cell",
+                  "text": "Skill Type",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "text": "Skill Type",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Skill Type",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt"
+                          },
+                          "bounds": {
+                            "x": 308.69,
+                            "y": 631.32,
+                            "width": 38.92,
+                            "height": 10.04,
+                            "baseline": 639.46
+                          }
+                        }
+                      ],
+                      "bounds": {
+                        "x": 308.69,
+                        "y": 631.32,
+                        "width": 38.92,
+                        "height": 10.04
+                      }
+                    }
+                  ],
+                  "metadata": {
+                    "row": 8,
+                    "col": 1
+                  },
+                  "bounds": {
+                    "x": 308.69,
+                    "y": 631.32,
+                    "width": 38.92,
+                    "height": 10.04
+                  }
+                },
+                {
+                  "type": "cell",
+                  "text": "7/10",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "text": "7/10",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "7/10",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt"
+                          },
+                          "bounds": {
+                            "x": 552.34,
+                            "y": 631.32,
+                            "width": 17.59,
+                            "height": 10.04,
+                            "baseline": 639.46
+                          }
+                        }
+                      ],
+                      "bounds": {
+                        "x": 552.34,
+                        "y": 631.32,
+                        "width": 17.59,
+                        "height": 10.04
+                      }
+                    }
+                  ],
+                  "metadata": {
+                    "row": 8,
+                    "col": 2
+                  },
+                  "bounds": {
+                    "x": 552.34,
+                    "y": 631.32,
+                    "width": 17.59,
+                    "height": 10.04
+                  }
+                }
+              ],
+              "text": "School Name Year – Year Skill Type 7/10",
+              "bounds": {
+                "x": 175.34,
+                "y": 631.32,
+                "width": 394.59000000000003,
+                "height": 24.199999999999932
+              }
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "cell",
+                  "text": "",
+                  "children": [],
+                  "metadata": {
+                    "row": 9,
+                    "col": 0
+                  }
+                },
+                {
+                  "type": "cell",
+                  "text": "",
+                  "children": [
+                    {
+                      "type": "table",
+                      "children": [
+                        {
+                          "type": "row",
+                          "children": [
+                            {
+                              "type": "cell",
+                              "text": "",
+                              "children": [],
+                              "metadata": {
+                                "row": 0,
+                                "col": 0
+                              }
+                            },
+                            {
+                              "type": "cell",
+                              "text": "",
+                              "children": [],
+                              "metadata": {
+                                "row": 0,
+                                "col": 1
+                              }
+                            }
+                          ],
+                          "text": ""
+                        }
+                      ],
+                      "text": ""
+                    }
+                  ],
+                  "metadata": {
+                    "row": 9,
+                    "col": 1
+                  }
+                }
+              ],
+              "text": ""
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "cell",
+                  "text": "",
+                  "children": [],
+                  "metadata": {
+                    "row": 10,
+                    "col": 0
+                  }
+                },
+                {
+                  "type": "cell",
+                  "text": "Skill Type",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "text": "Skill Type",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "Skill Type",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt"
+                          },
+                          "bounds": {
+                            "x": 308.69,
+                            "y": 666.6,
+                            "width": 38.92,
+                            "height": 10.04,
+                            "baseline": 674.74
+                          }
+                        }
+                      ],
+                      "bounds": {
+                        "x": 308.69,
+                        "y": 666.6,
+                        "width": 38.92,
+                        "height": 10.04
+                      }
+                    }
+                  ],
+                  "metadata": {
+                    "row": 10,
+                    "col": 1
+                  },
+                  "bounds": {
+                    "x": 308.69,
+                    "y": 666.6,
+                    "width": 38.92,
+                    "height": 10.04
+                  }
+                },
+                {
+                  "type": "cell",
+                  "text": "10/10",
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "text": "10/10",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "10/10",
+                          "formatting": {
+                            "font": "ArialMT",
+                            "size": "9pt"
+                          },
+                          "bounds": {
+                            "x": 547.3,
+                            "y": 666.6,
+                            "width": 22.63,
+                            "height": 10.04,
+                            "baseline": 674.74
+                          }
+                        }
+                      ],
+                      "bounds": {
+                        "x": 547.3,
+                        "y": 666.6,
+                        "width": 22.63,
+                        "height": 10.04
+                      }
+                    }
+                  ],
+                  "metadata": {
+                    "row": 10,
+                    "col": 2
+                  },
+                  "bounds": {
+                    "x": 547.3,
+                    "y": 666.6,
+                    "width": 22.63,
+                    "height": 10.04
+                  }
+                }
+              ],
+              "text": "Skill Type 10/10",
+              "bounds": {
+                "x": 308.69,
+                "y": 666.6,
+                "width": 261.23999999999995,
+                "height": 10.039999999999964
+              }
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "cell",
+                  "text": "",
+                  "children": [],
+                  "metadata": {
+                    "row": 11,
+                    "col": 0
+                  }
+                },
+                {
+                  "type": "cell",
+                  "text": "",
+                  "children": [
+                    {
+                      "type": "table",
+                      "children": [
+                        {
+                          "type": "row",
+                          "children": [
+                            {
+                              "type": "cell",
+                              "text": "",
+                              "children": [],
+                              "metadata": {
+                                "row": 0,
+                                "col": 0
+                              }
+                            },
+                            {
+                              "type": "cell",
+                              "text": "",
+                              "children": [],
+                              "metadata": {
+                                "row": 0,
+                                "col": 1
+                              }
+                            }
+                          ],
+                          "text": ""
+                        }
+                      ],
+                      "text": ""
+                    }
+                  ],
+                  "metadata": {
+                    "row": 11,
+                    "col": 1
+                  }
+                }
+              ],
+              "text": ""
+            }
+          ],
+          "text": "1234 Street Name City, State 00000 (123) 456–7890 yourname@example.com\nYour Name\nState your career goals and show how they align with the job description you’re targeting. Be brief and keep it from sounding generic. Be yourself.\nJob Title Job Title Job Title\nCompany Name Year - Year  Company Name Year – Year  Company Name Year – Year\nSummarize your key responsibilities and accomplishments. Where appropriate, use the language and words you find in the specific job description. Be concise, targeting 3-5 key areas. Summarize your key responsibilities and accomplishments. Here again, take any opportunity to use words you find in the job description. Be brief. Summarize your key responsibilities and accomplishments. Where appropriate, use the language and words you find in the job description. Be concise, targeting 3-5 key areas.\nDegree Title  Skill Type 9/10\n\nSchool Name Year – Year Skill Type 7/10\n\nSkill Type 10/10\n",
+          "bounds": {
+            "x": 175.34,
+            "y": 63.25,
+            "width": 394.59000000000003,
+            "height": 613.39
+          }
+        }
+      ],
+      "text": "1234 Street Name City, State 00000 (123) 456–7890 yourname@example.com\nYour Name\nState your career goals and show how they align with the job description you’re targeting. Be brief and keep it from sounding generic. Be yourself.\nJob Title Job Title Job Title\nCompany Name Year - Year  Company Name Year – Year  Company Name Year – Year\nSummarize your key responsibilities and accomplishments. Where appropriate, use the language and words you find in the specific job description. Be concise, targeting 3-5 key areas. Summarize your key responsibilities and accomplishments. Here again, take any opportunity to use words you find in the job description. Be brief. Summarize your key responsibilities and accomplishments. Where appropriate, use the language and words you find in the job description. Be concise, targeting 3-5 key areas.\nDegree Title  Skill Type 9/10\n\nSchool Name Year – Year Skill Type 7/10\n\nSkill Type 10/10\n",
+      "metadata": {
+        "pageNumber": 1,
+        "pageWidth": 612,
+        "pageHeight": 792
+      }
+    }
+  ],
+  "attachments": [],
+  "warnings": []
+}
