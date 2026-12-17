@@ -1,0 +1,34 @@
+enum MeetingStatus {
+  SCHEDULED
+  STARTED
+  ENDED
+  CANCELLED
+}
+
+model Meeting {
+  id String @id @default(uuid()) @db.Uuid
+
+  interpreter_id String @db.Uuid
+  interpreter    Interpreter @relation(fields: [interpreter_id], references: [id])
+
+  zoom_meeting_id   String
+  zoom_meeting_uuid String @unique
+
+  topic           String?
+  scheduled_start DateTime @db.Timestamptz(6)
+  scheduled_end   DateTime @db.Timestamptz(6)
+
+  status MeetingStatus @default(SCHEDULED)
+
+  aattendance Attendance[]
+  billing    Billing?
+
+  created_at DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at DateTime  @updatedAt @db.Timestamptz(6)
+  deleted_at DateTime? @db.Timestamptz(6)
+  created_by String?
+  updated_by String?
+
+
+  @@map("tl_meetings")
+}

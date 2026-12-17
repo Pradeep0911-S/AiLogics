@@ -1,0 +1,23 @@
+model Attendance {
+  id String @id @default(uuid()) @db.Uuid
+
+  meeting_id String @db.Uuid
+  meeting    Meeting @relation(fields: [meeting_id], references: [id])
+
+  interpreter_id String @db.Uuid
+  interpreter    Interpreter @relation(fields: [interpreter_id], references: [id])
+
+  joined_at DateTime @db.Timestamptz(6)
+  left_at   DateTime? @db.Timestamptz(6)
+
+  duration_seconds Int?
+
+  created_at DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at DateTime  @updatedAt @db.Timestamptz(6)
+  deleted_at DateTime? @db.Timestamptz(6)
+  created_by String?
+  updated_by String?
+
+
+  @@map("tl_attendance")
+}

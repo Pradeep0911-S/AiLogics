@@ -1,0 +1,10 @@
+generator client {
+  provider = "prisma-client"
+  output = "../database/prisma-client"
+  moduleFormat = "esm"
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}

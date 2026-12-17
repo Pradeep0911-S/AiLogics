@@ -1,0 +1,17 @@
+model Interpreter {
+  id    String @id @default(uuid()) @db.Uuid
+  name  String
+  email String @unique
+
+  meetings   Meeting[]
+  attendance Attendance[]
+  billings   Billing[]
+
+  created_at DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at DateTime  @updatedAt @db.Timestamptz(6)
+  deleted_at DateTime? @db.Timestamptz(6)
+  created_by String?
+  updated_by String?
+
+  @@map("tl_interpreter_users")
+}
