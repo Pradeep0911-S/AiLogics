@@ -262,8 +262,8 @@ export type AttendanceWhereInput = {
   created_at?: Prisma.DateTimeFilter<"Attendance"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"Attendance"> | Date | string
   deleted_at?: Prisma.DateTimeNullableFilter<"Attendance"> | Date | string | null
-  created_by?: Prisma.StringNullableFilter<"Attendance"> | string | null
-  updated_by?: Prisma.StringNullableFilter<"Attendance"> | string | null
+  created_by?: Prisma.UuidNullableFilter<"Attendance"> | string | null
+  updated_by?: Prisma.UuidNullableFilter<"Attendance"> | string | null
   meeting?: Prisma.XOR<Prisma.MeetingScalarRelationFilter, Prisma.MeetingWhereInput>
   interpreter?: Prisma.XOR<Prisma.InterpreterScalarRelationFilter, Prisma.InterpreterWhereInput>
 }
@@ -297,8 +297,8 @@ export type AttendanceWhereUniqueInput = Prisma.AtLeast<{
   created_at?: Prisma.DateTimeFilter<"Attendance"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"Attendance"> | Date | string
   deleted_at?: Prisma.DateTimeNullableFilter<"Attendance"> | Date | string | null
-  created_by?: Prisma.StringNullableFilter<"Attendance"> | string | null
-  updated_by?: Prisma.StringNullableFilter<"Attendance"> | string | null
+  created_by?: Prisma.UuidNullableFilter<"Attendance"> | string | null
+  updated_by?: Prisma.UuidNullableFilter<"Attendance"> | string | null
   meeting?: Prisma.XOR<Prisma.MeetingScalarRelationFilter, Prisma.MeetingWhereInput>
   interpreter?: Prisma.XOR<Prisma.InterpreterScalarRelationFilter, Prisma.InterpreterWhereInput>
 }, "id">
@@ -335,8 +335,8 @@ export type AttendanceScalarWhereWithAggregatesInput = {
   created_at?: Prisma.DateTimeWithAggregatesFilter<"Attendance"> | Date | string
   updated_at?: Prisma.DateTimeWithAggregatesFilter<"Attendance"> | Date | string
   deleted_at?: Prisma.DateTimeNullableWithAggregatesFilter<"Attendance"> | Date | string | null
-  created_by?: Prisma.StringNullableWithAggregatesFilter<"Attendance"> | string | null
-  updated_by?: Prisma.StringNullableWithAggregatesFilter<"Attendance"> | string | null
+  created_by?: Prisma.UuidNullableWithAggregatesFilter<"Attendance"> | string | null
+  updated_by?: Prisma.UuidNullableWithAggregatesFilter<"Attendance"> | string | null
 }
 
 export type AttendanceCreateInput = {
@@ -349,7 +349,7 @@ export type AttendanceCreateInput = {
   deleted_at?: Date | string | null
   created_by?: string | null
   updated_by?: string | null
-  meeting: Prisma.MeetingCreateNestedOneWithoutAattendanceInput
+  meeting: Prisma.MeetingCreateNestedOneWithoutAttendanceInput
   interpreter: Prisma.InterpreterCreateNestedOneWithoutAttendanceInput
 }
 
@@ -377,7 +377,7 @@ export type AttendanceUpdateInput = {
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updated_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  meeting?: Prisma.MeetingUpdateOneRequiredWithoutAattendanceNestedInput
+  meeting?: Prisma.MeetingUpdateOneRequiredWithoutAttendanceNestedInput
   interpreter?: Prisma.InterpreterUpdateOneRequiredWithoutAttendanceNestedInput
 }
 
@@ -613,7 +613,7 @@ export type AttendanceCreateWithoutInterpreterInput = {
   deleted_at?: Date | string | null
   created_by?: string | null
   updated_by?: string | null
-  meeting: Prisma.MeetingCreateNestedOneWithoutAattendanceInput
+  meeting: Prisma.MeetingCreateNestedOneWithoutAttendanceInput
 }
 
 export type AttendanceUncheckedCreateWithoutInterpreterInput = {
@@ -668,8 +668,8 @@ export type AttendanceScalarWhereInput = {
   created_at?: Prisma.DateTimeFilter<"Attendance"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"Attendance"> | Date | string
   deleted_at?: Prisma.DateTimeNullableFilter<"Attendance"> | Date | string | null
-  created_by?: Prisma.StringNullableFilter<"Attendance"> | string | null
-  updated_by?: Prisma.StringNullableFilter<"Attendance"> | string | null
+  created_by?: Prisma.UuidNullableFilter<"Attendance"> | string | null
+  updated_by?: Prisma.UuidNullableFilter<"Attendance"> | string | null
 }
 
 export type AttendanceCreateWithoutMeetingInput = {
@@ -747,7 +747,7 @@ export type AttendanceUpdateWithoutInterpreterInput = {
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updated_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  meeting?: Prisma.MeetingUpdateOneRequiredWithoutAattendanceNestedInput
+  meeting?: Prisma.MeetingUpdateOneRequiredWithoutAttendanceNestedInput
 }
 
 export type AttendanceUncheckedUpdateWithoutInterpreterInput = {

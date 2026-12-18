@@ -204,8 +204,8 @@ export type InterpreterWhereInput = {
   created_at?: Prisma.DateTimeFilter<"Interpreter"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"Interpreter"> | Date | string
   deleted_at?: Prisma.DateTimeNullableFilter<"Interpreter"> | Date | string | null
-  created_by?: Prisma.StringNullableFilter<"Interpreter"> | string | null
-  updated_by?: Prisma.StringNullableFilter<"Interpreter"> | string | null
+  created_by?: Prisma.UuidNullableFilter<"Interpreter"> | string | null
+  updated_by?: Prisma.UuidNullableFilter<"Interpreter"> | string | null
   meetings?: Prisma.MeetingListRelationFilter
   attendance?: Prisma.AttendanceListRelationFilter
   billings?: Prisma.BillingListRelationFilter
@@ -235,8 +235,8 @@ export type InterpreterWhereUniqueInput = Prisma.AtLeast<{
   created_at?: Prisma.DateTimeFilter<"Interpreter"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"Interpreter"> | Date | string
   deleted_at?: Prisma.DateTimeNullableFilter<"Interpreter"> | Date | string | null
-  created_by?: Prisma.StringNullableFilter<"Interpreter"> | string | null
-  updated_by?: Prisma.StringNullableFilter<"Interpreter"> | string | null
+  created_by?: Prisma.UuidNullableFilter<"Interpreter"> | string | null
+  updated_by?: Prisma.UuidNullableFilter<"Interpreter"> | string | null
   meetings?: Prisma.MeetingListRelationFilter
   attendance?: Prisma.AttendanceListRelationFilter
   billings?: Prisma.BillingListRelationFilter
@@ -266,8 +266,8 @@ export type InterpreterScalarWhereWithAggregatesInput = {
   created_at?: Prisma.DateTimeWithAggregatesFilter<"Interpreter"> | Date | string
   updated_at?: Prisma.DateTimeWithAggregatesFilter<"Interpreter"> | Date | string
   deleted_at?: Prisma.DateTimeNullableWithAggregatesFilter<"Interpreter"> | Date | string | null
-  created_by?: Prisma.StringNullableWithAggregatesFilter<"Interpreter"> | string | null
-  updated_by?: Prisma.StringNullableWithAggregatesFilter<"Interpreter"> | string | null
+  created_by?: Prisma.UuidNullableWithAggregatesFilter<"Interpreter"> | string | null
+  updated_by?: Prisma.UuidNullableWithAggregatesFilter<"Interpreter"> | string | null
 }
 
 export type InterpreterCreateInput = {

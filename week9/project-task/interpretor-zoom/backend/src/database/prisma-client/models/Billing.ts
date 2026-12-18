@@ -290,8 +290,8 @@ export type BillingWhereInput = {
   created_at?: Prisma.DateTimeFilter<"Billing"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"Billing"> | Date | string
   deleted_at?: Prisma.DateTimeNullableFilter<"Billing"> | Date | string | null
-  created_by?: Prisma.StringNullableFilter<"Billing"> | string | null
-  updated_by?: Prisma.StringNullableFilter<"Billing"> | string | null
+  created_by?: Prisma.UuidNullableFilter<"Billing"> | string | null
+  updated_by?: Prisma.UuidNullableFilter<"Billing"> | string | null
   meeting?: Prisma.XOR<Prisma.MeetingScalarRelationFilter, Prisma.MeetingWhereInput>
   interpreter?: Prisma.XOR<Prisma.InterpreterScalarRelationFilter, Prisma.InterpreterWhereInput>
 }
@@ -329,8 +329,8 @@ export type BillingWhereUniqueInput = Prisma.AtLeast<{
   created_at?: Prisma.DateTimeFilter<"Billing"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"Billing"> | Date | string
   deleted_at?: Prisma.DateTimeNullableFilter<"Billing"> | Date | string | null
-  created_by?: Prisma.StringNullableFilter<"Billing"> | string | null
-  updated_by?: Prisma.StringNullableFilter<"Billing"> | string | null
+  created_by?: Prisma.UuidNullableFilter<"Billing"> | string | null
+  updated_by?: Prisma.UuidNullableFilter<"Billing"> | string | null
   meeting?: Prisma.XOR<Prisma.MeetingScalarRelationFilter, Prisma.MeetingWhereInput>
   interpreter?: Prisma.XOR<Prisma.InterpreterScalarRelationFilter, Prisma.InterpreterWhereInput>
 }, "id" | "meeting_id">
@@ -371,8 +371,8 @@ export type BillingScalarWhereWithAggregatesInput = {
   created_at?: Prisma.DateTimeWithAggregatesFilter<"Billing"> | Date | string
   updated_at?: Prisma.DateTimeWithAggregatesFilter<"Billing"> | Date | string
   deleted_at?: Prisma.DateTimeNullableWithAggregatesFilter<"Billing"> | Date | string | null
-  created_by?: Prisma.StringNullableWithAggregatesFilter<"Billing"> | string | null
-  updated_by?: Prisma.StringNullableWithAggregatesFilter<"Billing"> | string | null
+  created_by?: Prisma.UuidNullableWithAggregatesFilter<"Billing"> | string | null
+  updated_by?: Prisma.UuidNullableWithAggregatesFilter<"Billing"> | string | null
 }
 
 export type BillingCreateInput = {
@@ -727,8 +727,8 @@ export type BillingScalarWhereInput = {
   created_at?: Prisma.DateTimeFilter<"Billing"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"Billing"> | Date | string
   deleted_at?: Prisma.DateTimeNullableFilter<"Billing"> | Date | string | null
-  created_by?: Prisma.StringNullableFilter<"Billing"> | string | null
-  updated_by?: Prisma.StringNullableFilter<"Billing"> | string | null
+  created_by?: Prisma.UuidNullableFilter<"Billing"> | string | null
+  updated_by?: Prisma.UuidNullableFilter<"Billing"> | string | null
 }
 
 export type BillingCreateWithoutMeetingInput = {
