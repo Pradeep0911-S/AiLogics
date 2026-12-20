@@ -75,7 +75,9 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 
 export const AttendanceScalarFieldEnum = {
   id: 'id',
+  join_event_key: 'join_event_key',
   meeting_id: 'meeting_id',
+  participant_uuid: 'participant_uuid',
   interpreter_id: 'interpreter_id',
   joined_at: 'joined_at',
   left_at: 'left_at',

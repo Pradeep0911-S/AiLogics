@@ -9,7 +9,8 @@
     "db:migrate": "prisma migrate dev --config ./src/database/prisma.config.ts",
     "db:migrate:status": "prisma migrate status --config ./src/database/prisma.config.ts",
     "db:generate:client": "prisma generate --config ./src/database/prisma.config.ts",
-    "db:seed": "tsx src/prisma/seeders/index.ts"
+    "db:seed": "tsx src/prisma/seeders/index.ts",
+    "build": "tsc"
   },
   "keywords": [],
   "author": "",

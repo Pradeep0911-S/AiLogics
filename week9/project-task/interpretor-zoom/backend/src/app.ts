@@ -6,7 +6,13 @@ import { globalErrorHandler, notFound } from "./handler/errorHandler";
 
 export const app = express();
 
-app.use(express.json());
+app.use(
+  express.json({
+    verify: (req, _res, buf) => {
+      (req as Request & { rawBody?: Buffer }).rawBody = Buffer.from(buf);
+    },
+  })
+);
 
 app.get("/healthcheckz",(req: Request,res : Response)=>{
     res.status(HTTP_STATUS.OK).json({message : "ok"})

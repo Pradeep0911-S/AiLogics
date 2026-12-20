@@ -36,7 +36,9 @@ export type AttendanceSumAggregateOutputType = {
 
 export type AttendanceMinAggregateOutputType = {
   id: string | null
+  join_event_key: string | null
   meeting_id: string | null
+  participant_uuid: string | null
   interpreter_id: string | null
   joined_at: Date | null
   left_at: Date | null
@@ -50,7 +52,9 @@ export type AttendanceMinAggregateOutputType = {
 
 export type AttendanceMaxAggregateOutputType = {
   id: string | null
+  join_event_key: string | null
   meeting_id: string | null
+  participant_uuid: string | null
   interpreter_id: string | null
   joined_at: Date | null
   left_at: Date | null
@@ -64,7 +68,9 @@ export type AttendanceMaxAggregateOutputType = {
 
 export type AttendanceCountAggregateOutputType = {
   id: number
+  join_event_key: number
   meeting_id: number
+  participant_uuid: number
   interpreter_id: number
   joined_at: number
   left_at: number
@@ -88,7 +94,9 @@ export type AttendanceSumAggregateInputType = {
 
 export type AttendanceMinAggregateInputType = {
   id?: true
+  join_event_key?: true
   meeting_id?: true
+  participant_uuid?: true
   interpreter_id?: true
   joined_at?: true
   left_at?: true
@@ -102,7 +110,9 @@ export type AttendanceMinAggregateInputType = {
 
 export type AttendanceMaxAggregateInputType = {
   id?: true
+  join_event_key?: true
   meeting_id?: true
+  participant_uuid?: true
   interpreter_id?: true
   joined_at?: true
   left_at?: true
@@ -116,7 +126,9 @@ export type AttendanceMaxAggregateInputType = {
 
 export type AttendanceCountAggregateInputType = {
   id?: true
+  join_event_key?: true
   meeting_id?: true
+  participant_uuid?: true
   interpreter_id?: true
   joined_at?: true
   left_at?: true
@@ -217,7 +229,9 @@ export type AttendanceGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
 
 export type AttendanceGroupByOutputType = {
   id: string
+  join_event_key: string | null
   meeting_id: string
+  participant_uuid: string | null
   interpreter_id: string
   joined_at: Date
   left_at: Date | null
@@ -254,7 +268,9 @@ export type AttendanceWhereInput = {
   OR?: Prisma.AttendanceWhereInput[]
   NOT?: Prisma.AttendanceWhereInput | Prisma.AttendanceWhereInput[]
   id?: Prisma.UuidFilter<"Attendance"> | string
+  join_event_key?: Prisma.StringNullableFilter<"Attendance"> | string | null
   meeting_id?: Prisma.UuidFilter<"Attendance"> | string
+  participant_uuid?: Prisma.StringNullableFilter<"Attendance"> | string | null
   interpreter_id?: Prisma.UuidFilter<"Attendance"> | string
   joined_at?: Prisma.DateTimeFilter<"Attendance"> | Date | string
   left_at?: Prisma.DateTimeNullableFilter<"Attendance"> | Date | string | null
@@ -270,7 +286,9 @@ export type AttendanceWhereInput = {
 
 export type AttendanceOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  join_event_key?: Prisma.SortOrderInput | Prisma.SortOrder
   meeting_id?: Prisma.SortOrder
+  participant_uuid?: Prisma.SortOrderInput | Prisma.SortOrder
   interpreter_id?: Prisma.SortOrder
   joined_at?: Prisma.SortOrder
   left_at?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -286,10 +304,12 @@ export type AttendanceOrderByWithRelationInput = {
 
 export type AttendanceWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  join_event_key?: string
   AND?: Prisma.AttendanceWhereInput | Prisma.AttendanceWhereInput[]
   OR?: Prisma.AttendanceWhereInput[]
   NOT?: Prisma.AttendanceWhereInput | Prisma.AttendanceWhereInput[]
   meeting_id?: Prisma.UuidFilter<"Attendance"> | string
+  participant_uuid?: Prisma.StringNullableFilter<"Attendance"> | string | null
   interpreter_id?: Prisma.UuidFilter<"Attendance"> | string
   joined_at?: Prisma.DateTimeFilter<"Attendance"> | Date | string
   left_at?: Prisma.DateTimeNullableFilter<"Attendance"> | Date | string | null
@@ -301,11 +321,13 @@ export type AttendanceWhereUniqueInput = Prisma.AtLeast<{
   updated_by?: Prisma.UuidNullableFilter<"Attendance"> | string | null
   meeting?: Prisma.XOR<Prisma.MeetingScalarRelationFilter, Prisma.MeetingWhereInput>
   interpreter?: Prisma.XOR<Prisma.InterpreterScalarRelationFilter, Prisma.InterpreterWhereInput>
-}, "id">
+}, "id" | "join_event_key">
 
 export type AttendanceOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  join_event_key?: Prisma.SortOrderInput | Prisma.SortOrder
   meeting_id?: Prisma.SortOrder
+  participant_uuid?: Prisma.SortOrderInput | Prisma.SortOrder
   interpreter_id?: Prisma.SortOrder
   joined_at?: Prisma.SortOrder
   left_at?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -327,7 +349,9 @@ export type AttendanceScalarWhereWithAggregatesInput = {
   OR?: Prisma.AttendanceScalarWhereWithAggregatesInput[]
   NOT?: Prisma.AttendanceScalarWhereWithAggregatesInput | Prisma.AttendanceScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"Attendance"> | string
+  join_event_key?: Prisma.StringNullableWithAggregatesFilter<"Attendance"> | string | null
   meeting_id?: Prisma.UuidWithAggregatesFilter<"Attendance"> | string
+  participant_uuid?: Prisma.StringNullableWithAggregatesFilter<"Attendance"> | string | null
   interpreter_id?: Prisma.UuidWithAggregatesFilter<"Attendance"> | string
   joined_at?: Prisma.DateTimeWithAggregatesFilter<"Attendance"> | Date | string
   left_at?: Prisma.DateTimeNullableWithAggregatesFilter<"Attendance"> | Date | string | null
@@ -341,6 +365,8 @@ export type AttendanceScalarWhereWithAggregatesInput = {
 
 export type AttendanceCreateInput = {
   id?: string
+  join_event_key?: string | null
+  participant_uuid?: string | null
   joined_at: Date | string
   left_at?: Date | string | null
   duration_seconds?: number | null
@@ -355,7 +381,9 @@ export type AttendanceCreateInput = {
 
 export type AttendanceUncheckedCreateInput = {
   id?: string
+  join_event_key?: string | null
   meeting_id: string
+  participant_uuid?: string | null
   interpreter_id: string
   joined_at: Date | string
   left_at?: Date | string | null
@@ -369,6 +397,8 @@ export type AttendanceUncheckedCreateInput = {
 
 export type AttendanceUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  join_event_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  participant_uuid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joined_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   left_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   duration_seconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -383,7 +413,9 @@ export type AttendanceUpdateInput = {
 
 export type AttendanceUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  join_event_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   meeting_id?: Prisma.StringFieldUpdateOperationsInput | string
+  participant_uuid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   interpreter_id?: Prisma.StringFieldUpdateOperationsInput | string
   joined_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   left_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -397,7 +429,9 @@ export type AttendanceUncheckedUpdateInput = {
 
 export type AttendanceCreateManyInput = {
   id?: string
+  join_event_key?: string | null
   meeting_id: string
+  participant_uuid?: string | null
   interpreter_id: string
   joined_at: Date | string
   left_at?: Date | string | null
@@ -411,6 +445,8 @@ export type AttendanceCreateManyInput = {
 
 export type AttendanceUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  join_event_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  participant_uuid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joined_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   left_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   duration_seconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -423,7 +459,9 @@ export type AttendanceUpdateManyMutationInput = {
 
 export type AttendanceUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  join_event_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   meeting_id?: Prisma.StringFieldUpdateOperationsInput | string
+  participant_uuid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   interpreter_id?: Prisma.StringFieldUpdateOperationsInput | string
   joined_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   left_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -437,7 +475,9 @@ export type AttendanceUncheckedUpdateManyInput = {
 
 export type AttendanceCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  join_event_key?: Prisma.SortOrder
   meeting_id?: Prisma.SortOrder
+  participant_uuid?: Prisma.SortOrder
   interpreter_id?: Prisma.SortOrder
   joined_at?: Prisma.SortOrder
   left_at?: Prisma.SortOrder
@@ -455,7 +495,9 @@ export type AttendanceAvgOrderByAggregateInput = {
 
 export type AttendanceMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  join_event_key?: Prisma.SortOrder
   meeting_id?: Prisma.SortOrder
+  participant_uuid?: Prisma.SortOrder
   interpreter_id?: Prisma.SortOrder
   joined_at?: Prisma.SortOrder
   left_at?: Prisma.SortOrder
@@ -469,7 +511,9 @@ export type AttendanceMaxOrderByAggregateInput = {
 
 export type AttendanceMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  join_event_key?: Prisma.SortOrder
   meeting_id?: Prisma.SortOrder
+  participant_uuid?: Prisma.SortOrder
   interpreter_id?: Prisma.SortOrder
   joined_at?: Prisma.SortOrder
   left_at?: Prisma.SortOrder
@@ -499,6 +543,10 @@ export type StringFieldUpdateOperationsInput = {
   set?: string
 }
 
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
+}
+
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
@@ -513,10 +561,6 @@ export type NullableIntFieldUpdateOperationsInput = {
   decrement?: number
   multiply?: number
   divide?: number
-}
-
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
 }
 
 export type AttendanceCreateNestedManyWithoutInterpreterInput = {
@@ -605,6 +649,8 @@ export type AttendanceUncheckedUpdateManyWithoutMeetingNestedInput = {
 
 export type AttendanceCreateWithoutInterpreterInput = {
   id?: string
+  join_event_key?: string | null
+  participant_uuid?: string | null
   joined_at: Date | string
   left_at?: Date | string | null
   duration_seconds?: number | null
@@ -618,7 +664,9 @@ export type AttendanceCreateWithoutInterpreterInput = {
 
 export type AttendanceUncheckedCreateWithoutInterpreterInput = {
   id?: string
+  join_event_key?: string | null
   meeting_id: string
+  participant_uuid?: string | null
   joined_at: Date | string
   left_at?: Date | string | null
   duration_seconds?: number | null
@@ -660,7 +708,9 @@ export type AttendanceScalarWhereInput = {
   OR?: Prisma.AttendanceScalarWhereInput[]
   NOT?: Prisma.AttendanceScalarWhereInput | Prisma.AttendanceScalarWhereInput[]
   id?: Prisma.UuidFilter<"Attendance"> | string
+  join_event_key?: Prisma.StringNullableFilter<"Attendance"> | string | null
   meeting_id?: Prisma.UuidFilter<"Attendance"> | string
+  participant_uuid?: Prisma.StringNullableFilter<"Attendance"> | string | null
   interpreter_id?: Prisma.UuidFilter<"Attendance"> | string
   joined_at?: Prisma.DateTimeFilter<"Attendance"> | Date | string
   left_at?: Prisma.DateTimeNullableFilter<"Attendance"> | Date | string | null
@@ -674,6 +724,8 @@ export type AttendanceScalarWhereInput = {
 
 export type AttendanceCreateWithoutMeetingInput = {
   id?: string
+  join_event_key?: string | null
+  participant_uuid?: string | null
   joined_at: Date | string
   left_at?: Date | string | null
   duration_seconds?: number | null
@@ -687,6 +739,8 @@ export type AttendanceCreateWithoutMeetingInput = {
 
 export type AttendanceUncheckedCreateWithoutMeetingInput = {
   id?: string
+  join_event_key?: string | null
+  participant_uuid?: string | null
   interpreter_id: string
   joined_at: Date | string
   left_at?: Date | string | null
@@ -726,7 +780,9 @@ export type AttendanceUpdateManyWithWhereWithoutMeetingInput = {
 
 export type AttendanceCreateManyInterpreterInput = {
   id?: string
+  join_event_key?: string | null
   meeting_id: string
+  participant_uuid?: string | null
   joined_at: Date | string
   left_at?: Date | string | null
   duration_seconds?: number | null
@@ -739,6 +795,8 @@ export type AttendanceCreateManyInterpreterInput = {
 
 export type AttendanceUpdateWithoutInterpreterInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  join_event_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  participant_uuid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joined_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   left_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   duration_seconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -752,7 +810,9 @@ export type AttendanceUpdateWithoutInterpreterInput = {
 
 export type AttendanceUncheckedUpdateWithoutInterpreterInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  join_event_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   meeting_id?: Prisma.StringFieldUpdateOperationsInput | string
+  participant_uuid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joined_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   left_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   duration_seconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -765,7 +825,9 @@ export type AttendanceUncheckedUpdateWithoutInterpreterInput = {
 
 export type AttendanceUncheckedUpdateManyWithoutInterpreterInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  join_event_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   meeting_id?: Prisma.StringFieldUpdateOperationsInput | string
+  participant_uuid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joined_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   left_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   duration_seconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -778,6 +840,8 @@ export type AttendanceUncheckedUpdateManyWithoutInterpreterInput = {
 
 export type AttendanceCreateManyMeetingInput = {
   id?: string
+  join_event_key?: string | null
+  participant_uuid?: string | null
   interpreter_id: string
   joined_at: Date | string
   left_at?: Date | string | null
@@ -791,6 +855,8 @@ export type AttendanceCreateManyMeetingInput = {
 
 export type AttendanceUpdateWithoutMeetingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  join_event_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  participant_uuid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joined_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   left_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   duration_seconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -804,6 +870,8 @@ export type AttendanceUpdateWithoutMeetingInput = {
 
 export type AttendanceUncheckedUpdateWithoutMeetingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  join_event_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  participant_uuid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   interpreter_id?: Prisma.StringFieldUpdateOperationsInput | string
   joined_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   left_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -817,6 +885,8 @@ export type AttendanceUncheckedUpdateWithoutMeetingInput = {
 
 export type AttendanceUncheckedUpdateManyWithoutMeetingInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  join_event_key?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  participant_uuid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   interpreter_id?: Prisma.StringFieldUpdateOperationsInput | string
   joined_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   left_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -832,7 +902,9 @@ export type AttendanceUncheckedUpdateManyWithoutMeetingInput = {
 
 export type AttendanceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  join_event_key?: boolean
   meeting_id?: boolean
+  participant_uuid?: boolean
   interpreter_id?: boolean
   joined_at?: boolean
   left_at?: boolean
@@ -848,7 +920,9 @@ export type AttendanceSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
 
 export type AttendanceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  join_event_key?: boolean
   meeting_id?: boolean
+  participant_uuid?: boolean
   interpreter_id?: boolean
   joined_at?: boolean
   left_at?: boolean
@@ -864,7 +938,9 @@ export type AttendanceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
 
 export type AttendanceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  join_event_key?: boolean
   meeting_id?: boolean
+  participant_uuid?: boolean
   interpreter_id?: boolean
   joined_at?: boolean
   left_at?: boolean
@@ -880,7 +956,9 @@ export type AttendanceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
 
 export type AttendanceSelectScalar = {
   id?: boolean
+  join_event_key?: boolean
   meeting_id?: boolean
+  participant_uuid?: boolean
   interpreter_id?: boolean
   joined_at?: boolean
   left_at?: boolean
@@ -892,7 +970,7 @@ export type AttendanceSelectScalar = {
   updated_by?: boolean
 }
 
-export type AttendanceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "meeting_id" | "interpreter_id" | "joined_at" | "left_at" | "duration_seconds" | "created_at" | "updated_at" | "deleted_at" | "created_by" | "updated_by", ExtArgs["result"]["attendance"]>
+export type AttendanceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "join_event_key" | "meeting_id" | "participant_uuid" | "interpreter_id" | "joined_at" | "left_at" | "duration_seconds" | "created_at" | "updated_at" | "deleted_at" | "created_by" | "updated_by", ExtArgs["result"]["attendance"]>
 export type AttendanceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   meeting?: boolean | Prisma.MeetingDefaultArgs<ExtArgs>
   interpreter?: boolean | Prisma.InterpreterDefaultArgs<ExtArgs>
@@ -914,7 +992,9 @@ export type $AttendancePayload<ExtArgs extends runtime.Types.Extensions.Internal
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    join_event_key: string | null
     meeting_id: string
+    participant_uuid: string | null
     interpreter_id: string
     joined_at: Date
     left_at: Date | null
@@ -1350,7 +1430,9 @@ export interface Prisma__AttendanceClient<T, Null = never, ExtArgs extends runti
  */
 export interface AttendanceFieldRefs {
   readonly id: Prisma.FieldRef<"Attendance", 'String'>
+  readonly join_event_key: Prisma.FieldRef<"Attendance", 'String'>
   readonly meeting_id: Prisma.FieldRef<"Attendance", 'String'>
+  readonly participant_uuid: Prisma.FieldRef<"Attendance", 'String'>
   readonly interpreter_id: Prisma.FieldRef<"Attendance", 'String'>
   readonly joined_at: Prisma.FieldRef<"Attendance", 'DateTime'>
   readonly left_at: Prisma.FieldRef<"Attendance", 'DateTime'>

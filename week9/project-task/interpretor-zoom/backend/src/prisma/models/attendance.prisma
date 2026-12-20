@@ -1,8 +1,12 @@
 model Attendance {
   id String @id @default(uuid()) @db.Uuid
 
+  join_event_key String? @unique @db.VarChar(255)
+
   meeting_id String @db.Uuid
   meeting    Meeting @relation(fields: [meeting_id], references: [id])
+
+  participant_uuid String? @db.VarChar(255)
 
   interpreter_id String @db.Uuid
   interpreter    Interpreter @relation(fields: [interpreter_id], references: [id])
