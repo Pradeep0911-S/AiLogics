@@ -9,6 +9,7 @@ export interface InterpreterResponse {
   id: string;
   name: string;
   email: string;
+  hourly_rate: number;
 }
 
 // Used by the repository for the existence check

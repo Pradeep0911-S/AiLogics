@@ -20,14 +20,25 @@ export type InterpreterModel = runtime.Types.Result.DefaultSelection<Prisma.$Int
 
 export type AggregateInterpreter = {
   _count: InterpreterCountAggregateOutputType | null
+  _avg: InterpreterAvgAggregateOutputType | null
+  _sum: InterpreterSumAggregateOutputType | null
   _min: InterpreterMinAggregateOutputType | null
   _max: InterpreterMaxAggregateOutputType | null
+}
+
+export type InterpreterAvgAggregateOutputType = {
+  hourly_rate: runtime.Decimal | null
+}
+
+export type InterpreterSumAggregateOutputType = {
+  hourly_rate: runtime.Decimal | null
 }
 
 export type InterpreterMinAggregateOutputType = {
   id: string | null
   name: string | null
   email: string | null
+  hourly_rate: runtime.Decimal | null
   created_at: Date | null
   updated_at: Date | null
   deleted_at: Date | null
@@ -39,6 +50,7 @@ export type InterpreterMaxAggregateOutputType = {
   id: string | null
   name: string | null
   email: string | null
+  hourly_rate: runtime.Decimal | null
   created_at: Date | null
   updated_at: Date | null
   deleted_at: Date | null
@@ -50,6 +62,7 @@ export type InterpreterCountAggregateOutputType = {
   id: number
   name: number
   email: number
+  hourly_rate: number
   created_at: number
   updated_at: number
   deleted_at: number
@@ -59,10 +72,19 @@ export type InterpreterCountAggregateOutputType = {
 }
 
 
+export type InterpreterAvgAggregateInputType = {
+  hourly_rate?: true
+}
+
+export type InterpreterSumAggregateInputType = {
+  hourly_rate?: true
+}
+
 export type InterpreterMinAggregateInputType = {
   id?: true
   name?: true
   email?: true
+  hourly_rate?: true
   created_at?: true
   updated_at?: true
   deleted_at?: true
@@ -74,6 +96,7 @@ export type InterpreterMaxAggregateInputType = {
   id?: true
   name?: true
   email?: true
+  hourly_rate?: true
   created_at?: true
   updated_at?: true
   deleted_at?: true
@@ -85,6 +108,7 @@ export type InterpreterCountAggregateInputType = {
   id?: true
   name?: true
   email?: true
+  hourly_rate?: true
   created_at?: true
   updated_at?: true
   deleted_at?: true
@@ -131,6 +155,18 @@ export type InterpreterAggregateArgs<ExtArgs extends runtime.Types.Extensions.In
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: InterpreterAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: InterpreterSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: InterpreterMinAggregateInputType
@@ -161,6 +197,8 @@ export type InterpreterGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   _count?: InterpreterCountAggregateInputType | true
+  _avg?: InterpreterAvgAggregateInputType
+  _sum?: InterpreterSumAggregateInputType
   _min?: InterpreterMinAggregateInputType
   _max?: InterpreterMaxAggregateInputType
 }
@@ -169,12 +207,15 @@ export type InterpreterGroupByOutputType = {
   id: string
   name: string
   email: string
+  hourly_rate: runtime.Decimal
   created_at: Date
   updated_at: Date
   deleted_at: Date | null
   created_by: string | null
   updated_by: string | null
   _count: InterpreterCountAggregateOutputType | null
+  _avg: InterpreterAvgAggregateOutputType | null
+  _sum: InterpreterSumAggregateOutputType | null
   _min: InterpreterMinAggregateOutputType | null
   _max: InterpreterMaxAggregateOutputType | null
 }
@@ -201,6 +242,7 @@ export type InterpreterWhereInput = {
   id?: Prisma.UuidFilter<"Interpreter"> | string
   name?: Prisma.StringFilter<"Interpreter"> | string
   email?: Prisma.StringFilter<"Interpreter"> | string
+  hourly_rate?: Prisma.DecimalFilter<"Interpreter"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeFilter<"Interpreter"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"Interpreter"> | Date | string
   deleted_at?: Prisma.DateTimeNullableFilter<"Interpreter"> | Date | string | null
@@ -215,6 +257,7 @@ export type InterpreterOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  hourly_rate?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   deleted_at?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -232,6 +275,7 @@ export type InterpreterWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.InterpreterWhereInput[]
   NOT?: Prisma.InterpreterWhereInput | Prisma.InterpreterWhereInput[]
   name?: Prisma.StringFilter<"Interpreter"> | string
+  hourly_rate?: Prisma.DecimalFilter<"Interpreter"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeFilter<"Interpreter"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"Interpreter"> | Date | string
   deleted_at?: Prisma.DateTimeNullableFilter<"Interpreter"> | Date | string | null
@@ -246,14 +290,17 @@ export type InterpreterOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  hourly_rate?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   deleted_at?: Prisma.SortOrderInput | Prisma.SortOrder
   created_by?: Prisma.SortOrderInput | Prisma.SortOrder
   updated_by?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.InterpreterCountOrderByAggregateInput
+  _avg?: Prisma.InterpreterAvgOrderByAggregateInput
   _max?: Prisma.InterpreterMaxOrderByAggregateInput
   _min?: Prisma.InterpreterMinOrderByAggregateInput
+  _sum?: Prisma.InterpreterSumOrderByAggregateInput
 }
 
 export type InterpreterScalarWhereWithAggregatesInput = {
@@ -263,6 +310,7 @@ export type InterpreterScalarWhereWithAggregatesInput = {
   id?: Prisma.UuidWithAggregatesFilter<"Interpreter"> | string
   name?: Prisma.StringWithAggregatesFilter<"Interpreter"> | string
   email?: Prisma.StringWithAggregatesFilter<"Interpreter"> | string
+  hourly_rate?: Prisma.DecimalWithAggregatesFilter<"Interpreter"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeWithAggregatesFilter<"Interpreter"> | Date | string
   updated_at?: Prisma.DateTimeWithAggregatesFilter<"Interpreter"> | Date | string
   deleted_at?: Prisma.DateTimeNullableWithAggregatesFilter<"Interpreter"> | Date | string | null
@@ -274,6 +322,7 @@ export type InterpreterCreateInput = {
   id?: string
   name: string
   email: string
+  hourly_rate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string
   updated_at?: Date | string
   deleted_at?: Date | string | null
@@ -288,6 +337,7 @@ export type InterpreterUncheckedCreateInput = {
   id?: string
   name: string
   email: string
+  hourly_rate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string
   updated_at?: Date | string
   deleted_at?: Date | string | null
@@ -302,6 +352,7 @@ export type InterpreterUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  hourly_rate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -316,6 +367,7 @@ export type InterpreterUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  hourly_rate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -330,6 +382,7 @@ export type InterpreterCreateManyInput = {
   id?: string
   name: string
   email: string
+  hourly_rate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string
   updated_at?: Date | string
   deleted_at?: Date | string | null
@@ -341,6 +394,7 @@ export type InterpreterUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  hourly_rate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -352,6 +406,7 @@ export type InterpreterUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  hourly_rate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -368,6 +423,7 @@ export type InterpreterCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  hourly_rate?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   deleted_at?: Prisma.SortOrder
@@ -375,10 +431,15 @@ export type InterpreterCountOrderByAggregateInput = {
   updated_by?: Prisma.SortOrder
 }
 
+export type InterpreterAvgOrderByAggregateInput = {
+  hourly_rate?: Prisma.SortOrder
+}
+
 export type InterpreterMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  hourly_rate?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   deleted_at?: Prisma.SortOrder
@@ -390,11 +451,21 @@ export type InterpreterMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  hourly_rate?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   deleted_at?: Prisma.SortOrder
   created_by?: Prisma.SortOrder
   updated_by?: Prisma.SortOrder
+}
+
+export type InterpreterSumOrderByAggregateInput = {
+  hourly_rate?: Prisma.SortOrder
+}
+
+export type InterpreterNullableScalarRelationFilter = {
+  is?: Prisma.InterpreterWhereInput | null
+  isNot?: Prisma.InterpreterWhereInput | null
 }
 
 export type InterpreterCreateNestedOneWithoutAttendanceInput = {
@@ -431,10 +502,12 @@ export type InterpreterCreateNestedOneWithoutMeetingsInput = {
   connect?: Prisma.InterpreterWhereUniqueInput
 }
 
-export type InterpreterUpdateOneRequiredWithoutMeetingsNestedInput = {
+export type InterpreterUpdateOneWithoutMeetingsNestedInput = {
   create?: Prisma.XOR<Prisma.InterpreterCreateWithoutMeetingsInput, Prisma.InterpreterUncheckedCreateWithoutMeetingsInput>
   connectOrCreate?: Prisma.InterpreterCreateOrConnectWithoutMeetingsInput
   upsert?: Prisma.InterpreterUpsertWithoutMeetingsInput
+  disconnect?: Prisma.InterpreterWhereInput | boolean
+  delete?: Prisma.InterpreterWhereInput | boolean
   connect?: Prisma.InterpreterWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.InterpreterUpdateToOneWithWhereWithoutMeetingsInput, Prisma.InterpreterUpdateWithoutMeetingsInput>, Prisma.InterpreterUncheckedUpdateWithoutMeetingsInput>
 }
@@ -443,6 +516,7 @@ export type InterpreterCreateWithoutAttendanceInput = {
   id?: string
   name: string
   email: string
+  hourly_rate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string
   updated_at?: Date | string
   deleted_at?: Date | string | null
@@ -456,6 +530,7 @@ export type InterpreterUncheckedCreateWithoutAttendanceInput = {
   id?: string
   name: string
   email: string
+  hourly_rate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string
   updated_at?: Date | string
   deleted_at?: Date | string | null
@@ -485,6 +560,7 @@ export type InterpreterUpdateWithoutAttendanceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  hourly_rate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -498,6 +574,7 @@ export type InterpreterUncheckedUpdateWithoutAttendanceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  hourly_rate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -511,6 +588,7 @@ export type InterpreterCreateWithoutBillingsInput = {
   id?: string
   name: string
   email: string
+  hourly_rate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string
   updated_at?: Date | string
   deleted_at?: Date | string | null
@@ -524,6 +602,7 @@ export type InterpreterUncheckedCreateWithoutBillingsInput = {
   id?: string
   name: string
   email: string
+  hourly_rate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string
   updated_at?: Date | string
   deleted_at?: Date | string | null
@@ -553,6 +632,7 @@ export type InterpreterUpdateWithoutBillingsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  hourly_rate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -566,6 +646,7 @@ export type InterpreterUncheckedUpdateWithoutBillingsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  hourly_rate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -579,6 +660,7 @@ export type InterpreterCreateWithoutMeetingsInput = {
   id?: string
   name: string
   email: string
+  hourly_rate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string
   updated_at?: Date | string
   deleted_at?: Date | string | null
@@ -592,6 +674,7 @@ export type InterpreterUncheckedCreateWithoutMeetingsInput = {
   id?: string
   name: string
   email: string
+  hourly_rate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string
   updated_at?: Date | string
   deleted_at?: Date | string | null
@@ -621,6 +704,7 @@ export type InterpreterUpdateWithoutMeetingsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  hourly_rate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -634,6 +718,7 @@ export type InterpreterUncheckedUpdateWithoutMeetingsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  hourly_rate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -696,6 +781,7 @@ export type InterpreterSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   id?: boolean
   name?: boolean
   email?: boolean
+  hourly_rate?: boolean
   created_at?: boolean
   updated_at?: boolean
   deleted_at?: boolean
@@ -711,6 +797,7 @@ export type InterpreterSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   id?: boolean
   name?: boolean
   email?: boolean
+  hourly_rate?: boolean
   created_at?: boolean
   updated_at?: boolean
   deleted_at?: boolean
@@ -722,6 +809,7 @@ export type InterpreterSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   id?: boolean
   name?: boolean
   email?: boolean
+  hourly_rate?: boolean
   created_at?: boolean
   updated_at?: boolean
   deleted_at?: boolean
@@ -733,6 +821,7 @@ export type InterpreterSelectScalar = {
   id?: boolean
   name?: boolean
   email?: boolean
+  hourly_rate?: boolean
   created_at?: boolean
   updated_at?: boolean
   deleted_at?: boolean
@@ -740,7 +829,7 @@ export type InterpreterSelectScalar = {
   updated_by?: boolean
 }
 
-export type InterpreterOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "created_at" | "updated_at" | "deleted_at" | "created_by" | "updated_by", ExtArgs["result"]["interpreter"]>
+export type InterpreterOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "hourly_rate" | "created_at" | "updated_at" | "deleted_at" | "created_by" | "updated_by", ExtArgs["result"]["interpreter"]>
 export type InterpreterInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   meetings?: boolean | Prisma.Interpreter$meetingsArgs<ExtArgs>
   attendance?: boolean | Prisma.Interpreter$attendanceArgs<ExtArgs>
@@ -761,6 +850,7 @@ export type $InterpreterPayload<ExtArgs extends runtime.Types.Extensions.Interna
     id: string
     name: string
     email: string
+    hourly_rate: runtime.Decimal
     created_at: Date
     updated_at: Date
     deleted_at: Date | null
@@ -1195,6 +1285,7 @@ export interface InterpreterFieldRefs {
   readonly id: Prisma.FieldRef<"Interpreter", 'String'>
   readonly name: Prisma.FieldRef<"Interpreter", 'String'>
   readonly email: Prisma.FieldRef<"Interpreter", 'String'>
+  readonly hourly_rate: Prisma.FieldRef<"Interpreter", 'Decimal'>
   readonly created_at: Prisma.FieldRef<"Interpreter", 'DateTime'>
   readonly updated_at: Prisma.FieldRef<"Interpreter", 'DateTime'>
   readonly deleted_at: Prisma.FieldRef<"Interpreter", 'DateTime'>

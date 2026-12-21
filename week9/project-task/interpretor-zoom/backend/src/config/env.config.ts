@@ -8,4 +8,8 @@ export const ENV = {
 
   ZOOM_WEBHOOK_SECRET_TOKEN:
     process.env.ZOOM_WEBHOOK_SECRET_TOKEN?.trim(),
+
+  ZOOM_CLIENT_ID: process.env.ZOOM_CLIENT_ID?.trim(),
+  ZOOM_CLIENT_SECRET: process.env.ZOOM_CLIENT_SECRET?.trim(),
+  ZOOM_REDIRECT_URI: process.env.ZOOM_REDIRECT_URI?.trim(),
 };

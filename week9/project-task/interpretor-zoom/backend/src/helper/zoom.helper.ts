@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import type { Request } from "express";
 import { ENV } from "../config/env.config";
+import type { RawBodyRequest } from "../types/custom/request.type";
 
 export const verifyZoomWebhookSignature = (req: Request): boolean => {
   const secret = ENV.ZOOM_WEBHOOK_SECRET_TOKEN;
@@ -8,8 +9,7 @@ export const verifyZoomWebhookSignature = (req: Request): boolean => {
   const signature = req.headers["x-zm-signature"];
   const timestamp = req.headers["x-zm-request-timestamp"];
 
-  const rawBody = (req as Request & { rawBody?: Buffer }).rawBody;
-
+  const rawBody = (req as RawBodyRequest).rawBody;
   if (
     !secret ||
     typeof signature !== "string" ||
