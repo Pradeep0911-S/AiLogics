@@ -1,8 +1,6 @@
-
-// Payload shapes follow the Zoom webhook docs (only the fields this app uses)
-
 interface ZoomParticipantBase {
   email?: string;
+  user_name?: string;
   participant_uuid?: string;
   date_time?: string;
 }
@@ -41,45 +39,62 @@ export type ZoomParticipantEventBody =
   | ZoomParticipantJoinedBody
   | ZoomParticipantLeftBody;
 
-// Zoom meeting created event
 export interface ZoomMeetingCreatedBody {
   event: "meeting.created";
   event_ts: number;
   payload: {
     account_id: string;
-    operator?: string;
-    operator_id?: string;
-    operation?: string;
     object: {
       uuid: string;
-      id: number;
-      host_id?: string;
+      id: number | string;
       topic?: string;
-      type?: number;
-      start_time: string;
-      duration: number;
-      timezone?: string;
-      join_url?: string;
+      start_time?: string;
+      duration?: number;
     };
   };
 }
 
-// Zoom URL validation event
+
+export interface ZoomMeetingStartedBody {
+  event: "meeting.started";
+  event_ts: number;
+  payload: {
+    account_id: string;
+    object: {
+      uuid: string;
+      id: number | string;
+      start_time?: string;
+      topic?: string;
+    };
+  };
+}
+
+
+export interface ZoomMeetingEndedBody {
+  event: "meeting.ended";
+  event_ts: number;
+  payload: {
+    account_id: string;
+    object: {
+      uuid: string;
+      id: number | string;
+      end_time?: string;
+    };
+  };
+}
+
 export interface ZoomUrlValidationBody {
   event: "endpoint.url_validation";
-  payload: {
-    plainToken: string;
-  };
+  payload: { plainToken: string };
 }
 
 export type ZoomWebhookBody =
   | ZoomUrlValidationBody
   | ZoomParticipantEventBody
   | ZoomMeetingCreatedBody
-  | ZoomMeetingEndedBody
-  | ZoomMeetingStartedBody;
+  | ZoomMeetingStartedBody
+  | ZoomMeetingEndedBody;
 
-// Repository types
 export interface MeetingLookup {
   id: string;
   interpreter_id: string | null;
@@ -104,28 +119,10 @@ export interface OpenAttendanceSession {
   joined_at: Date;
 }
 
-export interface ZoomMeetingEndedBody {
-  event: "meeting.ended";
-  event_ts: number;
-  payload: {
-    account_id: string;
-    object: {
-      uuid: string;
-      id: number;
-    };
-  };
-}
-
-
-export interface ZoomMeetingStartedBody {
-  event: "meeting.started";
-  event_ts: number;
-  payload: {
-    account_id: string;
-    object: {
-      uuid: string;
-      id: number | string;
-      start_time: string;
-    };
-  };
+export interface SaveZoomMeetingInput {
+  zoom_meeting_id: string;
+  zoom_meeting_uuid: string;
+  topic: string | null;
+  scheduled_start: Date | null;
+  scheduled_end: Date | null;
 }

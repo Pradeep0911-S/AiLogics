@@ -1,4 +1,3 @@
-
 import type { RequestHandler } from "express";
 import { ENV } from "../config/env.config";
 import { HTTP_STATUS } from "../constants/httpStatus.constant";
@@ -7,11 +6,49 @@ import {
   generateZoomValidationToken,
 } from "../helper/zoom.helper";
 import { handleZoomWebhookEvent } from "../services/zoom.service";
+import { zoomWebhookSchema } from "../validators/zoom.validators";
 import type { ZoomWebhookBody } from "../types/zoom.type";
 
 export class ZoomController {
-  public static readonly handleWebhook: RequestHandler = async (req, res): Promise<void> => {
-    const body = req.body as ZoomWebhookBody;
+  public static readonly handleWebhook: RequestHandler = async (
+    req,
+    res
+  ): Promise<void> => {
+    const parsed = zoomWebhookSchema.safeParse(req.body);
+
+    if (!parsed.success) {
+      res.status(HTTP_STATUS.BAD_REQUEST).json({
+        success: false,
+        message: "Invalid Zoom webhook payload",
+        errors: parsed.error.issues.map((issue) => ({
+          field: issue.path.join("."),
+          message: issue.message,
+        })),
+      });
+      return;
+    }
+
+    const body = parsed.data as ZoomWebhookBody;
+
+    // Zoom's URL validation challenge is not signed like normal events.
+    if (body.event === "endpoint.url_validation") {
+      if (!ENV.ZOOM_WEBHOOK_SECRET_TOKEN) {
+        res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
+          success: false,
+          message: "Zoom webhook configuration is missing",
+        });
+        return;
+      }
+
+      const { plainToken } = body.payload;
+
+      res.status(HTTP_STATUS.OK).json({
+        plainToken,
+        encryptedToken: generateZoomValidationToken(plainToken),
+      });
+
+      return;
+    }
 
     if (!ENV.ZOOM_WEBHOOK_SECRET_TOKEN) {
       res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
@@ -21,26 +58,6 @@ export class ZoomController {
       return;
     }
 
-    // Handle Zoom's endpoint URL validation challenge first.
-    if (body.event === "endpoint.url_validation") {
-      const { plainToken } = body.payload;
-
-      if (!plainToken) {
-        res.status(HTTP_STATUS.BAD_REQUEST).json({
-          success: false,
-          message: "Invalid validation token",
-        });
-        return;
-      }
-
-      res.status(HTTP_STATUS.OK).json({
-        plainToken,
-        encryptedToken: generateZoomValidationToken(plainToken),
-      });
-      return;
-    }
-
-    // Verify signatures for normal webhook events.
     if (!verifyZoomWebhookSignature(req)) {
       res.status(HTTP_STATUS.UNAUTHORIZED).json({
         success: false,

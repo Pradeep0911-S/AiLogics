@@ -27,18 +27,69 @@ export const findMeetingForBilling = async (
       id: true,
       interpreter_id: true,
       status: true,
-      interpreter: { select: { hourly_rate: true } },
+      actual_ended_at: true,
+      interpreter: {
+        select: {
+          hourly_rate: true,
+          deleted_at: true,
+        },
+      },
     },
   });
 
   if (!meeting) return null;
 
   return {
-    ...meeting,
-    interpreter: meeting.interpreter
-      ? { hourly_rate: Number(meeting.interpreter.hourly_rate) }
-      : null,
+    id: meeting.id,
+    interpreter_id: meeting.interpreter_id,
+    status: meeting.status,
+    actual_ended_at: meeting.actual_ended_at,
+    interpreter:
+      meeting.interpreter && !meeting.interpreter.deleted_at
+        ? { hourly_rate: Number(meeting.interpreter.hourly_rate) }
+        : null,
   };
+};
+
+export const closeOpenAttendanceSessions = async (
+  meetingId: string,
+  interpreterId: string,
+  endedAt: Date
+): Promise<void> => {
+  const sessions = await prisma.attendance.findMany({
+    where: {
+      meeting_id: meetingId,
+      interpreter_id: interpreterId,
+      left_at: null,
+      deleted_at: null,
+      joined_at: { lte: endedAt },
+    },
+    select: {
+      id: true,
+      joined_at: true,
+    },
+  });
+
+  for (const session of sessions) {
+    const durationSeconds = Math.max(
+      0,
+      Math.floor(
+        (endedAt.getTime() - session.joined_at.getTime()) / 1000
+      )
+    );
+
+    await prisma.attendance.updateMany({
+      where: {
+        id: session.id,
+        left_at: null,
+        deleted_at: null,
+      },
+      data: {
+        left_at: endedAt,
+        duration_seconds: durationSeconds,
+      },
+    });
+  }
 };
 
 export const getAttendanceTotal = async (
@@ -52,7 +103,9 @@ export const getAttendanceTotal = async (
       left_at: { not: null },
       deleted_at: null,
     },
-    _sum: { duration_seconds: true },
+    _sum: {
+      duration_seconds: true,
+    },
   });
 
   return result._sum.duration_seconds ?? 0;
@@ -61,8 +114,11 @@ export const getAttendanceTotal = async (
 export const findExistingBilling = async (
   meetingId: string
 ): Promise<ExistingBillingLookup | null> => {
-  return prisma.billing.findUnique({
-    where: { meeting_id: meetingId },
+  return prisma.billing.findFirst({
+    where: {
+      meeting_id: meetingId,
+      deleted_at: null,
+    },
     select: { id: true },
   });
 };

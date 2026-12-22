@@ -4,6 +4,7 @@ import type {
   FindOpenAttendanceInput,
   MeetingLookup,
   OpenAttendanceSession,
+  SaveZoomMeetingInput,
 } from "../types/zoom.type";
 
 export const findMeetingByZoomUuid = async (
@@ -15,7 +16,32 @@ export const findMeetingByZoomUuid = async (
   });
 };
 
-// Returns false when the join event was already stored (duplicate)
+/**
+ * Assigns the first recognized interpreter who joins.
+ * Returns true only when the meeting is assigned to this interpreter.
+ */
+export const assignInterpreterToMeeting = async (
+  meetingId: string,
+  interpreterId: string
+): Promise<boolean> => {
+  await prisma.meeting.updateMany({
+    where: {
+      id: meetingId,
+      interpreter_id: null,
+      deleted_at: null,
+    },
+    data: { interpreter_id: interpreterId },
+  });
+
+  const meeting = await prisma.meeting.findFirst({
+    where: { id: meetingId, deleted_at: null },
+    select: { interpreter_id: true },
+  });
+
+  return meeting?.interpreter_id === interpreterId;
+};
+
+// createMany + skipDuplicates makes repeated Zoom deliveries idempotent.
 export const createAttendanceSession = async (
   data: CreateAttendanceInput
 ): Promise<boolean> => {
@@ -47,30 +73,29 @@ export const closeAttendanceSession = async (
   attendanceId: string,
   leftAt: Date,
   durationSeconds: number
-): Promise<void> => {
-  await prisma.attendance.update({
-    where: { id: attendanceId },
+): Promise<boolean> => {
+  const result = await prisma.attendance.updateMany({
+    where: {
+      id: attendanceId,
+      left_at: null,
+      deleted_at: null,
+    },
     data: { left_at: leftAt, duration_seconds: durationSeconds },
   });
+
+  return result.count > 0;
 };
 
-
-export const saveZoomMeeting = async (data: {
-  zoom_meeting_id: string;
-  zoom_meeting_uuid: string;
-  topic: string | null;
-  scheduled_start: Date | null;
-  scheduled_end: Date | null;
-}): Promise<void> => {
+export const saveZoomMeeting = async (
+  data: SaveZoomMeetingInput
+): Promise<void> => {
   await prisma.meeting.upsert({
-    where: {
-      zoom_meeting_uuid: data.zoom_meeting_uuid,
-    },
+    where: { zoom_meeting_uuid: data.zoom_meeting_uuid },
     update: {
       zoom_meeting_id: data.zoom_meeting_id,
       topic: data.topic,
-      scheduled_start: data.scheduled_start,
-      scheduled_end: data.scheduled_end,
+      scheduled_start: data.scheduled_start ?? undefined,
+      scheduled_end: data.scheduled_end ?? undefined,
     },
     create: {
       zoom_meeting_id: data.zoom_meeting_id,
@@ -79,13 +104,12 @@ export const saveZoomMeeting = async (data: {
       scheduled_start: data.scheduled_start,
       scheduled_end: data.scheduled_end,
     },
-    select: { id: true },
   });
 };
 
-
 export const markMeetingAsEnded = async (
-  uuid: string
+  uuid: string,
+  endedAt: Date
 ): Promise<boolean> => {
   const result = await prisma.meeting.updateMany({
     where: {
@@ -94,6 +118,7 @@ export const markMeetingAsEnded = async (
     },
     data: {
       status: "ENDED",
+      actual_ended_at: endedAt,
     },
   });
 
@@ -101,18 +126,47 @@ export const markMeetingAsEnded = async (
 };
 
 
-
-export const markMeetingAsStarted = async (
-  uuid: string,
-  startTime: Date
-): Promise<boolean> => {
-  const result = await prisma.meeting.updateMany({
-    where: { zoom_meeting_uuid: uuid, deleted_at: null },
-    data: {
-      status: "STARTED",
-      scheduled_start: startTime,
+export const upsertMeetingOccurrence = async (
+  data: {
+    zoom_meeting_id: string;
+    zoom_meeting_uuid: string;
+    started_at: Date;
+    topic?: string | null;
+  }
+): Promise<void> => {
+  const existingMeeting = await prisma.meeting.findFirst({
+    where: {
+      zoom_meeting_id: data.zoom_meeting_id,
+      topic: { not: null },
+      deleted_at: null,
+    },
+    orderBy: {
+      created_at: "desc",
+    },
+    select: {
+      topic: true,
     },
   });
 
-  return result.count > 0;
+  const topic = data.topic ?? existingMeeting?.topic ?? null;
+
+  await prisma.meeting.upsert({
+    where: {
+      zoom_meeting_uuid: data.zoom_meeting_uuid,
+    },
+    update: {
+      zoom_meeting_id: data.zoom_meeting_id,
+      topic,
+      status: "STARTED",
+      actual_started_at: data.started_at,
+      actual_ended_at: null,
+    },
+    create: {
+      zoom_meeting_id: data.zoom_meeting_id,
+      zoom_meeting_uuid: data.zoom_meeting_uuid,
+      topic,
+      status: "STARTED",
+      actual_started_at: data.started_at,
+    },
+  });
 };

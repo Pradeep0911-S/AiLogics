@@ -1,25 +1,27 @@
-import type { Request, Response, NextFunction } from "express";
+import type { RequestHandler } from "express";
 import { HTTP_STATUS } from "../constants/httpStatus.constant";
-import { generateBilling } from "../services/billing.service";
 import { AppError } from "../handler/errorHandler";
+import { generateBilling } from "../services/billing.service";
+import { meetingIdParamsSchema } from "../validators/billing.validator";
 
 export const BillingController = {
-  generateBilling: async (
-    req: Request,
-    res: Response,
-    next: NextFunction
-  ): Promise<void> => {
-    try {
-      const meetingId = req.params.meetingId;
+  generateBilling: (async (req, res): Promise<void> => {
+    const parsedParams = meetingIdParamsSchema.safeParse(req.params);
 
-    if (typeof meetingId !== "string") {
-    throw new AppError(
-        HTTP_STATUS.BAD_REQUEST,
-        "Invalid meeting ID"
-    );
+    if (!parsedParams.success) {
+      res.status(HTTP_STATUS.BAD_REQUEST).json({
+        success: false,
+        message: "Invalid meeting ID",
+        errors: parsedParams.error.issues.map((issue) => ({
+          field: issue.path.join("."),
+          message: issue.message,
+        })),
+      });
+      return;
     }
 
-    const billing = await generateBilling(meetingId);
+    try {
+      const billing = await generateBilling(parsedParams.data.meetingId);
 
       res.status(HTTP_STATUS.CREATED).json({
         success: true,
@@ -27,7 +29,15 @@ export const BillingController = {
         data: billing,
       });
     } catch (error) {
-      next(error);
+      if (error instanceof AppError) {
+        res.status(error.statusCode).json({
+          success: false,
+          message: error.message,
+        });
+        return;
+      }
+
+      throw error;
     }
-  },
+  }) satisfies RequestHandler,
 };

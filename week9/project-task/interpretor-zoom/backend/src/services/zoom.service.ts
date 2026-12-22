@@ -1,4 +1,3 @@
-
 import * as interpreterRepo from "../repositories/interpreter.repository";
 import * as zoomRepo from "../repositories/zoom.repository";
 import type {
@@ -10,18 +9,18 @@ import type {
   ZoomParticipantJoinedBody,
   ZoomParticipantLeftBody,
 } from "../types/zoom.type";
+import * as interpreterNameService from "./interpreter-name.service";
 
-// Prefer the participant's own time, fall back to the webhook timestamp
 const getEventDate = (
   participantTime: string | undefined,
   eventTimestamp: number
 ): Date | null => {
-  const date = new Date(participantTime || eventTimestamp);
+  const date = participantTime
+    ? new Date(participantTime)
+    : new Date(eventTimestamp);
 
   return Number.isNaN(date.getTime()) ? null : date;
 };
-
-// Handle Zoom meeting creation
 
 const handleMeetingCreated = async (
   body: ZoomMeetingCreatedBody
@@ -33,15 +32,15 @@ const handleMeetingCreated = async (
     : null;
 
   if (scheduledStart && Number.isNaN(scheduledStart.getTime())) {
-    console.warn("Invalid meeting start time received from Zoom");
+    console.warn("Invalid scheduled start time received from Zoom");
     return;
   }
 
+  const duration = meeting.duration;
+
   const scheduledEnd =
-    scheduledStart && Number.isFinite(meeting.duration) && meeting.duration >= 0
-      ? new Date(
-          scheduledStart.getTime() + meeting.duration * 60 * 1000
-        )
+    scheduledStart && duration !== undefined && Number.isFinite(duration)
+      ? new Date(scheduledStart.getTime() + duration * 60_000)
       : null;
 
   await zoomRepo.saveZoomMeeting({
@@ -52,28 +51,49 @@ const handleMeetingCreated = async (
     scheduled_end: scheduledEnd,
   });
 
-  console.log("Zoom meeting saved:", meeting.id);
+  console.info("Zoom meeting saved:", meeting.id);
 };
-
 
 const handleParticipantJoined = async (
   body: ZoomParticipantJoinedBody,
   meeting: MeetingLookup
 ): Promise<void> => {
   const { uuid, participant } = body.payload.object;
-  const email = participant.email?.trim();
+
+  const email = participant.email?.trim().toLowerCase();
   const participantUuid = participant.participant_uuid;
 
-  if (!email || !participantUuid) {
-    console.warn("Join event is missing participant email or UUID");
+  if (!participantUuid) {
+    console.info("Ignoring join event without participant UUID");
     return;
   }
 
-  const interpreter = await interpreterRepo.findByEmail(email);
+  let interpreterId: string | null = null;
 
-  if (!interpreter || interpreter.deleted_at) {
-    console.warn("No active interpreter found for participant:", email);
-    return;
+  // Prefer email matching whenever Zoom provides an email.
+  if (email) {
+    const interpreter = await interpreterRepo.findByEmail(email);
+
+    if (!interpreter || interpreter.deleted_at) {
+      console.info("Participant is not a registered active interpreter:", email);
+      return;
+    }
+
+    interpreterId = interpreter.id;
+  } else {
+    // Fall back to participant name when email is missing.
+    interpreterId =
+      await interpreterNameService.findInterpreterByName(
+        participant.user_name
+      );
+
+    if (!interpreterId) {
+      console.info(
+        "Participant could not be identified as an interpreter:",
+        participant.user_name
+      );
+      return;
+    }
   }
 
   const participantTime = participant.join_time ?? participant.date_time;
@@ -81,6 +101,18 @@ const handleParticipantJoined = async (
 
   if (!joinedAt) {
     console.warn("Could not determine participant join time");
+    return;
+  }
+
+  const assigned = await zoomRepo.assignInterpreterToMeeting(
+    meeting.id,
+    interpreterId
+  );
+
+  if (!assigned) {
+    console.warn(
+      "A different interpreter is already assigned to this meeting; join ignored"
+    );
     return;
   }
 
@@ -92,16 +124,16 @@ const handleParticipantJoined = async (
 
   const created = await zoomRepo.createAttendanceSession({
     meeting_id: meeting.id,
-    interpreter_id: interpreter.id,
+    interpreter_id: interpreterId,
     participant_uuid: participantUuid,
     joined_at: joinedAt,
     join_event_key: joinEventKey,
   });
 
-  console.log(
+  console.info(
     created
-      ? `Attendance session created: ${meeting.id}`
-      : `Duplicate join event ignored: ${joinEventKey}`
+      ? `Interpreter attendance session created: ${meeting.id}`
+      : `Duplicate interpreter join event ignored: ${joinEventKey}`
   );
 };
 
@@ -109,15 +141,19 @@ const handleParticipantLeft = async (
   body: ZoomParticipantLeftBody,
   meeting: MeetingLookup
 ): Promise<void> => {
-  const { participant } = body.payload.object;
-  const participantUuid = participant.participant_uuid;
+  const participantUuid = body.payload.object.participant.participant_uuid;
 
   if (!participantUuid) {
-    console.warn("Leave event is missing participant UUID");
+    console.info("Ignoring leave event without participant UUID");
     return;
   }
 
-  const leftAt = getEventDate(participant.leave_time, body.event_ts);
+  const participant = body.payload.object.participant;
+
+  const leftAt = getEventDate(
+    participant.leave_time ?? participant.date_time,
+    body.event_ts
+  );
 
   if (!leftAt) {
     console.warn("Could not determine participant leave time");
@@ -131,100 +167,124 @@ const handleParticipantLeft = async (
   });
 
   if (!attendance) {
-    console.warn("No open attendance session found");
+    console.info("No open interpreter attendance session found");
     return;
   }
 
   const durationSeconds = Math.max(
     0,
-    Math.floor(
-      (leftAt.getTime() - attendance.joined_at.getTime()) / 1000
-    )
+    Math.floor((leftAt.getTime() - attendance.joined_at.getTime()) / 1000)
   );
 
-  await zoomRepo.closeAttendanceSession(
+  const closed = await zoomRepo.closeAttendanceSession(
     attendance.id,
     leftAt,
     durationSeconds
   );
 
-  console.log("Attendance session closed:", attendance.id);
+  if (closed) {
+    console.info("Interpreter attendance session closed:", attendance.id);
+  } else {
+    console.info("Duplicate leave event ignored:", attendance.id);
+  }
 };
 
-export const handleZoomWebhookEvent = async (
-  body: ZoomParticipantEventBody | ZoomMeetingCreatedBody | ZoomMeetingEndedBody | ZoomMeetingStartedBody
+const handleMeetingStarted = async (
+  body: ZoomMeetingStartedBody
 ): Promise<void> => {
-  // Handle meeting creation separately
-  if (body.event === "meeting.created") {
-    return handleMeetingCreated(body);
-  }
+  const meeting = body.payload.object;
 
-  if (body.event === "meeting.ended") {
-    return handleMeetingEnded(body);
-  }
-  if (body.event === "meeting.started") {
-    return handleMeetingStarted(body);
-  }
-
-  // Find the meeting for participant events
-  const meeting = await zoomRepo.findMeetingByZoomUuid(
-    body.payload.object.uuid
+  const startedAt = getEventDate(
+    meeting.start_time,
+    body.event_ts
   );
 
-  if (!meeting) {
-    console.warn("Meeting not found for Zoom UUID:", body.payload.object.uuid);
+  if (!startedAt) {
+    console.warn("Invalid meeting start timestamp received from Zoom");
     return;
   }
 
+  await zoomRepo.upsertMeetingOccurrence({
+    zoom_meeting_id: String(meeting.id),
+    zoom_meeting_uuid: meeting.uuid,
+    started_at: startedAt,
+    topic: meeting.topic ?? null,
+  });
 
-  switch (body.event) {
-    case "meeting.participant_joined":
-      return handleParticipantJoined(body, meeting);
-
-    case "meeting.participant_left":
-      return handleParticipantLeft(body, meeting);
-  }
+  console.info(
+    "Meeting occurrence started:",
+    meeting.id,
+    meeting.uuid
+  );
 };
 
 const handleMeetingEnded = async (
   body: ZoomMeetingEndedBody
 ): Promise<void> => {
-  const uuid = body.payload.object.uuid;
+  const { uuid, end_time: endTime } = body.payload.object;
+  const endedAt = getEventDate(endTime, body.event_ts);
 
-  const updated = await zoomRepo.markMeetingAsEnded(uuid);
+  if (!endedAt) {
+    console.warn("Invalid meeting end timestamp received from Zoom");
+    return;
+  }
+
+  const updated = await zoomRepo.markMeetingAsEnded(uuid, endedAt);
 
   if (!updated) {
     console.warn("Meeting not found for Zoom UUID:", uuid);
     return;
   }
 
-  console.log("Meeting marked as ENDED:", uuid);
+  console.info("Meeting marked as ENDED:", uuid, endedAt.toISOString());
 };
 
-
-const handleMeetingStarted = async (
-  body: ZoomMeetingStartedBody
+export const handleZoomWebhookEvent = async (
+  body:
+    | ZoomParticipantEventBody
+    | ZoomMeetingCreatedBody
+    | ZoomMeetingEndedBody
+    | ZoomMeetingStartedBody
 ): Promise<void> => {
-  const uuid = body.payload.object.uuid;
-  const startTime = body.payload.object.start_time;
+  switch (body.event) {
+    case "meeting.created":
+      await handleMeetingCreated(body);
+      return;
 
-  const scheduledStart = startTime ? new Date(startTime) : null;
+    case "meeting.started":
+      await handleMeetingStarted(body);
+      return;
 
-  if (!scheduledStart || Number.isNaN(scheduledStart.getTime())) {
-    console.warn("Invalid meeting start time received from Zoom");
-    return;
+    case "meeting.ended":
+      await handleMeetingEnded(body);
+      return;
+
+    case "meeting.participant_joined": {
+      const meeting = await zoomRepo.findMeetingByZoomUuid(
+        body.payload.object.uuid
+      );
+
+      if (!meeting) {
+        console.warn("Meeting not found for Zoom UUID:", body.payload.object.uuid);
+        return;
+      }
+
+      await handleParticipantJoined(body, meeting);
+      return;
+    }
+
+    case "meeting.participant_left": {
+      const meeting = await zoomRepo.findMeetingByZoomUuid(
+        body.payload.object.uuid
+      );
+
+      if (!meeting) {
+        console.warn("Meeting not found for Zoom UUID:", body.payload.object.uuid);
+        return;
+      }
+
+      await handleParticipantLeft(body, meeting);
+      return;
+    }
   }
-
-  const updated = await zoomRepo.markMeetingAsStarted(
-    uuid,
-    scheduledStart
-  );
-
-  if (!updated) {
-    console.warn("Meeting not found for Zoom UUID:", uuid);
-    return;
-  }
-
-  console.log("Meeting marked as STARTED:", uuid);
 };
-

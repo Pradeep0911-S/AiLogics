@@ -32,6 +32,8 @@ export type MeetingMinAggregateOutputType = {
   topic: string | null
   scheduled_start: Date | null
   scheduled_end: Date | null
+  actual_started_at: Date | null
+  actual_ended_at: Date | null
   status: $Enums.MeetingStatus | null
   created_at: Date | null
   updated_at: Date | null
@@ -48,6 +50,8 @@ export type MeetingMaxAggregateOutputType = {
   topic: string | null
   scheduled_start: Date | null
   scheduled_end: Date | null
+  actual_started_at: Date | null
+  actual_ended_at: Date | null
   status: $Enums.MeetingStatus | null
   created_at: Date | null
   updated_at: Date | null
@@ -64,6 +68,8 @@ export type MeetingCountAggregateOutputType = {
   topic: number
   scheduled_start: number
   scheduled_end: number
+  actual_started_at: number
+  actual_ended_at: number
   status: number
   created_at: number
   updated_at: number
@@ -82,6 +88,8 @@ export type MeetingMinAggregateInputType = {
   topic?: true
   scheduled_start?: true
   scheduled_end?: true
+  actual_started_at?: true
+  actual_ended_at?: true
   status?: true
   created_at?: true
   updated_at?: true
@@ -98,6 +106,8 @@ export type MeetingMaxAggregateInputType = {
   topic?: true
   scheduled_start?: true
   scheduled_end?: true
+  actual_started_at?: true
+  actual_ended_at?: true
   status?: true
   created_at?: true
   updated_at?: true
@@ -114,6 +124,8 @@ export type MeetingCountAggregateInputType = {
   topic?: true
   scheduled_start?: true
   scheduled_end?: true
+  actual_started_at?: true
+  actual_ended_at?: true
   status?: true
   created_at?: true
   updated_at?: true
@@ -203,6 +215,8 @@ export type MeetingGroupByOutputType = {
   topic: string | null
   scheduled_start: Date | null
   scheduled_end: Date | null
+  actual_started_at: Date | null
+  actual_ended_at: Date | null
   status: $Enums.MeetingStatus
   created_at: Date
   updated_at: Date
@@ -240,6 +254,8 @@ export type MeetingWhereInput = {
   topic?: Prisma.StringNullableFilter<"Meeting"> | string | null
   scheduled_start?: Prisma.DateTimeNullableFilter<"Meeting"> | Date | string | null
   scheduled_end?: Prisma.DateTimeNullableFilter<"Meeting"> | Date | string | null
+  actual_started_at?: Prisma.DateTimeNullableFilter<"Meeting"> | Date | string | null
+  actual_ended_at?: Prisma.DateTimeNullableFilter<"Meeting"> | Date | string | null
   status?: Prisma.EnumMeetingStatusFilter<"Meeting"> | $Enums.MeetingStatus
   created_at?: Prisma.DateTimeFilter<"Meeting"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"Meeting"> | Date | string
@@ -259,6 +275,8 @@ export type MeetingOrderByWithRelationInput = {
   topic?: Prisma.SortOrderInput | Prisma.SortOrder
   scheduled_start?: Prisma.SortOrderInput | Prisma.SortOrder
   scheduled_end?: Prisma.SortOrderInput | Prisma.SortOrder
+  actual_started_at?: Prisma.SortOrderInput | Prisma.SortOrder
+  actual_ended_at?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -281,6 +299,8 @@ export type MeetingWhereUniqueInput = Prisma.AtLeast<{
   topic?: Prisma.StringNullableFilter<"Meeting"> | string | null
   scheduled_start?: Prisma.DateTimeNullableFilter<"Meeting"> | Date | string | null
   scheduled_end?: Prisma.DateTimeNullableFilter<"Meeting"> | Date | string | null
+  actual_started_at?: Prisma.DateTimeNullableFilter<"Meeting"> | Date | string | null
+  actual_ended_at?: Prisma.DateTimeNullableFilter<"Meeting"> | Date | string | null
   status?: Prisma.EnumMeetingStatusFilter<"Meeting"> | $Enums.MeetingStatus
   created_at?: Prisma.DateTimeFilter<"Meeting"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"Meeting"> | Date | string
@@ -300,6 +320,8 @@ export type MeetingOrderByWithAggregationInput = {
   topic?: Prisma.SortOrderInput | Prisma.SortOrder
   scheduled_start?: Prisma.SortOrderInput | Prisma.SortOrder
   scheduled_end?: Prisma.SortOrderInput | Prisma.SortOrder
+  actual_started_at?: Prisma.SortOrderInput | Prisma.SortOrder
+  actual_ended_at?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -322,6 +344,8 @@ export type MeetingScalarWhereWithAggregatesInput = {
   topic?: Prisma.StringNullableWithAggregatesFilter<"Meeting"> | string | null
   scheduled_start?: Prisma.DateTimeNullableWithAggregatesFilter<"Meeting"> | Date | string | null
   scheduled_end?: Prisma.DateTimeNullableWithAggregatesFilter<"Meeting"> | Date | string | null
+  actual_started_at?: Prisma.DateTimeNullableWithAggregatesFilter<"Meeting"> | Date | string | null
+  actual_ended_at?: Prisma.DateTimeNullableWithAggregatesFilter<"Meeting"> | Date | string | null
   status?: Prisma.EnumMeetingStatusWithAggregatesFilter<"Meeting"> | $Enums.MeetingStatus
   created_at?: Prisma.DateTimeWithAggregatesFilter<"Meeting"> | Date | string
   updated_at?: Prisma.DateTimeWithAggregatesFilter<"Meeting"> | Date | string
@@ -337,6 +361,8 @@ export type MeetingCreateInput = {
   topic?: string | null
   scheduled_start?: Date | string | null
   scheduled_end?: Date | string | null
+  actual_started_at?: Date | string | null
+  actual_ended_at?: Date | string | null
   status?: $Enums.MeetingStatus
   created_at?: Date | string
   updated_at?: Date | string
@@ -356,6 +382,8 @@ export type MeetingUncheckedCreateInput = {
   topic?: string | null
   scheduled_start?: Date | string | null
   scheduled_end?: Date | string | null
+  actual_started_at?: Date | string | null
+  actual_ended_at?: Date | string | null
   status?: $Enums.MeetingStatus
   created_at?: Date | string
   updated_at?: Date | string
@@ -373,6 +401,8 @@ export type MeetingUpdateInput = {
   topic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scheduled_start?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   scheduled_end?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actual_started_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actual_ended_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumMeetingStatusFieldUpdateOperationsInput | $Enums.MeetingStatus
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -392,6 +422,8 @@ export type MeetingUncheckedUpdateInput = {
   topic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scheduled_start?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   scheduled_end?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actual_started_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actual_ended_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumMeetingStatusFieldUpdateOperationsInput | $Enums.MeetingStatus
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -410,6 +442,8 @@ export type MeetingCreateManyInput = {
   topic?: string | null
   scheduled_start?: Date | string | null
   scheduled_end?: Date | string | null
+  actual_started_at?: Date | string | null
+  actual_ended_at?: Date | string | null
   status?: $Enums.MeetingStatus
   created_at?: Date | string
   updated_at?: Date | string
@@ -425,6 +459,8 @@ export type MeetingUpdateManyMutationInput = {
   topic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scheduled_start?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   scheduled_end?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actual_started_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actual_ended_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumMeetingStatusFieldUpdateOperationsInput | $Enums.MeetingStatus
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -441,6 +477,8 @@ export type MeetingUncheckedUpdateManyInput = {
   topic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scheduled_start?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   scheduled_end?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actual_started_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actual_ended_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumMeetingStatusFieldUpdateOperationsInput | $Enums.MeetingStatus
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -472,6 +510,8 @@ export type MeetingCountOrderByAggregateInput = {
   topic?: Prisma.SortOrder
   scheduled_start?: Prisma.SortOrder
   scheduled_end?: Prisma.SortOrder
+  actual_started_at?: Prisma.SortOrder
+  actual_ended_at?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -488,6 +528,8 @@ export type MeetingMaxOrderByAggregateInput = {
   topic?: Prisma.SortOrder
   scheduled_start?: Prisma.SortOrder
   scheduled_end?: Prisma.SortOrder
+  actual_started_at?: Prisma.SortOrder
+  actual_ended_at?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -504,6 +546,8 @@ export type MeetingMinOrderByAggregateInput = {
   topic?: Prisma.SortOrder
   scheduled_start?: Prisma.SortOrder
   scheduled_end?: Prisma.SortOrder
+  actual_started_at?: Prisma.SortOrder
+  actual_ended_at?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -593,6 +637,8 @@ export type MeetingCreateWithoutAttendanceInput = {
   topic?: string | null
   scheduled_start?: Date | string | null
   scheduled_end?: Date | string | null
+  actual_started_at?: Date | string | null
+  actual_ended_at?: Date | string | null
   status?: $Enums.MeetingStatus
   created_at?: Date | string
   updated_at?: Date | string
@@ -611,6 +657,8 @@ export type MeetingUncheckedCreateWithoutAttendanceInput = {
   topic?: string | null
   scheduled_start?: Date | string | null
   scheduled_end?: Date | string | null
+  actual_started_at?: Date | string | null
+  actual_ended_at?: Date | string | null
   status?: $Enums.MeetingStatus
   created_at?: Date | string
   updated_at?: Date | string
@@ -643,6 +691,8 @@ export type MeetingUpdateWithoutAttendanceInput = {
   topic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scheduled_start?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   scheduled_end?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actual_started_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actual_ended_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumMeetingStatusFieldUpdateOperationsInput | $Enums.MeetingStatus
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -661,6 +711,8 @@ export type MeetingUncheckedUpdateWithoutAttendanceInput = {
   topic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scheduled_start?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   scheduled_end?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actual_started_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actual_ended_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumMeetingStatusFieldUpdateOperationsInput | $Enums.MeetingStatus
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -677,6 +729,8 @@ export type MeetingCreateWithoutBillingInput = {
   topic?: string | null
   scheduled_start?: Date | string | null
   scheduled_end?: Date | string | null
+  actual_started_at?: Date | string | null
+  actual_ended_at?: Date | string | null
   status?: $Enums.MeetingStatus
   created_at?: Date | string
   updated_at?: Date | string
@@ -695,6 +749,8 @@ export type MeetingUncheckedCreateWithoutBillingInput = {
   topic?: string | null
   scheduled_start?: Date | string | null
   scheduled_end?: Date | string | null
+  actual_started_at?: Date | string | null
+  actual_ended_at?: Date | string | null
   status?: $Enums.MeetingStatus
   created_at?: Date | string
   updated_at?: Date | string
@@ -727,6 +783,8 @@ export type MeetingUpdateWithoutBillingInput = {
   topic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scheduled_start?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   scheduled_end?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actual_started_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actual_ended_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumMeetingStatusFieldUpdateOperationsInput | $Enums.MeetingStatus
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -745,6 +803,8 @@ export type MeetingUncheckedUpdateWithoutBillingInput = {
   topic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scheduled_start?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   scheduled_end?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actual_started_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actual_ended_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumMeetingStatusFieldUpdateOperationsInput | $Enums.MeetingStatus
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -761,6 +821,8 @@ export type MeetingCreateWithoutInterpreterInput = {
   topic?: string | null
   scheduled_start?: Date | string | null
   scheduled_end?: Date | string | null
+  actual_started_at?: Date | string | null
+  actual_ended_at?: Date | string | null
   status?: $Enums.MeetingStatus
   created_at?: Date | string
   updated_at?: Date | string
@@ -778,6 +840,8 @@ export type MeetingUncheckedCreateWithoutInterpreterInput = {
   topic?: string | null
   scheduled_start?: Date | string | null
   scheduled_end?: Date | string | null
+  actual_started_at?: Date | string | null
+  actual_ended_at?: Date | string | null
   status?: $Enums.MeetingStatus
   created_at?: Date | string
   updated_at?: Date | string
@@ -825,6 +889,8 @@ export type MeetingScalarWhereInput = {
   topic?: Prisma.StringNullableFilter<"Meeting"> | string | null
   scheduled_start?: Prisma.DateTimeNullableFilter<"Meeting"> | Date | string | null
   scheduled_end?: Prisma.DateTimeNullableFilter<"Meeting"> | Date | string | null
+  actual_started_at?: Prisma.DateTimeNullableFilter<"Meeting"> | Date | string | null
+  actual_ended_at?: Prisma.DateTimeNullableFilter<"Meeting"> | Date | string | null
   status?: Prisma.EnumMeetingStatusFilter<"Meeting"> | $Enums.MeetingStatus
   created_at?: Prisma.DateTimeFilter<"Meeting"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"Meeting"> | Date | string
@@ -840,6 +906,8 @@ export type MeetingCreateManyInterpreterInput = {
   topic?: string | null
   scheduled_start?: Date | string | null
   scheduled_end?: Date | string | null
+  actual_started_at?: Date | string | null
+  actual_ended_at?: Date | string | null
   status?: $Enums.MeetingStatus
   created_at?: Date | string
   updated_at?: Date | string
@@ -855,6 +923,8 @@ export type MeetingUpdateWithoutInterpreterInput = {
   topic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scheduled_start?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   scheduled_end?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actual_started_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actual_ended_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumMeetingStatusFieldUpdateOperationsInput | $Enums.MeetingStatus
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -872,6 +942,8 @@ export type MeetingUncheckedUpdateWithoutInterpreterInput = {
   topic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scheduled_start?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   scheduled_end?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actual_started_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actual_ended_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumMeetingStatusFieldUpdateOperationsInput | $Enums.MeetingStatus
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -889,6 +961,8 @@ export type MeetingUncheckedUpdateManyWithoutInterpreterInput = {
   topic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scheduled_start?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   scheduled_end?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actual_started_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actual_ended_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumMeetingStatusFieldUpdateOperationsInput | $Enums.MeetingStatus
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -936,6 +1010,8 @@ export type MeetingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   topic?: boolean
   scheduled_start?: boolean
   scheduled_end?: boolean
+  actual_started_at?: boolean
+  actual_ended_at?: boolean
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
@@ -956,6 +1032,8 @@ export type MeetingSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   topic?: boolean
   scheduled_start?: boolean
   scheduled_end?: boolean
+  actual_started_at?: boolean
+  actual_ended_at?: boolean
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
@@ -973,6 +1051,8 @@ export type MeetingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   topic?: boolean
   scheduled_start?: boolean
   scheduled_end?: boolean
+  actual_started_at?: boolean
+  actual_ended_at?: boolean
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
@@ -990,6 +1070,8 @@ export type MeetingSelectScalar = {
   topic?: boolean
   scheduled_start?: boolean
   scheduled_end?: boolean
+  actual_started_at?: boolean
+  actual_ended_at?: boolean
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
@@ -998,7 +1080,7 @@ export type MeetingSelectScalar = {
   updated_by?: boolean
 }
 
-export type MeetingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "interpreter_id" | "zoom_meeting_id" | "zoom_meeting_uuid" | "topic" | "scheduled_start" | "scheduled_end" | "status" | "created_at" | "updated_at" | "deleted_at" | "created_by" | "updated_by", ExtArgs["result"]["meeting"]>
+export type MeetingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "interpreter_id" | "zoom_meeting_id" | "zoom_meeting_uuid" | "topic" | "scheduled_start" | "scheduled_end" | "actual_started_at" | "actual_ended_at" | "status" | "created_at" | "updated_at" | "deleted_at" | "created_by" | "updated_by", ExtArgs["result"]["meeting"]>
 export type MeetingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   interpreter?: boolean | Prisma.Meeting$interpreterArgs<ExtArgs>
   attendance?: boolean | Prisma.Meeting$attendanceArgs<ExtArgs>
@@ -1027,6 +1109,8 @@ export type $MeetingPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     topic: string | null
     scheduled_start: Date | null
     scheduled_end: Date | null
+    actual_started_at: Date | null
+    actual_ended_at: Date | null
     status: $Enums.MeetingStatus
     created_at: Date
     updated_at: Date
@@ -1466,6 +1550,8 @@ export interface MeetingFieldRefs {
   readonly topic: Prisma.FieldRef<"Meeting", 'String'>
   readonly scheduled_start: Prisma.FieldRef<"Meeting", 'DateTime'>
   readonly scheduled_end: Prisma.FieldRef<"Meeting", 'DateTime'>
+  readonly actual_started_at: Prisma.FieldRef<"Meeting", 'DateTime'>
+  readonly actual_ended_at: Prisma.FieldRef<"Meeting", 'DateTime'>
   readonly status: Prisma.FieldRef<"Meeting", 'MeetingStatus'>
   readonly created_at: Prisma.FieldRef<"Meeting", 'DateTime'>
   readonly updated_at: Prisma.FieldRef<"Meeting", 'DateTime'>

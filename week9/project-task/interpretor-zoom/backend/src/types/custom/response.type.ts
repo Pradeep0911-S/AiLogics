@@ -1,7 +1,14 @@
-import { Response } from "express";
+import type { Response } from "express";
 
-export interface CustomInterfacse extends Response{
-    successResponse: (data: any, message?: string, status?: number) => void;
-    errorResponse: (message?: string, error?: any, status?: number) => void;
-    validationError: (errors: any[], message?: string, status?: number) => void;
+export interface ValidationIssue {
+  field: string;
+  message: string;
+}
+
+export interface CustomResponse extends Response {
+  successResponse: <T>(data: T,message?: string,status?: number) => void;
+
+  errorResponse: (message?: string,error?: unknown,status?: number) => void;
+
+  validationError: (errors: ValidationIssue[],message?: string,status?: number) => void;
 }

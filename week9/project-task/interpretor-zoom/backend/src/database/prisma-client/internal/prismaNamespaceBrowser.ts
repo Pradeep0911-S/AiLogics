@@ -134,6 +134,8 @@ export const MeetingScalarFieldEnum = {
   topic: 'topic',
   scheduled_start: 'scheduled_start',
   scheduled_end: 'scheduled_end',
+  actual_started_at: 'actual_started_at',
+  actual_ended_at: 'actual_ended_at',
   status: 'status',
   created_at: 'created_at',
   updated_at: 'updated_at',

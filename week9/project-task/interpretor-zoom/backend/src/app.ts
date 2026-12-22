@@ -1,17 +1,22 @@
-import express, { Request, Response } from "express";
+import express, { Response } from "express";
 import swaggerUi from "swagger-ui-express";
 import routes from "./routes";
 import { HTTP_STATUS } from "./constants/httpStatus.constant";
 import { globalErrorHandler, notFound } from "./handler/errorHandler";
 import type { RawBodyRequest } from "./types/custom/request.type";
-import { swaggerSpec } from "./swagger/swagger"
+import { swaggerSpec } from "./swagger/swagger";
+import type { Request } from "express";
 
 export const app = express();
 
 app.use(
   express.json({
     verify: (req, _res, buf) => {
-      (req as RawBodyRequest).rawBody = buf;
+      const request = req as Request;
+
+      if (request.originalUrl === "/api/zoom/webhook") {
+        (request as RawBodyRequest).rawBody = buf;
+      }
     },
   })
 );
