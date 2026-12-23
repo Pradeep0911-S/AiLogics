@@ -1,7 +1,10 @@
-interface ZoomParticipantBase {
+export interface ZoomParticipantBase {
   email?: string;
   user_name?: string;
   participant_uuid?: string;
+  user_id?: string;
+  participant_user_id?: string;
+  phone_number?: string;
   date_time?: string;
 }
 
@@ -54,7 +57,6 @@ export interface ZoomMeetingCreatedBody {
   };
 }
 
-
 export interface ZoomMeetingStartedBody {
   event: "meeting.started";
   event_ts: number;
@@ -68,7 +70,6 @@ export interface ZoomMeetingStartedBody {
     };
   };
 }
-
 
 export interface ZoomMeetingEndedBody {
   event: "meeting.ended";
@@ -85,7 +86,9 @@ export interface ZoomMeetingEndedBody {
 
 export interface ZoomUrlValidationBody {
   event: "endpoint.url_validation";
-  payload: { plainToken: string };
+  payload: {
+    plainToken: string;
+  };
 }
 
 export type ZoomWebhookBody =
@@ -120,8 +123,8 @@ export interface OpenAttendanceSession {
 }
 
 export interface SaveZoomMeetingInput {
-  zoom_meeting_id: string;
-  zoom_meeting_uuid: string;
+  platform_meeting_id: string;
+  platform_meeting_uuid: string;
   topic: string | null;
   scheduled_start: Date | null;
   scheduled_end: Date | null;

@@ -251,6 +251,7 @@ export type InterpreterWhereInput = {
   meetings?: Prisma.MeetingListRelationFilter
   attendance?: Prisma.AttendanceListRelationFilter
   billings?: Prisma.BillingListRelationFilter
+  meeting_participants?: Prisma.MeetingParticipantListRelationFilter
 }
 
 export type InterpreterOrderByWithRelationInput = {
@@ -266,6 +267,7 @@ export type InterpreterOrderByWithRelationInput = {
   meetings?: Prisma.MeetingOrderByRelationAggregateInput
   attendance?: Prisma.AttendanceOrderByRelationAggregateInput
   billings?: Prisma.BillingOrderByRelationAggregateInput
+  meeting_participants?: Prisma.MeetingParticipantOrderByRelationAggregateInput
 }
 
 export type InterpreterWhereUniqueInput = Prisma.AtLeast<{
@@ -284,6 +286,7 @@ export type InterpreterWhereUniqueInput = Prisma.AtLeast<{
   meetings?: Prisma.MeetingListRelationFilter
   attendance?: Prisma.AttendanceListRelationFilter
   billings?: Prisma.BillingListRelationFilter
+  meeting_participants?: Prisma.MeetingParticipantListRelationFilter
 }, "id" | "email">
 
 export type InterpreterOrderByWithAggregationInput = {
@@ -331,6 +334,7 @@ export type InterpreterCreateInput = {
   meetings?: Prisma.MeetingCreateNestedManyWithoutInterpreterInput
   attendance?: Prisma.AttendanceCreateNestedManyWithoutInterpreterInput
   billings?: Prisma.BillingCreateNestedManyWithoutInterpreterInput
+  meeting_participants?: Prisma.MeetingParticipantCreateNestedManyWithoutInterpreterInput
 }
 
 export type InterpreterUncheckedCreateInput = {
@@ -346,6 +350,7 @@ export type InterpreterUncheckedCreateInput = {
   meetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutInterpreterInput
   attendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutInterpreterInput
   billings?: Prisma.BillingUncheckedCreateNestedManyWithoutInterpreterInput
+  meeting_participants?: Prisma.MeetingParticipantUncheckedCreateNestedManyWithoutInterpreterInput
 }
 
 export type InterpreterUpdateInput = {
@@ -361,6 +366,7 @@ export type InterpreterUpdateInput = {
   meetings?: Prisma.MeetingUpdateManyWithoutInterpreterNestedInput
   attendance?: Prisma.AttendanceUpdateManyWithoutInterpreterNestedInput
   billings?: Prisma.BillingUpdateManyWithoutInterpreterNestedInput
+  meeting_participants?: Prisma.MeetingParticipantUpdateManyWithoutInterpreterNestedInput
 }
 
 export type InterpreterUncheckedUpdateInput = {
@@ -376,6 +382,7 @@ export type InterpreterUncheckedUpdateInput = {
   meetings?: Prisma.MeetingUncheckedUpdateManyWithoutInterpreterNestedInput
   attendance?: Prisma.AttendanceUncheckedUpdateManyWithoutInterpreterNestedInput
   billings?: Prisma.BillingUncheckedUpdateManyWithoutInterpreterNestedInput
+  meeting_participants?: Prisma.MeetingParticipantUncheckedUpdateManyWithoutInterpreterNestedInput
 }
 
 export type InterpreterCreateManyInput = {
@@ -512,6 +519,22 @@ export type InterpreterUpdateOneWithoutMeetingsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.InterpreterUpdateToOneWithWhereWithoutMeetingsInput, Prisma.InterpreterUpdateWithoutMeetingsInput>, Prisma.InterpreterUncheckedUpdateWithoutMeetingsInput>
 }
 
+export type InterpreterCreateNestedOneWithoutMeeting_participantsInput = {
+  create?: Prisma.XOR<Prisma.InterpreterCreateWithoutMeeting_participantsInput, Prisma.InterpreterUncheckedCreateWithoutMeeting_participantsInput>
+  connectOrCreate?: Prisma.InterpreterCreateOrConnectWithoutMeeting_participantsInput
+  connect?: Prisma.InterpreterWhereUniqueInput
+}
+
+export type InterpreterUpdateOneWithoutMeeting_participantsNestedInput = {
+  create?: Prisma.XOR<Prisma.InterpreterCreateWithoutMeeting_participantsInput, Prisma.InterpreterUncheckedCreateWithoutMeeting_participantsInput>
+  connectOrCreate?: Prisma.InterpreterCreateOrConnectWithoutMeeting_participantsInput
+  upsert?: Prisma.InterpreterUpsertWithoutMeeting_participantsInput
+  disconnect?: Prisma.InterpreterWhereInput | boolean
+  delete?: Prisma.InterpreterWhereInput | boolean
+  connect?: Prisma.InterpreterWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.InterpreterUpdateToOneWithWhereWithoutMeeting_participantsInput, Prisma.InterpreterUpdateWithoutMeeting_participantsInput>, Prisma.InterpreterUncheckedUpdateWithoutMeeting_participantsInput>
+}
+
 export type InterpreterCreateWithoutAttendanceInput = {
   id?: string
   name: string
@@ -524,6 +547,7 @@ export type InterpreterCreateWithoutAttendanceInput = {
   updated_by?: string | null
   meetings?: Prisma.MeetingCreateNestedManyWithoutInterpreterInput
   billings?: Prisma.BillingCreateNestedManyWithoutInterpreterInput
+  meeting_participants?: Prisma.MeetingParticipantCreateNestedManyWithoutInterpreterInput
 }
 
 export type InterpreterUncheckedCreateWithoutAttendanceInput = {
@@ -538,6 +562,7 @@ export type InterpreterUncheckedCreateWithoutAttendanceInput = {
   updated_by?: string | null
   meetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutInterpreterInput
   billings?: Prisma.BillingUncheckedCreateNestedManyWithoutInterpreterInput
+  meeting_participants?: Prisma.MeetingParticipantUncheckedCreateNestedManyWithoutInterpreterInput
 }
 
 export type InterpreterCreateOrConnectWithoutAttendanceInput = {
@@ -568,6 +593,7 @@ export type InterpreterUpdateWithoutAttendanceInput = {
   updated_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   meetings?: Prisma.MeetingUpdateManyWithoutInterpreterNestedInput
   billings?: Prisma.BillingUpdateManyWithoutInterpreterNestedInput
+  meeting_participants?: Prisma.MeetingParticipantUpdateManyWithoutInterpreterNestedInput
 }
 
 export type InterpreterUncheckedUpdateWithoutAttendanceInput = {
@@ -582,6 +608,7 @@ export type InterpreterUncheckedUpdateWithoutAttendanceInput = {
   updated_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   meetings?: Prisma.MeetingUncheckedUpdateManyWithoutInterpreterNestedInput
   billings?: Prisma.BillingUncheckedUpdateManyWithoutInterpreterNestedInput
+  meeting_participants?: Prisma.MeetingParticipantUncheckedUpdateManyWithoutInterpreterNestedInput
 }
 
 export type InterpreterCreateWithoutBillingsInput = {
@@ -596,6 +623,7 @@ export type InterpreterCreateWithoutBillingsInput = {
   updated_by?: string | null
   meetings?: Prisma.MeetingCreateNestedManyWithoutInterpreterInput
   attendance?: Prisma.AttendanceCreateNestedManyWithoutInterpreterInput
+  meeting_participants?: Prisma.MeetingParticipantCreateNestedManyWithoutInterpreterInput
 }
 
 export type InterpreterUncheckedCreateWithoutBillingsInput = {
@@ -610,6 +638,7 @@ export type InterpreterUncheckedCreateWithoutBillingsInput = {
   updated_by?: string | null
   meetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutInterpreterInput
   attendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutInterpreterInput
+  meeting_participants?: Prisma.MeetingParticipantUncheckedCreateNestedManyWithoutInterpreterInput
 }
 
 export type InterpreterCreateOrConnectWithoutBillingsInput = {
@@ -640,6 +669,7 @@ export type InterpreterUpdateWithoutBillingsInput = {
   updated_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   meetings?: Prisma.MeetingUpdateManyWithoutInterpreterNestedInput
   attendance?: Prisma.AttendanceUpdateManyWithoutInterpreterNestedInput
+  meeting_participants?: Prisma.MeetingParticipantUpdateManyWithoutInterpreterNestedInput
 }
 
 export type InterpreterUncheckedUpdateWithoutBillingsInput = {
@@ -654,6 +684,7 @@ export type InterpreterUncheckedUpdateWithoutBillingsInput = {
   updated_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   meetings?: Prisma.MeetingUncheckedUpdateManyWithoutInterpreterNestedInput
   attendance?: Prisma.AttendanceUncheckedUpdateManyWithoutInterpreterNestedInput
+  meeting_participants?: Prisma.MeetingParticipantUncheckedUpdateManyWithoutInterpreterNestedInput
 }
 
 export type InterpreterCreateWithoutMeetingsInput = {
@@ -668,6 +699,7 @@ export type InterpreterCreateWithoutMeetingsInput = {
   updated_by?: string | null
   attendance?: Prisma.AttendanceCreateNestedManyWithoutInterpreterInput
   billings?: Prisma.BillingCreateNestedManyWithoutInterpreterInput
+  meeting_participants?: Prisma.MeetingParticipantCreateNestedManyWithoutInterpreterInput
 }
 
 export type InterpreterUncheckedCreateWithoutMeetingsInput = {
@@ -682,6 +714,7 @@ export type InterpreterUncheckedCreateWithoutMeetingsInput = {
   updated_by?: string | null
   attendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutInterpreterInput
   billings?: Prisma.BillingUncheckedCreateNestedManyWithoutInterpreterInput
+  meeting_participants?: Prisma.MeetingParticipantUncheckedCreateNestedManyWithoutInterpreterInput
 }
 
 export type InterpreterCreateOrConnectWithoutMeetingsInput = {
@@ -712,6 +745,7 @@ export type InterpreterUpdateWithoutMeetingsInput = {
   updated_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attendance?: Prisma.AttendanceUpdateManyWithoutInterpreterNestedInput
   billings?: Prisma.BillingUpdateManyWithoutInterpreterNestedInput
+  meeting_participants?: Prisma.MeetingParticipantUpdateManyWithoutInterpreterNestedInput
 }
 
 export type InterpreterUncheckedUpdateWithoutMeetingsInput = {
@@ -726,6 +760,83 @@ export type InterpreterUncheckedUpdateWithoutMeetingsInput = {
   updated_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attendance?: Prisma.AttendanceUncheckedUpdateManyWithoutInterpreterNestedInput
   billings?: Prisma.BillingUncheckedUpdateManyWithoutInterpreterNestedInput
+  meeting_participants?: Prisma.MeetingParticipantUncheckedUpdateManyWithoutInterpreterNestedInput
+}
+
+export type InterpreterCreateWithoutMeeting_participantsInput = {
+  id?: string
+  name: string
+  email: string
+  hourly_rate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  created_by?: string | null
+  updated_by?: string | null
+  meetings?: Prisma.MeetingCreateNestedManyWithoutInterpreterInput
+  attendance?: Prisma.AttendanceCreateNestedManyWithoutInterpreterInput
+  billings?: Prisma.BillingCreateNestedManyWithoutInterpreterInput
+}
+
+export type InterpreterUncheckedCreateWithoutMeeting_participantsInput = {
+  id?: string
+  name: string
+  email: string
+  hourly_rate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  created_by?: string | null
+  updated_by?: string | null
+  meetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutInterpreterInput
+  attendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutInterpreterInput
+  billings?: Prisma.BillingUncheckedCreateNestedManyWithoutInterpreterInput
+}
+
+export type InterpreterCreateOrConnectWithoutMeeting_participantsInput = {
+  where: Prisma.InterpreterWhereUniqueInput
+  create: Prisma.XOR<Prisma.InterpreterCreateWithoutMeeting_participantsInput, Prisma.InterpreterUncheckedCreateWithoutMeeting_participantsInput>
+}
+
+export type InterpreterUpsertWithoutMeeting_participantsInput = {
+  update: Prisma.XOR<Prisma.InterpreterUpdateWithoutMeeting_participantsInput, Prisma.InterpreterUncheckedUpdateWithoutMeeting_participantsInput>
+  create: Prisma.XOR<Prisma.InterpreterCreateWithoutMeeting_participantsInput, Prisma.InterpreterUncheckedCreateWithoutMeeting_participantsInput>
+  where?: Prisma.InterpreterWhereInput
+}
+
+export type InterpreterUpdateToOneWithWhereWithoutMeeting_participantsInput = {
+  where?: Prisma.InterpreterWhereInput
+  data: Prisma.XOR<Prisma.InterpreterUpdateWithoutMeeting_participantsInput, Prisma.InterpreterUncheckedUpdateWithoutMeeting_participantsInput>
+}
+
+export type InterpreterUpdateWithoutMeeting_participantsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  hourly_rate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updated_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  meetings?: Prisma.MeetingUpdateManyWithoutInterpreterNestedInput
+  attendance?: Prisma.AttendanceUpdateManyWithoutInterpreterNestedInput
+  billings?: Prisma.BillingUpdateManyWithoutInterpreterNestedInput
+}
+
+export type InterpreterUncheckedUpdateWithoutMeeting_participantsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  hourly_rate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updated_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  meetings?: Prisma.MeetingUncheckedUpdateManyWithoutInterpreterNestedInput
+  attendance?: Prisma.AttendanceUncheckedUpdateManyWithoutInterpreterNestedInput
+  billings?: Prisma.BillingUncheckedUpdateManyWithoutInterpreterNestedInput
 }
 
 
@@ -737,12 +848,14 @@ export type InterpreterCountOutputType = {
   meetings: number
   attendance: number
   billings: number
+  meeting_participants: number
 }
 
 export type InterpreterCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   meetings?: boolean | InterpreterCountOutputTypeCountMeetingsArgs
   attendance?: boolean | InterpreterCountOutputTypeCountAttendanceArgs
   billings?: boolean | InterpreterCountOutputTypeCountBillingsArgs
+  meeting_participants?: boolean | InterpreterCountOutputTypeCountMeeting_participantsArgs
 }
 
 /**
@@ -776,6 +889,13 @@ export type InterpreterCountOutputTypeCountBillingsArgs<ExtArgs extends runtime.
   where?: Prisma.BillingWhereInput
 }
 
+/**
+ * InterpreterCountOutputType without action
+ */
+export type InterpreterCountOutputTypeCountMeeting_participantsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MeetingParticipantWhereInput
+}
+
 
 export type InterpreterSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -790,6 +910,7 @@ export type InterpreterSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   meetings?: boolean | Prisma.Interpreter$meetingsArgs<ExtArgs>
   attendance?: boolean | Prisma.Interpreter$attendanceArgs<ExtArgs>
   billings?: boolean | Prisma.Interpreter$billingsArgs<ExtArgs>
+  meeting_participants?: boolean | Prisma.Interpreter$meeting_participantsArgs<ExtArgs>
   _count?: boolean | Prisma.InterpreterCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["interpreter"]>
 
@@ -834,6 +955,7 @@ export type InterpreterInclude<ExtArgs extends runtime.Types.Extensions.Internal
   meetings?: boolean | Prisma.Interpreter$meetingsArgs<ExtArgs>
   attendance?: boolean | Prisma.Interpreter$attendanceArgs<ExtArgs>
   billings?: boolean | Prisma.Interpreter$billingsArgs<ExtArgs>
+  meeting_participants?: boolean | Prisma.Interpreter$meeting_participantsArgs<ExtArgs>
   _count?: boolean | Prisma.InterpreterCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type InterpreterIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -845,6 +967,7 @@ export type $InterpreterPayload<ExtArgs extends runtime.Types.Extensions.Interna
     meetings: Prisma.$MeetingPayload<ExtArgs>[]
     attendance: Prisma.$AttendancePayload<ExtArgs>[]
     billings: Prisma.$BillingPayload<ExtArgs>[]
+    meeting_participants: Prisma.$MeetingParticipantPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1253,6 +1376,7 @@ export interface Prisma__InterpreterClient<T, Null = never, ExtArgs extends runt
   meetings<T extends Prisma.Interpreter$meetingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Interpreter$meetingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MeetingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   attendance<T extends Prisma.Interpreter$attendanceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Interpreter$attendanceArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttendancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   billings<T extends Prisma.Interpreter$billingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Interpreter$billingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BillingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  meeting_participants<T extends Prisma.Interpreter$meeting_participantsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Interpreter$meeting_participantsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MeetingParticipantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1753,6 +1877,30 @@ export type Interpreter$billingsArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.BillingScalarFieldEnum | Prisma.BillingScalarFieldEnum[]
+}
+
+/**
+ * Interpreter.meeting_participants
+ */
+export type Interpreter$meeting_participantsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MeetingParticipant
+   */
+  select?: Prisma.MeetingParticipantSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MeetingParticipant
+   */
+  omit?: Prisma.MeetingParticipantOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MeetingParticipantInclude<ExtArgs> | null
+  where?: Prisma.MeetingParticipantWhereInput
+  orderBy?: Prisma.MeetingParticipantOrderByWithRelationInput | Prisma.MeetingParticipantOrderByWithRelationInput[]
+  cursor?: Prisma.MeetingParticipantWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MeetingParticipantScalarFieldEnum | Prisma.MeetingParticipantScalarFieldEnum[]
 }
 
 /**

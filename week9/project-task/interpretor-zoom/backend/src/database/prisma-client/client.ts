@@ -61,3 +61,8 @@ export type Interpreter = Prisma.InterpreterModel
  * 
  */
 export type Meeting = Prisma.MeetingModel
+/**
+ * Model MeetingParticipant
+ * 
+ */
+export type MeetingParticipant = Prisma.MeetingParticipantModel

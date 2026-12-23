@@ -54,7 +54,8 @@ export const ModelName = {
   Attendance: 'Attendance',
   Billing: 'Billing',
   Interpreter: 'Interpreter',
-  Meeting: 'Meeting'
+  Meeting: 'Meeting',
+  MeetingParticipant: 'MeetingParticipant'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -128,9 +129,10 @@ export type InterpreterScalarFieldEnum = (typeof InterpreterScalarFieldEnum)[key
 
 export const MeetingScalarFieldEnum = {
   id: 'id',
+  platform: 'platform',
+  platform_meeting_id: 'platform_meeting_id',
+  platform_meeting_uuid: 'platform_meeting_uuid',
   interpreter_id: 'interpreter_id',
-  zoom_meeting_id: 'zoom_meeting_id',
-  zoom_meeting_uuid: 'zoom_meeting_uuid',
   topic: 'topic',
   scheduled_start: 'scheduled_start',
   scheduled_end: 'scheduled_end',
@@ -145,6 +147,27 @@ export const MeetingScalarFieldEnum = {
 } as const
 
 export type MeetingScalarFieldEnum = (typeof MeetingScalarFieldEnum)[keyof typeof MeetingScalarFieldEnum]
+
+
+export const MeetingParticipantScalarFieldEnum = {
+  id: 'id',
+  meeting_id: 'meeting_id',
+  interpreter_id: 'interpreter_id',
+  join_event_key: 'join_event_key',
+  participant_uuid: 'participant_uuid',
+  provider_user_id: 'provider_user_id',
+  participant_user_id: 'participant_user_id',
+  display_name: 'display_name',
+  email: 'email',
+  phone_number: 'phone_number',
+  joined_at: 'joined_at',
+  left_at: 'left_at',
+  duration_seconds: 'duration_seconds',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type MeetingParticipantScalarFieldEnum = (typeof MeetingParticipantScalarFieldEnum)[keyof typeof MeetingParticipantScalarFieldEnum]
 
 
 export const SortOrder = {

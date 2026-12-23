@@ -18,6 +18,7 @@ export const swaggerSpec = {
     { name: "Interpreters", description: "Interpreter management" },
     { name: "Billing", description: "Payout billing for ended meetings" },
     { name: "Zoom", description: "Zoom webhook receiver" },
+    { name: "Meetings", description: "Meeting and participant details" },
   ],
 
   paths: {
@@ -208,6 +209,87 @@ export const swaggerSpec = {
             },
           },
           "500": { $ref: "#/components/responses/InternalError" },
+        },
+      },
+    },
+    "/api/meetings/{meetingId}/participants": {
+      get: {
+        tags: ["Meetings"],
+        summary: "Get meeting participants",
+        description:
+          "Returns all participants who joined a specific meeting, including their name, email, participant UUID, join time, and leave time.",
+        parameters: [
+          {
+            name: "meetingId",
+            in: "path",
+            required: true,
+            description: "Internal meeting ID (not the Zoom meeting ID).",
+            schema: {
+              type: "string",
+              format: "uuid",
+              example: uuidExample,
+            },
+          },
+        ],
+        responses: {
+          "200": {
+            description: "Meeting participants retrieved successfully",
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  required: ["success", "message", "data"],
+                  properties: {
+                    success: {
+                      type: "boolean",
+                      example: true,
+                    },
+                    message: {
+                      type: "string",
+                      example: "Meeting participants retrieved successfully",
+                    },
+                    data: {
+                      type: "array",
+                      items: {
+                        $ref: "#/components/schemas/MeetingParticipant",
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
+          "400": {
+            description: "Invalid meeting ID",
+            content: {
+              "application/json": {
+                schema: {
+                  $ref: "#/components/schemas/Error",
+                },
+                example: {
+                  success: false,
+                  message: "Invalid meeting ID",
+                },
+              },
+            },
+          },
+          "404": {
+            description: "Meeting not found",
+            content: {
+              "application/json": {
+                schema: {
+                  $ref: "#/components/schemas/Error",
+                },
+                example: {
+                  success: false,
+                  message: "Meeting not found",
+                },
+              },
+            },
+          },
+          "500": {
+            $ref: "#/components/responses/InternalError",
+          },
         },
       },
     },

@@ -287,11 +287,28 @@ export type StringWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedStringFilter<$PrismaModel>
 }
 
+export type EnumMeetingPlatformFilter<$PrismaModel = never> = {
+  equals?: $Enums.MeetingPlatform | Prisma.EnumMeetingPlatformFieldRefInput<$PrismaModel>
+  in?: $Enums.MeetingPlatform[] | Prisma.ListEnumMeetingPlatformFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MeetingPlatform[] | Prisma.ListEnumMeetingPlatformFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMeetingPlatformFilter<$PrismaModel> | $Enums.MeetingPlatform
+}
+
 export type EnumMeetingStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.MeetingStatus | Prisma.EnumMeetingStatusFieldRefInput<$PrismaModel>
   in?: $Enums.MeetingStatus[] | Prisma.ListEnumMeetingStatusFieldRefInput<$PrismaModel>
   notIn?: $Enums.MeetingStatus[] | Prisma.ListEnumMeetingStatusFieldRefInput<$PrismaModel>
   not?: Prisma.NestedEnumMeetingStatusFilter<$PrismaModel> | $Enums.MeetingStatus
+}
+
+export type EnumMeetingPlatformWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MeetingPlatform | Prisma.EnumMeetingPlatformFieldRefInput<$PrismaModel>
+  in?: $Enums.MeetingPlatform[] | Prisma.ListEnumMeetingPlatformFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MeetingPlatform[] | Prisma.ListEnumMeetingPlatformFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMeetingPlatformWithAggregatesFilter<$PrismaModel> | $Enums.MeetingPlatform
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMeetingPlatformFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMeetingPlatformFilter<$PrismaModel>
 }
 
 export type EnumMeetingStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -586,11 +603,28 @@ export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedStringFilter<$PrismaModel>
 }
 
+export type NestedEnumMeetingPlatformFilter<$PrismaModel = never> = {
+  equals?: $Enums.MeetingPlatform | Prisma.EnumMeetingPlatformFieldRefInput<$PrismaModel>
+  in?: $Enums.MeetingPlatform[] | Prisma.ListEnumMeetingPlatformFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MeetingPlatform[] | Prisma.ListEnumMeetingPlatformFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMeetingPlatformFilter<$PrismaModel> | $Enums.MeetingPlatform
+}
+
 export type NestedEnumMeetingStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.MeetingStatus | Prisma.EnumMeetingStatusFieldRefInput<$PrismaModel>
   in?: $Enums.MeetingStatus[] | Prisma.ListEnumMeetingStatusFieldRefInput<$PrismaModel>
   notIn?: $Enums.MeetingStatus[] | Prisma.ListEnumMeetingStatusFieldRefInput<$PrismaModel>
   not?: Prisma.NestedEnumMeetingStatusFilter<$PrismaModel> | $Enums.MeetingStatus
+}
+
+export type NestedEnumMeetingPlatformWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MeetingPlatform | Prisma.EnumMeetingPlatformFieldRefInput<$PrismaModel>
+  in?: $Enums.MeetingPlatform[] | Prisma.ListEnumMeetingPlatformFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MeetingPlatform[] | Prisma.ListEnumMeetingPlatformFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMeetingPlatformWithAggregatesFilter<$PrismaModel> | $Enums.MeetingPlatform
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMeetingPlatformFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMeetingPlatformFilter<$PrismaModel>
 }
 
 export type NestedEnumMeetingStatusWithAggregatesFilter<$PrismaModel = never> = {

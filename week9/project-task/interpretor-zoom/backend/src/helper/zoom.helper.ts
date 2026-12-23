@@ -5,16 +5,24 @@ import type { RawBodyRequest } from "../types/custom/request.type";
 
 export const verifyZoomWebhookSignature = (req: Request): boolean => {
   const secret = ENV.ZOOM_WEBHOOK_SECRET_TOKEN;
-
   const signature = req.headers["x-zm-signature"];
   const timestamp = req.headers["x-zm-request-timestamp"];
-
   const rawBody = (req as RawBodyRequest).rawBody;
+
   if (
     !secret ||
     typeof signature !== "string" ||
     typeof timestamp !== "string" ||
     !rawBody
+  ) {
+    return false;
+  }
+
+  const timestampNumber = Number(timestamp);
+
+  if (
+    !Number.isFinite(timestampNumber) ||
+    Math.abs(Date.now() - timestampNumber * 1000) > 5 * 60 * 1000
   ) {
     return false;
   }

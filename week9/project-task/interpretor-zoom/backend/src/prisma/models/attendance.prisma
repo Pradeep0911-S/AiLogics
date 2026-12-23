@@ -24,4 +24,5 @@ model Attendance {
   updated_by String? @db.Uuid
 
   @@map("tl_attendance")
+  @@schema("track_interpreter")
 }

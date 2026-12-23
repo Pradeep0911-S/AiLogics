@@ -3,16 +3,30 @@ enum MeetingStatus {
   STARTED
   ENDED
   CANCELLED
+
+  @@schema("track_interpreter")
+}
+
+enum MeetingPlatform {
+  WEBEX
+  TEAMS
+  ZOOM
+  GOOGLE_MEET
+  OTHER
+
+  @@schema("track_interpreter")
 }
 
 model Meeting {
   id String @id @default(uuid()) @db.Uuid
 
-  interpreter_id String? @db.Uuid
-  interpreter    Interpreter? @relation(fields: [interpreter_id], references: [id])
+  platform MeetingPlatform @default(OTHER)
 
-  zoom_meeting_id   String @db.VarChar(50)
-  zoom_meeting_uuid String @unique @db.VarChar(255)
+  platform_meeting_id   String  @db.VarChar(100)
+  platform_meeting_uuid String  @unique @db.VarChar(255)
+
+  interpreter_id String?     @db.Uuid
+  interpreter    Interpreter? @relation(fields: [interpreter_id], references: [id])
 
   topic             String?   @db.VarChar(500)
   scheduled_start   DateTime? @db.Timestamptz(6)
@@ -22,8 +36,9 @@ model Meeting {
 
   status MeetingStatus @default(SCHEDULED)
 
-  attendance Attendance[]
-  billing    Billing?
+  attendance  Attendance[]
+  participants MeetingParticipant[]
+  billing     Billing?
 
   created_at DateTime  @default(now()) @db.Timestamptz(6)
   updated_at DateTime  @updatedAt @db.Timestamptz(6)
@@ -33,4 +48,6 @@ model Meeting {
   updated_by String? @db.Uuid
 
   @@map("tl_meetings")
+  @@schema("track_interpreter")
 }
+

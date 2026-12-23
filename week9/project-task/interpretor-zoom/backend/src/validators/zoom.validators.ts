@@ -2,17 +2,18 @@ import { z } from "zod";
 
 const participantSchema = z.object({
   email: z.string().optional(),
-  participant_uuid: z.string().min(1).optional(),
-  date_time: z.string().optional(),
-  join_time: z.string().optional(),
-  leave_time: z.string().optional(),
+  user_name: z.string().optional(),
+  participant_uuid: z.string().optional(),
+  user_id: z.string().optional(),
+  participant_user_id: z.string().optional(),
+  phone_number: z.string().optional(),
+  date_time: z.iso.datetime().optional(),
+  join_time: z.iso.datetime().optional(),
+  leave_time: z.iso.datetime().optional(),
 }).loose();
 
 const eventBase = {
   event_ts: z.number().int().nonnegative(),
-  payload: z.object({
-    account_id: z.string().min(1),
-  }).loose(),
 };
 
 const meetingObject = z.object({
@@ -48,6 +49,7 @@ export const zoomWebhookSchema = z.discriminatedUnion("event", [
       account_id: z.string().min(1),
       object: meetingObject.extend({
         start_time: z.iso.datetime().optional(),
+        topic: z.string().optional(),
       }),
     }).loose(),
   }).loose(),

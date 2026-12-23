@@ -27,3 +27,14 @@ export const MeetingStatus = {
 } as const
 
 export type MeetingStatus = (typeof MeetingStatus)[keyof typeof MeetingStatus]
+
+
+export const MeetingPlatform = {
+  WEBEX: 'WEBEX',
+  TEAMS: 'TEAMS',
+  ZOOM: 'ZOOM',
+  GOOGLE_MEET: 'GOOGLE_MEET',
+  OTHER: 'OTHER'
+} as const
+
+export type MeetingPlatform = (typeof MeetingPlatform)[keyof typeof MeetingPlatform]

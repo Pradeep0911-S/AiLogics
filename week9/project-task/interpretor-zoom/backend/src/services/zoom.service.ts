@@ -1,5 +1,10 @@
 import * as interpreterRepo from "../repositories/interpreter.repository";
 import * as zoomRepo from "../repositories/zoom.repository";
+import * as participantRepo from "../repositories/meetingParticipant.repository";
+import * as interpreterNameService from "./interpreter-name.service";
+
+import { parseUtcDate, getDurationInSeconds } from "../helper/date.helper";
+
 import type {
   MeetingLookup,
   ZoomMeetingCreatedBody,
@@ -9,43 +14,31 @@ import type {
   ZoomParticipantJoinedBody,
   ZoomParticipantLeftBody,
 } from "../types/zoom.type";
-import * as interpreterNameService from "./interpreter-name.service";
-
-const getEventDate = (
-  participantTime: string | undefined,
-  eventTimestamp: number
-): Date | null => {
-  const date = participantTime
-    ? new Date(participantTime)
-    : new Date(eventTimestamp);
-
-  return Number.isNaN(date.getTime()) ? null : date;
-};
 
 const handleMeetingCreated = async (
   body: ZoomMeetingCreatedBody
 ): Promise<void> => {
   const meeting = body.payload.object;
 
-  const scheduledStart = meeting.start_time
-    ? new Date(meeting.start_time)
-    : null;
+  const scheduledStart = parseUtcDate(meeting.start_time);
 
-  if (scheduledStart && Number.isNaN(scheduledStart.getTime())) {
+  if (meeting.start_time && !scheduledStart) {
     console.warn("Invalid scheduled start time received from Zoom");
     return;
   }
 
-  const duration = meeting.duration;
-
   const scheduledEnd =
-    scheduledStart && duration !== undefined && Number.isFinite(duration)
-      ? new Date(scheduledStart.getTime() + duration * 60_000)
+    scheduledStart &&
+    meeting.duration !== undefined &&
+    Number.isFinite(meeting.duration)
+      ? new Date(
+          scheduledStart.getTime() + meeting.duration * 60_000
+        )
       : null;
 
   await zoomRepo.saveZoomMeeting({
-    zoom_meeting_id: String(meeting.id),
-    zoom_meeting_uuid: meeting.uuid,
+    platform_meeting_id: String(meeting.id),
+    platform_meeting_uuid: meeting.uuid,
     topic: meeting.topic ?? null,
     scheduled_start: scheduledStart,
     scheduled_end: scheduledEnd,
@@ -54,53 +47,83 @@ const handleMeetingCreated = async (
   console.info("Zoom meeting saved:", meeting.id);
 };
 
+const identifyInterpreter = async (
+  email: string | undefined,
+  participantName: string | undefined
+): Promise<string | null> => {
+  const normalizedEmail = email?.trim().toLowerCase();
+
+  if (normalizedEmail) {
+    const interpreter = await interpreterRepo.findByEmail(normalizedEmail);
+
+    if (!interpreter || interpreter.deleted_at) {
+      return null;
+    }
+
+    return interpreter.id;
+  }
+
+  return interpreterNameService.findInterpreterByName(participantName);
+};
+
 const handleParticipantJoined = async (
   body: ZoomParticipantJoinedBody,
   meeting: MeetingLookup
 ): Promise<void> => {
   const { uuid, participant } = body.payload.object;
 
-  const email = participant.email?.trim().toLowerCase();
-  const participantUuid = participant.participant_uuid;
+  const participantTime = participant.join_time ?? participant.date_time;
+  const joinedAt = parseUtcDate(participantTime, body.event_ts);
 
-  if (!participantUuid) {
-    console.info("Ignoring join event without participant UUID");
+  if (!joinedAt) {
+    console.warn("Invalid participant join timestamp");
     return;
   }
 
-  let interpreterId: string | null = null;
+  const participantUuid = participant.participant_uuid ?? null;
 
-  // Prefer email matching whenever Zoom provides an email.
-  if (email) {
-    const interpreter = await interpreterRepo.findByEmail(email);
+  const interpreterId = await identifyInterpreter(
+    participant.email,
+    participant.user_name
+  );
 
-    if (!interpreter || interpreter.deleted_at) {
-      console.info("Participant is not a registered active interpreter:", email);
-      return;
-    }
+  const identity =
+    participantUuid ??
+    participant.user_id ??
+    participant.participant_user_id ??
+    participant.user_name ??
+    "unknown";
 
-    interpreterId = interpreter.id;
-  } else {
-    // Fall back to participant name when email is missing.
-    interpreterId =
-      await interpreterNameService.findInterpreterByName(
-        participant.user_name
-      );
+  const joinEventKey = [
+    "ZOOM",
+    uuid,
+    identity,
+    participantTime ?? body.event_ts,
+  ].join(":");
 
-    if (!interpreterId) {
-      console.info(
-        "Participant could not be identified as an interpreter:",
-        participant.user_name
-      );
-      return;
-    }
+  // Save every participant, not only interpreters.
+  const participantCreated = await participantRepo.createParticipantSession({
+    meeting_id: meeting.id,
+    interpreter_id: interpreterId,
+    join_event_key: joinEventKey,
+    participant_uuid: participantUuid,
+    provider_user_id: participant.user_id ?? null,
+    participant_user_id: participant.participant_user_id ?? null,
+    display_name: participant.user_name ?? null,
+    email: participant.email?.trim().toLowerCase() ?? null,
+    phone_number: participant.phone_number ?? null,
+    joined_at: joinedAt,
+  });
+
+  if (!participantCreated) {
+    console.info("Duplicate participant join event ignored:", joinEventKey);
+    return;
   }
 
-  const participantTime = participant.join_time ?? participant.date_time;
-  const joinedAt = getEventDate(participantTime, body.event_ts);
+  console.info("Meeting participant session created:", meeting.id);
 
-  if (!joinedAt) {
-    console.warn("Could not determine participant join time");
+  // Ordinary participants are stored but do not enter interpreter billing.
+  if (!interpreterId || !participantUuid) {
     return;
   }
 
@@ -111,18 +134,12 @@ const handleParticipantJoined = async (
 
   if (!assigned) {
     console.warn(
-      "A different interpreter is already assigned to this meeting; join ignored"
+      "A different interpreter is already assigned to this meeting"
     );
     return;
   }
 
-  const joinEventKey = [
-    uuid,
-    participantUuid,
-    participantTime ?? body.event_ts,
-  ].join(":");
-
-  const created = await zoomRepo.createAttendanceSession({
+  const attendanceCreated = await zoomRepo.createAttendanceSession({
     meeting_id: meeting.id,
     interpreter_id: interpreterId,
     participant_uuid: participantUuid,
@@ -131,9 +148,9 @@ const handleParticipantJoined = async (
   });
 
   console.info(
-    created
+    attendanceCreated
       ? `Interpreter attendance session created: ${meeting.id}`
-      : `Duplicate interpreter join event ignored: ${joinEventKey}`
+      : `Duplicate interpreter attendance event ignored: ${joinEventKey}`
   );
 };
 
@@ -141,25 +158,30 @@ const handleParticipantLeft = async (
   body: ZoomParticipantLeftBody,
   meeting: MeetingLookup
 ): Promise<void> => {
-  const participantUuid = body.payload.object.participant.participant_uuid;
+  const participant = body.payload.object.participant;
+  const participantUuid = participant.participant_uuid;
 
   if (!participantUuid) {
-    console.info("Ignoring leave event without participant UUID");
+    console.info("Leave event has no participant UUID");
     return;
   }
 
-  const participant = body.payload.object.participant;
-
-  const leftAt = getEventDate(
-    participant.leave_time ?? participant.date_time,
-    body.event_ts
-  );
+  const participantTime = participant.leave_time ?? participant.date_time;
+  const leftAt = parseUtcDate(participantTime, body.event_ts);
 
   if (!leftAt) {
-    console.warn("Could not determine participant leave time");
+    console.warn("Invalid participant leave timestamp");
     return;
   }
 
+  // Close the general participant session.
+  await participantRepo.closeParticipantSession(
+    meeting.id,
+    participantUuid,
+    leftAt
+  );
+
+  // Close the interpreter billing session, if one exists.
   const attendance = await zoomRepo.findOpenAttendanceSession({
     meeting_id: meeting.id,
     participant_uuid: participantUuid,
@@ -171,9 +193,9 @@ const handleParticipantLeft = async (
     return;
   }
 
-  const durationSeconds = Math.max(
-    0,
-    Math.floor((leftAt.getTime() - attendance.joined_at.getTime()) / 1000)
+  const durationSeconds = getDurationInSeconds(
+    attendance.joined_at,
+    leftAt
   );
 
   const closed = await zoomRepo.closeAttendanceSession(
@@ -184,8 +206,6 @@ const handleParticipantLeft = async (
 
   if (closed) {
     console.info("Interpreter attendance session closed:", attendance.id);
-  } else {
-    console.info("Duplicate leave event ignored:", attendance.id);
   }
 };
 
@@ -194,38 +214,34 @@ const handleMeetingStarted = async (
 ): Promise<void> => {
   const meeting = body.payload.object;
 
-  const startedAt = getEventDate(
+  const startedAt = parseUtcDate(
     meeting.start_time,
     body.event_ts
   );
 
   if (!startedAt) {
-    console.warn("Invalid meeting start timestamp received from Zoom");
+    console.warn("Invalid meeting start timestamp");
     return;
   }
 
   await zoomRepo.upsertMeetingOccurrence({
-    zoom_meeting_id: String(meeting.id),
-    zoom_meeting_uuid: meeting.uuid,
+    platform_meeting_id: String(meeting.id),
+    platform_meeting_uuid: meeting.uuid,
     started_at: startedAt,
     topic: meeting.topic ?? null,
   });
 
-  console.info(
-    "Meeting occurrence started:",
-    meeting.id,
-    meeting.uuid
-  );
+  console.info("Meeting occurrence started:", meeting.uuid);
 };
 
 const handleMeetingEnded = async (
   body: ZoomMeetingEndedBody
 ): Promise<void> => {
   const { uuid, end_time: endTime } = body.payload.object;
-  const endedAt = getEventDate(endTime, body.event_ts);
+  const endedAt = parseUtcDate(endTime, body.event_ts);
 
   if (!endedAt) {
-    console.warn("Invalid meeting end timestamp received from Zoom");
+    console.warn("Invalid meeting end timestamp");
     return;
   }
 
@@ -236,7 +252,7 @@ const handleMeetingEnded = async (
     return;
   }
 
-  console.info("Meeting marked as ENDED:", uuid, endedAt.toISOString());
+  console.info("Meeting marked as ENDED:", uuid);
 };
 
 export const handleZoomWebhookEvent = async (
@@ -265,7 +281,7 @@ export const handleZoomWebhookEvent = async (
       );
 
       if (!meeting) {
-        console.warn("Meeting not found for Zoom UUID:", body.payload.object.uuid);
+        console.warn("Meeting not found:", body.payload.object.uuid);
         return;
       }
 
@@ -279,7 +295,7 @@ export const handleZoomWebhookEvent = async (
       );
 
       if (!meeting) {
-        console.warn("Meeting not found for Zoom UUID:", body.payload.object.uuid);
+        console.warn("Meeting not found:", body.payload.object.uuid);
         return;
       }
 

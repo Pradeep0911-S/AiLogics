@@ -11,15 +11,18 @@ export const findMeetingByZoomUuid = async (
   uuid: string
 ): Promise<MeetingLookup | null> => {
   return prisma.meeting.findFirst({
-    where: { zoom_meeting_uuid: uuid, deleted_at: null },
-    select: { id: true, interpreter_id: true },
+    where: {
+      platform: "ZOOM",
+      platform_meeting_uuid: uuid,
+      deleted_at: null,
+    },
+    select: {
+      id: true,
+      interpreter_id: true,
+    },
   });
 };
 
-/**
- * Assigns the first recognized interpreter who joins.
- * Returns true only when the meeting is assigned to this interpreter.
- */
 export const assignInterpreterToMeeting = async (
   meetingId: string,
   interpreterId: string
@@ -30,18 +33,24 @@ export const assignInterpreterToMeeting = async (
       interpreter_id: null,
       deleted_at: null,
     },
-    data: { interpreter_id: interpreterId },
+    data: {
+      interpreter_id: interpreterId,
+    },
   });
 
   const meeting = await prisma.meeting.findFirst({
-    where: { id: meetingId, deleted_at: null },
-    select: { interpreter_id: true },
+    where: {
+      id: meetingId,
+      deleted_at: null,
+    },
+    select: {
+      interpreter_id: true,
+    },
   });
 
   return meeting?.interpreter_id === interpreterId;
 };
 
-// createMany + skipDuplicates makes repeated Zoom deliveries idempotent.
 export const createAttendanceSession = async (
   data: CreateAttendanceInput
 ): Promise<boolean> => {
@@ -62,10 +71,17 @@ export const findOpenAttendanceSession = async (
       participant_uuid: data.participant_uuid,
       left_at: null,
       deleted_at: null,
-      joined_at: { lte: data.left_at },
+      joined_at: {
+        lte: data.left_at,
+      },
     },
-    orderBy: { joined_at: "desc" },
-    select: { id: true, joined_at: true },
+    orderBy: {
+      joined_at: "desc",
+    },
+    select: {
+      id: true,
+      joined_at: true,
+    },
   });
 };
 
@@ -80,7 +96,10 @@ export const closeAttendanceSession = async (
       left_at: null,
       deleted_at: null,
     },
-    data: { left_at: leftAt, duration_seconds: durationSeconds },
+    data: {
+      left_at: leftAt,
+      duration_seconds: durationSeconds,
+    },
   });
 
   return result.count > 0;
@@ -90,16 +109,20 @@ export const saveZoomMeeting = async (
   data: SaveZoomMeetingInput
 ): Promise<void> => {
   await prisma.meeting.upsert({
-    where: { zoom_meeting_uuid: data.zoom_meeting_uuid },
+    where: {
+      platform_meeting_uuid: data.platform_meeting_uuid,
+    },
     update: {
-      zoom_meeting_id: data.zoom_meeting_id,
+      platform: "ZOOM",
+      platform_meeting_id: data.platform_meeting_id,
       topic: data.topic,
       scheduled_start: data.scheduled_start ?? undefined,
       scheduled_end: data.scheduled_end ?? undefined,
     },
     create: {
-      zoom_meeting_id: data.zoom_meeting_id,
-      zoom_meeting_uuid: data.zoom_meeting_uuid,
+      platform: "ZOOM",
+      platform_meeting_id: data.platform_meeting_id,
+      platform_meeting_uuid: data.platform_meeting_uuid,
       topic: data.topic,
       scheduled_start: data.scheduled_start,
       scheduled_end: data.scheduled_end,
@@ -113,7 +136,8 @@ export const markMeetingAsEnded = async (
 ): Promise<boolean> => {
   const result = await prisma.meeting.updateMany({
     where: {
-      zoom_meeting_uuid: uuid,
+      platform: "ZOOM",
+      platform_meeting_uuid: uuid,
       deleted_at: null,
     },
     data: {
@@ -125,19 +149,21 @@ export const markMeetingAsEnded = async (
   return result.count > 0;
 };
 
-
 export const upsertMeetingOccurrence = async (
   data: {
-    zoom_meeting_id: string;
-    zoom_meeting_uuid: string;
+    platform_meeting_id: string;
+    platform_meeting_uuid: string;
     started_at: Date;
     topic?: string | null;
   }
 ): Promise<void> => {
   const existingMeeting = await prisma.meeting.findFirst({
     where: {
-      zoom_meeting_id: data.zoom_meeting_id,
-      topic: { not: null },
+      platform: "ZOOM",
+      platform_meeting_id: data.platform_meeting_id,
+      topic: {
+        not: null,
+      },
       deleted_at: null,
     },
     orderBy: {
@@ -152,18 +178,20 @@ export const upsertMeetingOccurrence = async (
 
   await prisma.meeting.upsert({
     where: {
-      zoom_meeting_uuid: data.zoom_meeting_uuid,
+      platform_meeting_uuid: data.platform_meeting_uuid,
     },
     update: {
-      zoom_meeting_id: data.zoom_meeting_id,
+      platform: "ZOOM",
+      platform_meeting_id: data.platform_meeting_id,
       topic,
       status: "STARTED",
       actual_started_at: data.started_at,
       actual_ended_at: null,
     },
     create: {
-      zoom_meeting_id: data.zoom_meeting_id,
-      zoom_meeting_uuid: data.zoom_meeting_uuid,
+      platform: "ZOOM",
+      platform_meeting_id: data.platform_meeting_id,
+      platform_meeting_uuid: data.platform_meeting_uuid,
       topic,
       status: "STARTED",
       actual_started_at: data.started_at,

@@ -3,6 +3,8 @@ enum BillingStatus {
   APPROVED
   PAID
   REJECTED
+
+  @@schema("track_interpreter")
 }
 
 model Billing {
@@ -30,4 +32,5 @@ model Billing {
   updated_by String? @db.Uuid
 
   @@map("tl_billing")
+  @@schema("track_interpreter")
 }

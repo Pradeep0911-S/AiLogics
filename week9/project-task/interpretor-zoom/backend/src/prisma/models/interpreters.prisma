@@ -1,13 +1,14 @@
 model Interpreter {
-  id String @id @default(uuid()) @db.Uuid
+id String @id @default(uuid()) @db.Uuid
 
   name        String  @db.VarChar(150)
   email       String  @unique @db.VarChar(255)
   hourly_rate Decimal @default(0) @db.Decimal(12, 2)
 
-  meetings   Meeting[]
-  attendance Attendance[]
-  billings   Billing[]
+  meetings             Meeting[]
+  attendance           Attendance[]
+  billings             Billing[]
+  meeting_participants MeetingParticipant[]
 
   created_at DateTime  @default(now()) @db.Timestamptz(6)
   updated_at DateTime  @updatedAt @db.Timestamptz(6)
@@ -17,4 +18,5 @@ model Interpreter {
   updated_by String? @db.Uuid
 
   @@map("tl_interpreter_users")
+  @@schema("track_interpreter")
 }

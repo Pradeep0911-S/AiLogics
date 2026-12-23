@@ -1,0 +1,31 @@
+model MeetingParticipant {
+  id String @id @default(uuid()) @db.Uuid
+
+  meeting_id String  @db.Uuid
+  meeting    Meeting @relation(fields: [meeting_id], references: [id])
+
+  interpreter_id String?     @db.Uuid
+  interpreter    Interpreter? @relation(fields: [interpreter_id], references: [id])
+
+  join_event_key String @unique @db.VarChar(500)
+
+  participant_uuid String? @db.VarChar(255)
+  provider_user_id String? @db.VarChar(255)
+  participant_user_id String? @db.VarChar(255)
+
+  display_name String? @db.VarChar(255)
+  email        String? @db.VarChar(255)
+  phone_number String? @db.VarChar(50)
+
+  joined_at DateTime  @db.Timestamptz(6)
+  left_at   DateTime? @db.Timestamptz(6)
+
+  duration_seconds Int?
+
+  created_at DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at DateTime  @updatedAt @db.Timestamptz(6)
+
+
+  @@map("tl_meeting_participants")
+  @@schema("track_interpreter")
+}

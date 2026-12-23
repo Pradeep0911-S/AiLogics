@@ -4,11 +4,15 @@ import { ENV } from "../config/env.config";
 
 const adapter = new PrismaPg(
   {
-    connectionString: ENV.DATABASE_URL!,
+    host: ENV.DB_HOST,
+    port: ENV.DB_PORT,
+    user: ENV.DB_USER,
+    password: ENV.DB_PASSWORD,
+    database: ENV.DB_NAME,
   },
   {
-    schema: "interpreter_zoom",
-  }
+    schema: "track_interpreter",
+  },
 );
 
 export const prisma = new PrismaClient({ adapter });
