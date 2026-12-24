@@ -13,10 +13,10 @@ app.use(
   express.json({
     verify: (req, _res, buf) => {
       const request = req as Request;
-
-      if (request.originalUrl === "/api/zoom/webhook") {
-        (request as RawBodyRequest).rawBody = buf;
-      }
+      (request as RawBodyRequest).rawBody = buf;
+      // if (request.originalUrl === "/api/zoom/webhook") {
+      //   (request as RawBodyRequest).rawBody = buf;
+      // }
     },
   })
 );
