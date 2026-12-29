@@ -1,7 +1,7 @@
 import type { RequestHandler } from "express";
 import { ENV } from "../config/env.config";
 import { HTTP_STATUS } from "../constants/httpStatus.constant";
-import { verifyZoomWebhookSignature } from "../helper/zoom.helper";
+import { verifyZoomWebhookSignature } from "../helpers/zoom.helper";
 
 export const verifyZoomSignature: RequestHandler = (
   req,

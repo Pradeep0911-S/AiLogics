@@ -2,7 +2,7 @@ import express, { Response } from "express";
 import swaggerUi from "swagger-ui-express";
 import routes from "./routes";
 import { HTTP_STATUS } from "./constants/httpStatus.constant";
-import { globalErrorHandler, notFound } from "./handler/errorHandler";
+import { globalErrorHandler, notFound } from "./handlers/errorHandler";
 import type { RawBodyRequest } from "./types/custom/request.type";
 import { swaggerSpec } from "./swagger/swagger";
 import type { Request } from "express";

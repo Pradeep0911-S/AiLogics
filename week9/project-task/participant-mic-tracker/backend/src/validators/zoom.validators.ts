@@ -88,4 +88,29 @@ export const zoomWebhookSchema = z.discriminatedUnion("event", [
       }).loose(),
     }).loose(),
   }).loose(),
+
+
+  z.object({
+    ...eventBase,
+    event: z.literal("meeting.rtms_started"),
+    payload: z.object({
+      meeting_uuid: z.string().min(1),
+      meeting_id: z.union([z.string(), z.number()]).optional(),
+      account_id: z.string().optional(),
+      operator_id: z.string().optional(),
+      rtms_stream_id: z.string().min(1),
+      server_urls: z.string().min(1),
+    }).loose(),
+  }).loose(),
+
+  z.object({
+    ...eventBase,
+    event: z.literal("meeting.rtms_stopped"),
+    payload: z.object({
+      meeting_uuid: z.string().min(1),
+      rtms_stream_id: z.string().optional(),
+      stop_reason: z.number().optional(),
+    }).loose(),
+  }).loose(),
+
 ]);

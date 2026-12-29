@@ -1,0 +1,16 @@
+model MeetingParticipant {
+  id              String   @id @default(uuid()) @db.Uuid
+  meetingId       String   @map("meeting_id") @db.Uuid
+  participantId   String   @map("participant_id")
+  participantName String?  @map("participant_name")
+  isInterpreter   Boolean  @default(false) @map("is_interpreter")
+  speakingTimeMs  BigInt   @default(0) @map("speaking_time_ms")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  meeting Meeting @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+
+  @@unique([meetingId, participantId])
+
+  @@map("meeting_participants")
+}

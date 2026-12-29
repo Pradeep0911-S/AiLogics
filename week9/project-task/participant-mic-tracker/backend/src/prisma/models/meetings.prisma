@@ -1,0 +1,13 @@
+model Meeting {
+  id          String   @id @default(uuid()) @db.Uuid
+  meetingUuid String   @unique @map("meeting_uuid")
+  topic       String?
+  startedAt   DateTime? @map("started_at")
+  endedAt     DateTime? @map("ended_at")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  participants MeetingParticipant[]
+
+  @@map("meetings")
+}
