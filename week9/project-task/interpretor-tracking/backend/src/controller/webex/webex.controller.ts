@@ -1,8 +1,8 @@
 import type { RequestHandler } from "express";
 
-import { validateBody } from "../helper/controller.helper";
-import { webexWebhookSchema } from "../validators/webex.validators";
-import { handleWebexWebhookEvent } from "../services/webex.service";
+import { validateBody } from "../../helper/controller.helper";
+import { webexWebhookSchema } from "../../validators/webex/webex.validators";
+import { handleWebexWebhookEvent } from "../../services/webex/webex.service";
 
 export class WebexController {
   public static readonly handleWebhook: RequestHandler = async (

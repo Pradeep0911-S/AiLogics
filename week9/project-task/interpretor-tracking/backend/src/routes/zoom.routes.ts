@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { ZoomController } from "../controller/zoom.controller";
-import { verifyZoomSignature } from "../validators/zoomSignature.validation";
+import { verifyZoomSignature } from "../validators/zoom/zoomSignature.validation";
 
 const zoomRoutes = Router();
 

@@ -5,7 +5,7 @@ import {
 } from "../helper/zoom.helper";
 import { validateBody } from "../helper/controller.helper";
 import { handleZoomWebhookEvent } from "../services/zoom.service";
-import { zoomWebhookSchema } from "../validators/zoom.validators";
+import { zoomWebhookSchema } from "../validators/zoom/zoom.validators";
 import type { ZoomWebhookBody } from "../types/zoom.type";
 
 export class ZoomController {

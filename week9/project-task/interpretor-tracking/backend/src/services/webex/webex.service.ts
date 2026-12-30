@@ -1,14 +1,14 @@
-import * as interpreterRepo from "../repositories/interpreter.repository";
-import * as interpreterNameService from "./interpreter-name.service";
-import * as webexRepo from "../repositories/webex.repository";
+import * as interpreterRepo from "../../repositories/interpreter.repository";
+import * as interpreterNameService from "../interpreterName.service";
+import * as webexRepo from "../../repositories/webex/webex.repository";
 import { createHash } from "node:crypto";
-import { getDurationInSeconds, parseUtcDate } from "../helper/date.helper";
-import { getWebexBaseMeetingId } from "../helper/webex.helper";
+import { getDurationInSeconds, parseUtcDate } from "../../helper/date.helper";
+import { getWebexBaseMeetingId } from "../../helper/webex.helper";
 
 import type {
   WebexWebhookBody,
   WebexWebhookData,
-} from "../types/webex.type";
+} from "../../types/webex.type";
 
 const getMeetingTopic = (data: WebexWebhookData): string | null => {
   if (typeof data.title === "string") return data.title;
@@ -194,13 +194,13 @@ const handleParticipantJoined = async (
     return;
   }
 
-  const meeting = await webexRepo.findMeetingByWebexId(
+  const meeting = await findWebexMeetingWithRetry(
     webexMeetingId
   );
 
   if (!meeting) {
     console.warn(
-      "Webex meeting not found for participant join:",
+      "Webex meeting not found after retries:",
       webexMeetingId
     );
     return;
@@ -228,13 +228,14 @@ const handleParticipantJoined = async (
     "WEBEX",
     webexMeetingId,
     participantId,
-    ].join(":");
+    joinedAt.toISOString(),
+  ].join(":");
 
   const joinEventKey =
     "WEBEX:" +
     createHash("sha256")
-        .update(rawJoinKey)
-        .digest("hex");
+      .update(rawJoinKey)
+      .digest("hex");
 
   const participantCreated =
     await webexRepo.createParticipantSession({
@@ -363,6 +364,30 @@ const handleParticipantLeft = async (
     );
   }
 };
+
+
+const findWebexMeetingWithRetry = async (
+  webexMeetingId: string
+) => {
+  const delays = [300, 500, 1000];
+
+  for (const delay of delays) {
+    const meeting = await webexRepo.findMeetingByWebexId(
+      webexMeetingId
+    );
+
+    if (meeting) {
+      return meeting;
+    }
+
+    await new Promise((resolve) =>
+      setTimeout(resolve, delay)
+    );
+  }
+
+  return webexRepo.findMeetingByWebexId(webexMeetingId);
+};
+
 
 export const handleWebexWebhookEvent = async (
   body: WebexWebhookBody

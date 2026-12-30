@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import { ENV } from "../config/env.config";
+import { ENV } from "../../config/env.config";
 
 const WEBEX_AUTHORIZE_URL = "https://webexapis.com/v1/authorize";
 const WEBEX_TOKEN_URL = "https://webexapis.com/v1/access_token";

@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { MeetingController } from "../controller/meeting.controller";
-import { WebexAttendanceController } from "../controller/webexAttendance.controller";
+import { WebexAttendanceController } from "../controller/webex/webexAttendance.controller";
 
 const meetingRoutes = Router();
 

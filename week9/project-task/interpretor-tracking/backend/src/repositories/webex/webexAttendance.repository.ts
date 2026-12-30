@@ -1,6 +1,6 @@
-import { prisma } from "../database/prisma.client";
-import { AppError } from "../handler/errorHandler";
-import { HTTP_STATUS } from "../constants/httpStatus.constant";
+import { prisma } from "../../database/prisma.client";
+import { AppError } from "../../handler/errorHandler";
+import { HTTP_STATUS } from "../../constants/httpStatus.constant";
 
 export const getWebexMeetingId = async (meetingId: string) => {
   const meeting = await prisma.meeting.findFirst({

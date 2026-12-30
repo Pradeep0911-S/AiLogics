@@ -1,6 +1,6 @@
 import type { RequestHandler } from "express";
-import { ENV } from "../config/env.config";
-import { verifyWebexWebhookSignature } from "../helper/webex.helper";
+import { ENV } from "../../config/env.config";
+import { verifyWebexWebhookSignature } from "../../helper/webex.helper";
 
 export const verifyWebexSignature: RequestHandler = (
   req,

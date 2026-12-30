@@ -11,7 +11,7 @@ const meetingIdParam = {
   name: "meetingId",
   in: "path",
   required: true,
-  description: "Internal meeting ID (the `id` column of the meeting, not the Zoom meeting ID).",
+  description: "Internal meeting ID (the `id` column of the meeting, not the Zoom or Webex meeting ID).",
   schema: { type: "string", format: "uuid", example: uuidExample },
 };
 
@@ -29,10 +29,10 @@ const notFoundResponse = {
 export const swaggerSpec = {
   openapi: "3.0.3",
   info: {
-    title: "Interpreter Zoom API",
+    title: "Interpreter Zoom & Webex API",
     version: "1.0.0",
     description:
-      "Tracks interpreter attendance in Zoom meetings (via Zoom webhooks) and generates payout billing.\n\n" +
+      "Tracks interpreter attendance in Zoom and Webex meetings (via webhooks) and generates payout billing.\n\n" +
       "**Response envelope.** Successful calls return `{ success: true, message, data }`. " +
       "Failed calls return `{ success: false, message }`, plus an `errors` array when request validation failed. " +
       "Unknown routes return 404 `Route not found: <METHOD> <url>`.",
@@ -45,6 +45,7 @@ export const swaggerSpec = {
     { name: "Meetings", description: "Meeting and participant details" },
     { name: "Billing", description: "Payout billing for ended meetings" },
     { name: "Zoom", description: "Zoom webhook receiver (called by Zoom, not by clients)" },
+    { name: "Webex", description: "Webex OAuth, webhook receiver and attendance report" },
   ],
 
   paths: {
@@ -92,7 +93,7 @@ export const swaggerSpec = {
         tags: ["Interpreters"],
         summary: "Create an interpreter",
         description:
-          "Creates an interpreter. The email is matched against Zoom participants to recognise the interpreter in meetings.",
+          "Creates an interpreter. The email is matched against Zoom and Webex participants to recognise the interpreter in meetings.",
         requestBody: {
           required: true,
           content: { "application/json": { schema: ref("CreateInterpreterRequest") } },
@@ -487,6 +488,208 @@ export const swaggerSpec = {
         },
       },
     },
+    // -----------------------------------------------------------------------
+    "/api/webex/oauth/start": {
+      get: {
+        tags: ["Webex"],
+        summary: "Start Webex OAuth",
+        description:
+          "Redirects to the Webex consent page. Open this URL directly in a browser; Swagger UI's \"Try it out\" cannot complete the redirect. " +
+          "The generated `state` is valid for 10 minutes and is kept in server memory.",
+        responses: {
+          "302": {
+            description: "Redirect to Webex authorization",
+            headers: { Location: { schema: { type: "string", format: "uri" } } },
+          },
+          "500": { $ref: "#/components/responses/InternalError" },
+        },
+      },
+    },
+
+    "/api/webex/oauth/callback": {
+      get: {
+        tags: ["Webex"],
+        summary: "Webex OAuth callback",
+        description:
+          "Called by the Webex redirect. Exchanges `code` for tokens. Each `state` can be used once. " +
+          "Normally either `code` and `state` are sent, or `error`.",
+        parameters: [
+          { name: "code", in: "query", required: false, schema: { type: "string" } },
+          { name: "state", in: "query", required: false, schema: { type: "string" } },
+          { name: "error", in: "query", required: false, schema: { type: "string" } },
+        ],
+        responses: {
+          "200": {
+            description: "Tokens issued",
+            content: jsonContent({
+              type: "object",
+              required: ["success", "message", "data"],
+              properties: {
+                success: { type: "boolean", example: true },
+                message: {
+                  type: "string",
+                  example: "Webex authorization successful. Copy the tokens into your .env file.",
+                },
+                data: ref("WebexTokens"),
+              },
+            }),
+          },
+          "400": {
+            description: "Authorization denied, or `code` / `state` missing",
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  required: ["success", "message"],
+                  properties: {
+                    success: { type: "boolean" },
+                    message: { type: "string" },
+                    error: { type: "string", description: "Present only when Webex returned an error." },
+                  },
+                },
+                examples: {
+                  denied: {
+                    value: { success: false, message: "Webex authorization was denied", error: "access_denied" },
+                  },
+                  missing: {
+                    value: { success: false, message: "Authorization code or state is missing" },
+                  },
+                },
+              },
+            },
+          },
+          "500": {
+            description: "Invalid or expired `state`, or Webex rejected the token exchange",
+            content: jsonContent(ref("Error"), { success: false, message: "Internal server error" }),
+          },
+        },
+      },
+    },
+
+    "/api/webex/webhook": {
+      post: {
+        tags: ["Webex"],
+        summary: "Webex webhook receiver",
+        description:
+          "Called by Webex, not by clients. The request must be signed with the webhook secret over the raw body, " +
+          "using `x-webex-signature` or the legacy `x-spark-signature`. If `x-webex-signature` is present, the legacy header is ignored.\n\n" +
+          "`meetings` accepts `created`, `updated`, `deleted`, `started`, `ended`. " +
+          "`meetingParticipants` accepts `joined`, `left`. Participant events for a meeting that is not stored return 200 and are ignored.",
+        parameters: [
+          {
+            name: "x-webex-signature",
+            in: "header",
+            required: false,
+            description: "`SHA-256=<hex>` or `SHA-512=<hex>` HMAC of the raw body. Comma-separated values are allowed.",
+            schema: { type: "string" },
+          },
+          {
+            name: "x-spark-signature",
+            in: "header",
+            required: false,
+            description: "Legacy HMAC-SHA1 hex of the raw body.",
+            schema: { type: "string" },
+          },
+        ],
+        requestBody: {
+          required: true,
+          content: {
+            "application/json": {
+              schema: ref("WebexWebhookBody"),
+              examples: {
+                meetingStarted: {
+                  value: {
+                    id: "webhook123",
+                    resource: "meetings",
+                    event: "started",
+                    data: { id: "abc123_I_1", title: "Client call", start: "2026-12-22T18:00:00Z" },
+                  },
+                },
+                participantJoined: {
+                  value: {
+                    id: "webhook123",
+                    resource: "meetingParticipants",
+                    event: "joined",
+                    data: {
+                      id: "participant123",
+                      meetingId: "abc123_I_1",
+                      email: "john@example.com",
+                      displayName: "John Smith",
+                      joinedTime: "2026-12-22T18:02:00Z",
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+        responses: {
+          "200": {
+            description: "Event accepted",
+            content: jsonContent(ref("ZoomWebhookAck"), {
+              success: true,
+              message: "Webex webhook processed successfully",
+            }),
+          },
+          "400": {
+            description: "Payload failed validation",
+            content: jsonContent(ref("ValidationError")),
+          },
+          "401": {
+            description: "Missing or invalid signature",
+            content: jsonContent(ref("Error"), { success: false, message: "Invalid Webex webhook signature" }),
+          },
+          "500": {
+            description: "Webhook secret not configured, or unexpected server error",
+            content: jsonContent(ref("Error"), { success: false, message: "Webex webhook configuration is missing" }),
+          },
+        },
+      },
+    },
+
+    "/api/meetings/{meetingId}/webex-attendance": {
+      get: {
+        tags: ["Webex"],
+        summary: "Get the Webex attendance report",
+        description:
+          "Fetches the attendee report from Webex using the server's access token. " +
+          "`data` is the Webex response, passed through unchanged.",
+        parameters: [meetingIdParam],
+        responses: {
+          "200": {
+            description: "Report retrieved",
+            content: jsonContent({
+              type: "object",
+              required: ["success", "message", "data"],
+              properties: {
+                success: { type: "boolean", example: true },
+                message: { type: "string", example: "Webex attendance report retrieved successfully" },
+                data: { type: "object", additionalProperties: true },
+              },
+            }),
+          },
+          "400": {
+            description: "Invalid UUID, not a Webex meeting, or Webex rejected the request",
+            content: {
+              "application/json": {
+                schema: { anyOf: [ref("ValidationError"), ref("Error")] },
+                examples: {
+                  invalidId: { value: invalidMeetingIdExample("Validation failed", "Invalid UUID") },
+                  notWebex: { value: { success: false, message: "This meeting is not a Webex meeting" } },
+                  webexFailed: { value: { success: false, message: "Unable to retrieve Webex attendance report" } },
+                },
+              },
+            },
+          },
+          "403": {
+            description: "Webex returned 401 or 403 (token expired or lacking permission)",
+            content: jsonContent(ref("Error"), { success: false, message: "Unable to retrieve Webex attendance report" }),
+          },
+          "404": notFoundResponse,
+          "500": { $ref: "#/components/responses/InternalError" },
+        },
+      },
+    },
   },
 
   // -------------------------------------------------------------------------
@@ -499,6 +702,84 @@ export const swaggerSpec = {
     },
 
     schemas: {
+      // ----- webex
+      WebexTokens: {
+        type: "object",
+        properties: {
+          access_token: { type: "string" },
+          refresh_token: { type: "string" },
+          expires_in: { type: "integer" },
+          refresh_token_expires_in: { type: "integer" },
+          token_type: { type: "string", example: "Bearer" },
+        },
+      },
+
+      WebexWebhookBody: {
+        oneOf: [ref("WebexMeetingEvent"), ref("WebexParticipantEvent")],
+        discriminator: {
+          propertyName: "resource",
+          mapping: {
+            meetings: "#/components/schemas/WebexMeetingEvent",
+            meetingParticipants: "#/components/schemas/WebexParticipantEvent",
+          },
+        },
+      },
+
+      WebexMeetingEvent: {
+        type: "object",
+        required: ["id", "resource", "event", "data"],
+        properties: {
+          id: { type: "string", minLength: 1 },
+          resource: { type: "string", enum: ["meetings"] },
+          event: { type: "string", enum: ["created", "updated", "deleted", "started", "ended"] },
+          data: {
+            type: "object",
+            required: ["id"],
+            additionalProperties: true,
+            properties: {
+              id: { type: "string", minLength: 1 },
+              meetingId: { type: "string" },
+              meetingSeriesId: { type: "string" },
+              scheduledMeetingId: { type: "string" },
+              title: { type: "string" },
+              topic: { type: "string" },
+              start: { type: "string", format: "date-time" },
+              end: { type: "string", format: "date-time" },
+            },
+          },
+        },
+      },
+
+      WebexParticipantEvent: {
+        type: "object",
+        required: ["id", "resource", "event", "data"],
+        properties: {
+          id: { type: "string", minLength: 1 },
+          resource: { type: "string", enum: ["meetingParticipants"] },
+          event: { type: "string", enum: ["joined", "left"] },
+          data: {
+            type: "object",
+            required: ["id", "meetingId"],
+            additionalProperties: true,
+            properties: {
+              id: { type: "string", minLength: 1 },
+              meetingId: { type: "string", minLength: 1 },
+              meetingSeriesId: { type: "string" },
+              scheduledMeetingId: { type: "string" },
+              personId: { type: "string" },
+              personEmail: { type: "string" },
+              email: { type: "string" },
+              displayName: { type: "string" },
+              name: { type: "string" },
+              joinedTime: { type: "string", format: "date-time" },
+              joinedAt: { type: "string", format: "date-time" },
+              leftTime: { type: "string", format: "date-time" },
+              leftAt: { type: "string", format: "date-time" },
+            },
+          },
+        },
+      },
+
       // ----- shared
       Error: {
         type: "object",

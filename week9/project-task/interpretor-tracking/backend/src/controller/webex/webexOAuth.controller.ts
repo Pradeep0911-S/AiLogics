@@ -3,7 +3,7 @@ import type { RequestHandler } from "express";
 import {
   createWebexAuthorizationUrl,
   exchangeWebexAuthorizationCode,
-} from "../services/webexOAuth.service";
+} from "../../services/webex/webexOAuth.service";
 
 export class WebexOAuthController {
   public static readonly start: RequestHandler = (

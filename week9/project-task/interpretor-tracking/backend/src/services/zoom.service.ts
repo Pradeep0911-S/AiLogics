@@ -1,7 +1,7 @@
 import * as interpreterRepo from "../repositories/interpreter.repository";
 import * as zoomRepo from "../repositories/zoom.repository";
 import * as participantRepo from "../repositories/meetingParticipant.repository";
-import * as interpreterNameService from "./interpreter-name.service";
+import * as interpreterNameService from "./interpreterName.service";
 
 import { parseUtcDate, getDurationInSeconds } from "../helper/date.helper";
 

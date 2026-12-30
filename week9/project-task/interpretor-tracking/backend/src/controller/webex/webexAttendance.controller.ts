@@ -1,8 +1,8 @@
 import type { RequestHandler } from "express";
-import { HTTP_STATUS } from "../constants/httpStatus.constant";
-import { validateBody } from "../helper/controller.helper";
-import { meetingIdParamsSchema } from "../validators/meeting.validator";
-import { getWebexAttendanceReport } from "../services/webexAttendance.service";
+import { HTTP_STATUS } from "../../constants/httpStatus.constant";
+import { validateBody } from "../../helper/controller.helper";
+import { meetingIdParamsSchema } from "../../validators/meeting.validator";
+import { getWebexAttendanceReport } from "../../services/webex/webexAttendance.service";
 
 export const WebexAttendanceController = {
   getReport: (async (req, res, next): Promise<void> => {

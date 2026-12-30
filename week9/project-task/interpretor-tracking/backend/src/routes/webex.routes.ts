@@ -1,8 +1,8 @@
 import { Router } from "express";
 
-import { WebexController } from "../controller/webex.controller";
-import { WebexOAuthController } from "../controller/webexOAuth.controller";
-import { verifyWebexSignature } from "../validators/webexSignature.validation";
+import { WebexController } from "../controller/webex/webex.controller";
+import { WebexOAuthController } from "../controller/webex/webexOAuth.controller";
+import { verifyWebexSignature } from "../validators/webex/webexSignature.validation";
 
 const webexRoutes = Router();
 

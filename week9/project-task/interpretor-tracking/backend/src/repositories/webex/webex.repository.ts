@@ -1,13 +1,14 @@
-import { prisma } from "../database/prisma.client";
+import { prisma } from "../../database/prisma.client";
 
 import type {
   CreateWebexAttendanceInput,
   CreateWebexParticipantInput,
   SaveWebexMeetingInput,
   WebexMeetingLookup,
-} from "../types/webex.type";
+} from "../../types/webex.type";
 
-import { getWebexBaseMeetingId } from "../helper/webex.helper";
+import { getWebexBaseMeetingId } from "../../helper/webex.helper";
+
 
 export const saveWebexMeeting = async (
   data: SaveWebexMeetingInput
@@ -15,7 +16,7 @@ export const saveWebexMeeting = async (
   const existingMeeting = await prisma.meeting.findFirst({
     where: {
       platform: "WEBEX",
-      platform_meeting_id: data.platform_meeting_id,
+      platform_meeting_uuid: data.platform_meeting_uuid,
       deleted_at: null,
     },
     select: {
@@ -29,11 +30,11 @@ export const saveWebexMeeting = async (
         id: existingMeeting.id,
       },
       data: {
-        platform_meeting_uuid: data.platform_meeting_uuid,
+        platform_meeting_id: data.platform_meeting_id,
         topic: data.topic ?? undefined,
         scheduled_start: data.scheduled_start ?? undefined,
         scheduled_end: data.scheduled_end ?? undefined,
-        status: data.status,
+        status: data.status ?? undefined,
       },
     });
 
@@ -53,15 +54,15 @@ export const saveWebexMeeting = async (
   });
 };
 
+
+
 export const findMeetingByWebexId = async (
   webexMeetingId: string
 ): Promise<WebexMeetingLookup | null> => {
-  const baseMeetingId = getWebexBaseMeetingId(webexMeetingId);
-
-  return prisma.meeting.findFirst({
+  return await prisma.meeting.findFirst({
     where: {
       platform: "WEBEX",
-      platform_meeting_id: baseMeetingId,
+      platform_meeting_uuid: webexMeetingId,
       deleted_at: null,
     },
     select: {
@@ -70,6 +71,7 @@ export const findMeetingByWebexId = async (
     },
   });
 };
+
 
 export const markWebexMeetingDeleted = async (
   webexMeetingId: string
@@ -90,20 +92,18 @@ export const markWebexMeetingDeleted = async (
   return result.count > 0;
 };
 
+
 export const markWebexMeetingStarted = async (
   webexMeetingId: string,
   startedAt: Date
 ): Promise<boolean> => {
-  const baseMeetingId = getWebexBaseMeetingId(webexMeetingId);
-
   const result = await prisma.meeting.updateMany({
     where: {
       platform: "WEBEX",
-      platform_meeting_id: baseMeetingId,
+      platform_meeting_uuid: webexMeetingId,
       deleted_at: null,
     },
     data: {
-      platform_meeting_uuid: webexMeetingId,
       status: "STARTED",
       actual_started_at: startedAt,
       actual_ended_at: null,
@@ -113,16 +113,16 @@ export const markWebexMeetingStarted = async (
   return result.count > 0;
 };
 
+
+
 export const markWebexMeetingEnded = async (
   webexMeetingId: string,
   endedAt: Date
 ): Promise<boolean> => {
-  const baseMeetingId = getWebexBaseMeetingId(webexMeetingId);
-
   const result = await prisma.meeting.updateMany({
     where: {
       platform: "WEBEX",
-      platform_meeting_id: baseMeetingId,
+      platform_meeting_uuid: webexMeetingId,
       deleted_at: null,
     },
     data: {

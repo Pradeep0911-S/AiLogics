@@ -1,4 +1,4 @@
-import * as interpreterNameRepo from "../repositories/interpreter-name.repository";
+import * as interpreterNameRepo from "../repositories/interpreterName.repository";
 
 export const findInterpreterByName = async (
   participantName: string | undefined
